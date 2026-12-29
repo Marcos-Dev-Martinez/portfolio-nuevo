@@ -67,7 +67,7 @@ ${l.puertos.map((p) => `<li class="${p.id}" data-camino="${camino[p.id]}"><a cla
 
   const cuerpo = `<section class="saludo ancho">
 <h1>${esc(a.nombre)}</h1>
-<p>Hago webs y estudio Sistemas y Redes. Esta es mi red: <span class="solo-js">pulsa un puerto y te enseño qué hay conectado.</span><span class="sin-js">entra en un puerto para ver qué hay conectado.</span></p>
+<p>Hago webs, apps y juegos, y estudio Sistemas y Redes. Esta es mi red: <span class="solo-js">pulsa un puerto y te enseño qué hay conectado.</span><span class="sin-js">entra en un puerto para ver qué hay conectado.</span></p>
 </section>
 
 <section class="red" id="red" aria-labelledby="red-titulo">
@@ -80,7 +80,7 @@ ${mapa.cables.map((c) => `<path class="cable" data-linea="${c.linea}" d="${c.d}"
 ${mapa.cables.map((c) => `<path class="brillo" d="${c.d}"/>`).join('')}
 <g class="paquete"><rect x="-17" y="-11" width="34" height="22" rx="6"/></g>
 </svg>
-<div class="switch${w.foto ? '' : ' sin-retrato'}">${w.foto}<p><strong>Marcos</strong>Webs y redes<br> 1.º de SMR</p>${w.foto ? '' : `<span class="bocas" aria-hidden="true">${'<i></i>'.repeat(8)}</span>`}<span class="leds" aria-hidden="true">${lineas.map((l) => `<i data-linea="${l.id}"></i>`).join('')}</span></div>
+<div class="switch${w.foto ? '' : ' sin-retrato'}">${w.foto}<p><strong>Marcos</strong>Webs, apps y redes<br> 1.º de SMR</p>${w.foto ? '' : `<span class="bocas" aria-hidden="true">${'<i></i>'.repeat(8)}</span>`}<span class="leds" aria-hidden="true">${lineas.map((l) => `<i data-linea="${l.id}"></i>`).join('')}</span></div>
 ${grupos}
 ${mapa.rotulos.filter((r) => r.sigue).map((r) => `<p class="rotulo sigue ${r.clase}" data-linea="${r.linea}" aria-hidden="true">${esc(r.nombre)} (sigue)</p>`).join('\n')}
 </div>

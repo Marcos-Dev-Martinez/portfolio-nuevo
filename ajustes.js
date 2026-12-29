@@ -6,7 +6,7 @@
 
 export default {
   nombre: 'Marcos Martínez',
-  oficio: 'Desarrollador web y estudiante de Sistemas y Redes',
+  oficio: 'Desarrollador web y de apps, estudiante de Sistemas y Redes',
 
   // DOMINIO, sin barra al final. Si se deja vacío, la web se pone en pruebas
   // y Google no la guarda.
@@ -32,8 +32,8 @@ export default {
 
   // GOOGLE Y LAS IA
   // Lo que sale en Google detrás de tu nombre, y el texto de debajo.
-  tituloGoogle: 'Desarrollador web y SMR en Valencia',
-  textoGoogle: 'Soy Marcos Martínez, desarrollador web y estudiante de Sistemas Microinformáticos y Redes (SMR) en Valencia. Mis webs, apps, juegos y ejercicios de redes.',
+  tituloGoogle: 'Desarrollador web, apps y SMR en Valencia',
+  textoGoogle: 'Soy Marcos Martínez, desarrollador web y de apps, y estudio Sistemas Microinformáticos y Redes (SMR) en Valencia. Mira mis webs, juegos y ejercicios de redes.',
   // Otros perfiles tuyos, para que se sepa que todos son la misma persona.
   // LinkedIn y GitHub ya van solos. Ejemplo: ['https://www.credly.com/users/tu-usuario']
   perfiles: [],

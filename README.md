@@ -142,7 +142,7 @@ La parte de la web ya está hecha y se actualiza sola: títulos, textos, datos s
 1. **Google Search Console:** añade el dominio, verifícalo por DNS y envía `sitemap.xml`. En «Inspección de URLs», pide que indexe la portada. En Ajustes → IA generativa en la Búsqueda, comprueba que está en «Incluir».
 2. **Bing Webmaster Tools:** importa el sitio desde Search Console, o añádelo a mano y verifícalo por DNS. De Bing beben Copilot y otras IA.
 3. **Cloudflare:** activa Crawler Hints, que avisa a los buscadores cuando cambias algo. En los ajustes de rastreadores de IA, deja permitidos los de búsqueda.
-4. **El mismo nombre en todas partes:** «Marcos Martínez, desarrollador web en Valencia» en LinkedIn y GitHub, los dos con el enlace a esta web.
+4. **El mismo nombre en todas partes:** «Marcos Martínez, desarrollador web y de apps en Valencia» en LinkedIn y GitHub, los dos con el enlace a esta web.
 5. **Enlaces desde tus webs:** un «Hecho por Marcos Martínez» en el pie de cada una, apuntando aquí.
 
 ### 5. La web antigua

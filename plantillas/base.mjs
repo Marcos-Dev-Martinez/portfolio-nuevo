@@ -93,7 +93,7 @@ function pie(w, inicio) {
 <div class="pie-cuerpo">
 <div class="pie-marca">
 <p class="marca"><a href="${inicio ? '#arriba' : '/'}">${esc(a.nombre)}</a></p>
-<p>Hago webs y estudio Sistemas y Redes en Valencia. Abierto a prácticas y a colaboraciones.</p>
+<p>Hago webs, apps y juegos, y estudio Sistemas y Redes en Valencia. Abierto a prácticas y a colaboraciones.</p>
 <ul class="pie-redes">${redes(w).map((r) => `<li><a href="${esc(r.url)}"${r.id === 'correo' ? ' data-evento="correo"' : ' target="_blank" rel="noopener me"'}>${w.logos[r.id]}<span class="oculto">${r.id === 'correo' ? 'Escribirme a ' + esc(r.detalle) : esc(r.nombre) + ' (se abre en otra pestaña)'}</span></a></li>`).join('')}</ul>
 </div>
 <nav class="pie-enlaces" aria-label="Pie de página">
