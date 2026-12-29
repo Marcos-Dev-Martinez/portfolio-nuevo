@@ -8,12 +8,12 @@ fecha: 2026
 con: HTML, CSS, JavaScript, Claude
 imagen: ipv4.webp
 alt: Generador de IPv4 con los 32 bits de la máscara repartidos en red, bits prestados y host
-web: https://claude.ai/artifact/FMMguVTZKJ8g9zBKW8RWwJ
+web: /generadores/ipv4/
 boton: Abrir generador
 resumen: IP y máscara, y subnetting con los 32 bits a la vista.
 encorto: crea ejercicios de direcciones IP que no se acaban nunca. Los resuelves, te los corrige al momento y te explica cómo se sacan.
-buscador: Ejercicios de IPv4 y subnetting con solución
-descripcion: Generador de ejercicios de IPv4: máscara, red, broadcast, rango de equipos y subnetting. Se corrigen al momento y la solución explica cada paso.
+buscador: Generador de IPv4: cómo es y qué se practica
+descripcion: Cómo es mi generador de ejercicios de IPv4: qué se practica, las ayudas que tiene para entender los 32 bits y quién hizo qué.
 ---
 
 ## Para qué sirve
@@ -37,5 +37,5 @@ Puedes elegir la clase A, B o C, y si quieres contar las subredes como manda la 
 
 :::reparto
 yo: En clase teníamos dosieres con ejercicios y me parecían pocos, así que le pedí a Claude un generador para practicar más.
-ia: Claude escribió el código. Está publicado como artefacto de Claude.
+ia: Claude escribió el código. Empezó como un artefacto de Claude y ahora está en esta web.
 :::

@@ -98,7 +98,7 @@ ${mapa.rotulos.filter((r) => r.sigue).map((r) => `<p class="rotulo sigue ${r.cla
 <p class="resultado"><span id="m-prefijo">/26</span> <span id="m-mascara">255.255.255.192</span> <span id="m-equipos">62 equipos</span></p>
 <div class="gens-titulo"><h3>${['Cero', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho'][generadores.length] || generadores.length} ${generadores.length === 1 ? 'generador' : 'generadores'} de ejercicios</h3><p>Los de clase me parecían pocos, así que le pedí más a Claude</p></div>
 <ul class="gens" data-linea="generadores">
-${generadores.map((g) => `<li><h4>${esc(g.corto)}</h4><p>${esc(g.resumen)}</p><p class="gens-enlaces">${enlaceFuera(g.web, 'Abrir', 'boton claro', 'generador de ' + g.corto)}<a href="/proyectos/${g.slug}/">Cómo es<span class="oculto"> el generador de ${esc(g.corto)}</span></a></p></li>`).join('\n')}
+${generadores.map((g) => `<li><h4>${esc(g.corto)}</h4><p>${esc(g.resumen)}</p><p class="gens-enlaces">${enlaceFuera(g.web, 'Abrir', 'boton claro', 'el generador de ' + g.corto)}<a href="/proyectos/${g.slug}/">Cómo es<span class="oculto"> el generador de ${esc(g.corto)}</span></a></p></li>`).join('\n')}
 </ul>
 ${guias.map((g) => `<div class="gens-titulo segunda"><h3>${esc(g.titulo)}, paso a paso</h3><p>Lo hago en 30 segundos y no me sé las letras. <a href="/proyectos/${g.slug}/">Cómo son las guías</a></p></div>
 <div data-linea="generadores">${tarjetas(g.abrir, w.img, 4)}</div>`).join('\n')}

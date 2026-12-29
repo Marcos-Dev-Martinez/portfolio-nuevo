@@ -3,10 +3,12 @@ import { esc } from '../herramientas/markdown.mjs';
 
 export const flecha = '<svg class="flecha" viewBox="0 0 74 50" aria-hidden="true"><path d="M2 25 H66 M44 5 L66 25 L44 45"/></svg>';
 export const fuera = '<span class="oculto"> (se abre en otra pestaña)</span>';
-export const enlaceFuera = (url, texto, clase = '', de = '') =>
-  `<a href="${esc(url)}" target="_blank" rel="noopener"${clase ? ` class="${clase}"` : ''} data-evento="salir">${esc(texto)}${de ? `<span class="oculto"> de ${esc(de)}</span>` : ''}${fuera}</a>`;
+// Las páginas de esta web se abren en la misma pestaña; las demás, en otra
+export const enlaceFuera = (url, texto, clase = '', de = '') => url.startsWith('/')
+  ? `<a href="${esc(url)}"${clase ? ` class="${clase}"` : ''}>${esc(texto)}${de ? `<span class="oculto"> ${esc(de)}</span>` : ''}</a>`
+  : `<a href="${esc(url)}" target="_blank" rel="noopener"${clase ? ` class="${clase}"` : ''} data-evento="salir">${esc(texto)}${de ? `<span class="oculto"> de ${esc(de)}</span>` : ''}${fuera}</a>`;
 
-export function pagina(w, { ruta, titulo, tituloCompartir = titulo, descripcion, clase, cuerpo, og, jsonld, guiones = [], inicio = false, noindex = false }) {
+export function pagina(w, { ruta, titulo, tituloCompartir = titulo, descripcion, clase, cuerpo, og, jsonld, guiones = [], estilos = [], inicio = false, noindex = false }) {
   const a = w.ajustes;
   const abs = (r) => (a.url ? a.url + r : r);
   const tituloFinal = inicio ? `${a.nombre} | ${a.tituloGoogle}` : `${titulo} | ${a.nombre}`;
@@ -36,6 +38,7 @@ ${a.searchConsole ? `<meta name="google-site-verification" content="${esc(a.sear
 <link rel="preload" href="${w.fuentes.titulos}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${w.fuentes.texto}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${w.css}">
+${estilos.map((e) => `<link rel="stylesheet" href="${e}">`).join('\n')}
 ${js.map((n) => `<script type="module" src="${w.js[n]}"${n === 'medicion' ? ` data-ga="${esc(a.googleAnalytics)}"` : ''}></script>`).join('\n')}
 ${a.cloudflareAnalytics ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: a.cloudflareAnalytics })).replace(/&quot;/g, '"')}'></script>` : ''}
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
@@ -95,6 +98,7 @@ function pie(w, inicio) {
 </div>
 <nav class="pie-enlaces" aria-label="Pie de página">
 ${lista('Proyectos', [...w.lineas.filter((l) => !l.centro).map((l) => [l.nombre, `/proyectos/#${l.id}`]), ['Todos los proyectos', '/proyectos/']])}
+${lista('Ejercicios', w.generadores.map((g) => [g.titulo.replace('Ejercicios de ', ''), g.ruta]))}
 ${lista('Sobre Marcos', [['Formación', casa + '#formacion'], ['Sobre mí', casa + '#sobre-mi'], ['Contacto', casa + '#contacto']])}
 ${lista('Legal', [['Aviso legal', '/aviso-legal/'], ['Privacidad', '/privacidad/'], ['Cookies', '/cookies/']])}
 </nav>

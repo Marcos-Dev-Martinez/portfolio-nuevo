@@ -78,6 +78,7 @@ const DESENCHUFADO = `<svg class="desenchufado" viewBox="0 0 620 420" aria-hidde
 export function noEncontrada(w) {
   const pistas = [
     ...w.proyectos.map((p) => [p.titulo, `/proyectos/${p.slug}/`, `${p.slug} ${p.titulo} ${p.corto || ''}`]),
+    ...w.generadores.map((g) => [g.titulo, g.ruta, `${g.corto} ${g.titulo} generadores practicar`]),
     ['Todos los proyectos', '/proyectos/', 'proyecto portfolio trabajos webs'],
     ['Formación', '/#formacion', 'formacion estudios certificados cursos'],
     ['Sobre mí', '/#sobre-mi', 'sobre marcos quien curriculum about'],

@@ -62,9 +62,10 @@ export async function construir() {
   if (ajustes.url && !/^https:\/\/[^/]+$/.test(ajustes.url)) throw new Error('ajustes.js: «url» tiene que ser como https://marcosmartinezdev.com, sin nada detrás');
   if (ajustes.googleAnalytics && !/^G-[A-Z0-9]+$/.test(ajustes.googleAnalytics)) throw new Error('ajustes.js: «googleAnalytics» tiene que ser como G-XXXXXXXXXX');
 
-  const { lineas, formacion, proyectos, sobre } = leerContenido(raiz);
+  const { lineas, formacion, proyectos, generadores, sobre } = leerContenido(raiz);
   const { inicio } = await traer('plantillas/inicio.mjs');
   const { proyecto, indice, noEncontrada } = await traer('plantillas/proyecto.mjs');
+  const { generador } = await traer('plantillas/generador.mjs');
   const { legales } = await traer('plantillas/legales.mjs');
 
   rmSync(dist, { recursive: true, force: true });
@@ -107,9 +108,9 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   // Tipografías, estilos y guiones
   const fuentes = { titulos: conHuella('saira-condensed-800.woff2', readFileSync(join(raiz, 'publico/fuentes/saira-condensed-800.woff2'))), texto: conHuella('overpass-variable.woff2', readFileSync(join(raiz, 'publico/fuentes/overpass-variable.woff2'))) };
   const colores = leer('publico/css/colores.css');
-  const estilos = [colores, ...['base', 'inicio', 'proyecto'].map((n) => leer(`publico/css/${n}.css`)), cssMapa].join('\n')
-    .replace('FUENTE_TITULOS', fuentes.titulos).replace('FUENTE_TEXTO', fuentes.texto)
-    .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n{2,}/g, '\n');
+  const encoger = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n{2,}/g, '\n');
+  const estilos = encoger([colores, ...['base', 'inicio', 'proyecto'].map((n) => leer(`publico/css/${n}.css`)), cssMapa].join('\n')
+    .replace('FUENTE_TITULOS', fuentes.titulos).replace('FUENTE_TEXTO', fuentes.texto));
   const js = {};
   for (const f of readdirSync(join(raiz, 'publico/js'))) js[f.replace('.js', '')] = conHuella(f, leer('publico/js', f));
   const color = (n) => colores.match(new RegExp(`--${n}:\\s*(#[0-9a-f]{6})`, 'i'))[1];
@@ -133,10 +134,13 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   await sharp(Buffer.from(pintar('compartir.svg'))).png({ palette: true }).toFile(join(dist, 'compartir.png'));
   for (const f of readdirSync(join(raiz, 'publico/fuentes')).filter((f) => f.endsWith('.txt'))) cpSync(join(raiz, 'publico/fuentes', f), join(dist, 'licencias', f));
   cpSync(join(raiz, 'publico/logos/LICENCIA.txt'), join(dist, 'licencias/LICENCIA-Bootstrap-Icons.txt'));
+  cpSync(join(raiz, 'publico/librerias/LICENCIA-sql.js.txt'), join(dist, 'licencias/LICENCIA-sql.js.txt'));
 
   const w = {
-    ajustes, lineas, formacion, proyectos, sobre, mapa, img, js, fuentes,
+    ajustes, lineas, formacion, proyectos, generadores, sobre, mapa, img, js, fuentes,
     css: conHuella('web.css', estilos),
+    cssGeneradores: conHuella('generadores.css', encoger(leer('publico/css/generadores.css'))),
+    sqlite: conHuella('sqlite.js', readFileSync(join(raiz, 'publico/librerias/sql-asm.js'))),
     colores: { fondo: color('fondo') },
     foto: ajustes.foto ? img(ajustes.foto, `Foto de ${ajustes.nombre}`, '116px', { eager: true }) : '',
     og: '/compartir.png',
@@ -152,6 +156,7 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   escribir('index.html', inicio(w));
   escribir('proyectos/index.html', indice(w));
   for (const p of proyectos) { rutas.push(`/proyectos/${p.slug}/`); escribir(`proyectos/${p.slug}/index.html`, proyecto(w, p)); }
+  for (const g of generadores) { rutas.push(g.ruta); escribir(g.ruta.slice(1) + 'index.html', generador(w, g)); }
   for (const l of legales(w)) { rutas.push(l.ruta); escribir(l.ruta.slice(1) + 'index.html', l.html); }
   escribir('404.html', noEncontrada(w));
 
@@ -194,6 +199,7 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
 /politica-cookies /cookies/ 301
 /divulgacion.html / 301
 /divulgacion / 301
+/generadores/ /#generadores 302
 `);
   pasarADist();
   console.log(`Web lista en dist/: ${rutas.length + 1} páginas, ${proyectos.length} proyectos (${((Date.now() - inicioReloj) / 1000).toFixed(1)} s)${ajustes.url ? '' : '\nSin dominio todavía: los buscadores no la guardarán.'}`);

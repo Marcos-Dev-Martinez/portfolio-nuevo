@@ -23,6 +23,7 @@ export function legales(w) {
 <p>Los textos, el diseño y el código de esta web son míos, salvo lo que se indica aquí. No se pueden copiar para usarlos como propios sin permiso. El código de los proyectos que está publicado en GitHub se rige por lo que diga cada repositorio.</p>
 <ul>
 <li>Las capturas de los proyectos enseñan trabajos propios. Las marcas, portadas de discos e imágenes que aparecen dentro son de sus titulares.</li>
+<li>El generador de SQL usa <a href="https://sql.js.org" target="_blank" rel="noopener">sql.js<span class="oculto"> (se abre en otra pestaña)</span></a>, que es SQLite para el navegador, con licencia MIT.</li>
 <li>Las tipografías Saira Condensed y Overpass tienen licencia SIL Open Font License 1.1 y se sirven desde esta misma web.</li>
 </ul>
 <h2>Qué parte es de la IA</h2>
@@ -51,6 +52,7 @@ export function legales(w) {
 <h2>Si solo miras la web</h2>
 <p>La web está alojada en Cloudflare, Inc. Para enseñarte la página y protegerla de ataques, Cloudflare recibe tu dirección IP y los datos técnicos de la conexión, como hace cualquier servidor. La base legal es el interés legítimo en que la web funcione y sea segura (artículo 6.1.f del RGPD). Cloudflare actúa como encargado del tratamiento, con las cláusulas contractuales tipo de la Comisión Europea para los datos que salgan de Europa.</p>
 <p>Las tipografías y las imágenes se sirven desde esta misma web, así que tu navegador no se conecta con otras empresas al entrar${cf || ga ? ', salvo lo que se explica en el siguiente apartado' : ''}.</p>
+<p>En los generadores de ejercicios, lo que escribes se corrige dentro de tu navegador. No me llega a mí ni a nadie.</p>
 ${cf || ga ? '<h2>Estadísticas de visitas</h2>' : ''}
 ${cf ? '<p><strong>Cloudflare Web Analytics.</strong> Cuenta las visitas y mide lo que tarda en cargar cada página. No usa cookies, no guarda nada en tu dispositivo y no te reconoce de una visita a otra. La base legal es el interés legítimo en saber si la web funciona bien.</p>' : ''}
 ${ga ? `<p><strong>Google Analytics 4.</strong> Solo se carga si pulsas «Aceptar» en el aviso de cookies. Me dice cuántas personas entran, desde qué país, con qué tipo de dispositivo, qué páginas miran y qué enlaces pulsan. Los datos de cada visitante se borran a los 2 meses; después solo quedan los totales. Lo presta Google Ireland Limited, y los datos pueden tratarse en Estados Unidos bajo el Marco de Privacidad de Datos UE-EE. UU. He desactivado las funciones de publicidad. La base legal es tu consentimiento, y lo puedes retirar con el botón «Cambiar mi elección de cookies» que hay al final de cada página. Los detalles están en la <a href="/cookies/">política de cookies</a>.</p>` : ''}
@@ -69,6 +71,7 @@ ${ga ? `<p><strong>Google Analytics 4.</strong> Solo se carga si pulsas «Acepta
 <thead><tr><th scope="col">Nombre</th><th scope="col">De quién</th><th scope="col">Para qué</th><th scope="col">Cuánto dura</th><th scope="col">¿Pide permiso?</th></tr></thead>
 <tbody>
 <tr><td><code>eleccion-cookies</code></td><td>Esta web</td><td>Recordar si has aceptado o rechazado, para no preguntarte en cada página. No es una cookie: se guarda en el almacenamiento local.</td><td>12 meses</td><td>No, es necesaria</td></tr>
+<tr><td><code>ipv4-…</code>, <code>vlsm-…</code>, <code>ipv6gen…</code> y <code>sqlgen…</code></td><td>Esta web</td><td>Solo si usas los generadores de ejercicios: recordar el nivel que eliges, cuántos llevas resueltos y el SQL que tienes a medias. Es almacenamiento local y no sale de tu dispositivo.</td><td>Hasta que lo borres</td><td>No, hace falta para lo que pides</td></tr>
 <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Distinguir a una persona de otra al contar visitas</td><td>13 meses</td><td>Sí</td></tr>
 <tr><td><code>_ga_${esc(a.googleAnalytics.replace(/^G-/, ''))}</code></td><td>Google Analytics</td><td>Mantener el estado de la visita</td><td>13 meses</td><td>Sí</td></tr>
 </tbody></table></div>
@@ -83,7 +86,7 @@ ${cf ? '<h2>Cloudflare Web Analytics</h2><p>También mide visitas, pero sin cook
 <p>Artículo 22.2 de la Ley 34/2002 (LSSI-CE), Reglamento (UE) 2016/679 (RGPD), Ley Orgánica 3/2018 y la guía sobre cookies de la Agencia Española de Protección de Datos.</p>` : `
 <div class="resumen-legal"><p><strong>En corto:</strong> esta web no usa cookies. Por eso no sale ningún aviso al entrar.</p></div>
 <h2>Qué se guarda en tu navegador</h2>
-<p>Nada. No hay cookies propias ni de otras empresas, ni almacenamiento local, ni píxeles de seguimiento.</p>
+<p>No hay cookies propias ni de otras empresas, ni píxeles de seguimiento. Si usas los generadores de ejercicios, tu navegador recuerda el nivel que eliges, cuántos llevas resueltos y el SQL que tienes a medias. Es almacenamiento local, no sale de tu dispositivo y lo puedes borrar cuando quieras.</p>
 ${cf ? '<h2>Estadísticas de visitas</h2><p>Uso Cloudflare Web Analytics, que cuenta visitas sin cookies y sin guardar nada en tu dispositivo.</p>' : ''}
 <h2>Los enlaces</h2>
 <p>Si pulsas un enlace a otra web, como GitHub o uno de mis proyectos, esa web puede usar sus propias cookies. Aquí no se carga nada suyo hasta que lo pulsas.</p>

@@ -13,6 +13,8 @@
   --tinta: #000000;        /* textos y bordes */
   --suave: #4D4D4D;        /* textos secundarios */
   --raya: #C7C7C7;         /* líneas finas */
+  --bien: #00743A;         /* aciertos y fallos en los generadores */
+  --mal: #C4141A;
 
   /* Color principal: botones, contacto, zonas grandes */
   --principal: #0774CA;

@@ -1,0 +1,30 @@
+<div class="g-opciones">
+<div class="opt" id="modes" role="group" aria-label="Tipo de ejercicio">
+<button class="pill" type="button" data-mode="ip">IP y máscara</button>
+<button class="pill" type="button" data-mode="sub">Subnetting</button>
+</div>
+<div class="opt" role="group" aria-label="Clase"><span>Clase</span><div class="opt" id="clsopt"></div></div>
+<div class="opt" id="askwrap" role="group" aria-label="Qué te piden"><span>Te piden</span><div class="opt" id="askopt"></div></div>
+<label class="chk" id="rfcwrap"><input type="checkbox" id="rfc"> RFC 950</label>
+</div>
+<section class="prob" aria-labelledby="plbl">
+<div aria-live="polite"><p class="lbl" id="plbl"></p><p class="big" id="big"></p><p class="given" id="given"></p></div>
+<div class="meta"><p>Tiempo <b id="time">0:00</b></p><p>Resueltos <b id="solved">0</b></p></div>
+</section>
+<div class="bitsbox" id="bitsbox"></div>
+<section class="form" aria-label="Tus respuestas"><div class="fields" id="fields"></div><div class="qs" id="qs"></div></section>
+<div class="actions">
+<button class="boton" id="check" type="button">Comprobar</button>
+<button class="boton hueco" id="show" type="button">Ver solución</button>
+<button class="boton hueco" id="new" type="button">Nuevo ejercicio</button>
+</div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<section class="sol" id="sol" hidden aria-labelledby="solh">
+<h2 id="solh">Solución</h2>
+<div id="solbits"></div>
+<div class="soltop"><div class="tabla" tabindex="0" role="region" aria-label="Tabla con la solución"><table id="soltable"></table></div><div><h3>Cómo se saca</h3><ol class="steps" id="steps"></ol></div></div>
+</section>
+<details class="chuleta"><summary>Chuleta</summary>
+<div class="cheat"><div class="tabla" tabindex="0" role="region" aria-label="Clases"><table id="cheatcls"></table></div><div class="tabla" tabindex="0" role="region" aria-label="Prefijos y máscaras"><table id="cheatpre"></table></div></div>
+</details>
+<p class="note" id="note"></p>

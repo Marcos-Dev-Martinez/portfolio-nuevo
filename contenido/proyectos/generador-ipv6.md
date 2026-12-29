@@ -7,13 +7,13 @@ tipo: Generador de ejercicios
 fecha: 2026
 con: HTML, CSS, JavaScript, Claude
 imagen: ipv6.webp
-alt: Generador de IPv6 con las cifras de la subred en rojo dentro de la dirección completa
-web: https://claude.ai/artifact/4oTpkuhep5zPLejYQg8mhN
+alt: Generador de IPv6 con las cifras que hay que calcular en naranja dentro de la dirección completa
+web: /generadores/ipv6/
 boton: Abrir generador
 resumen: Abreviar, expandir, tipos de dirección y subredes.
 encorto: sirve para perderle el miedo a las direcciones largas. Practicas a abreviarlas, a expandirlas, a saber de qué tipo son y a sacar subredes.
-buscador: Ejercicios de IPv6: abreviar, expandir y subredes
-descripcion: Generador de ejercicios de IPv6 para practicar a abreviar y expandir direcciones, reconocer su tipo y calcular subredes, con pistas y solución explicada.
+buscador: Generador de IPv6: cómo es y qué se practica
+descripcion: Cómo es mi generador de ejercicios de IPv6: los cuatro tipos de ejercicio, las ayudas para leer direcciones largas y quién hizo qué.
 ---
 
 ## Para qué sirve
@@ -30,12 +30,12 @@ Una dirección IPv6 tiene 32 cifras hexadecimales. Hay dos reglas para acortarla
 ## Lo que ayuda a entenderlo
 
 - Los ocho grupos se rellenan mientras escribes, así ves cómo se lee tu respuesta.
-- En las subredes, las cifras que tienes que calcular salen en rojo.
+- En las subredes, las cifras que tienes que calcular salen en naranja.
 - Hay pista, solución explicada y una chuleta con las dos reglas.
 
 ## Quién hizo qué
 
 :::reparto
 yo: En clase teníamos dosieres con ejercicios y me parecían pocos, así que le pedí a Claude un generador para practicar más.
-ia: Claude escribió el código. Está publicado como artefacto de Claude.
+ia: Claude escribió el código. Empezó como un artefacto de Claude y ahora está en esta web.
 :::

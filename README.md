@@ -22,6 +22,7 @@ Su puerto en el mapa, su página, el índice, las fotos para móvil, la imagen p
 | Los textos de un proyecto | `contenido/proyectos/` |
 | Lo que sale en Google: tu título y tu texto | `ajustes.js` |
 | Lo que sale en Google de cada proyecto | `buscador:` y `descripcion:`, en su archivo |
+| Los generadores de ejercicios: título, texto y lo que sale en Google | `contenido/generadores/` |
 | Los certificados | `contenido/formacion.json` |
 | «Sobre mí»: textos, idiomas y conocimientos | `contenido/sobre-mi.json` |
 | Los cables del mapa y sus nombres | `contenido/lineas.json` |
@@ -79,6 +80,16 @@ foto-2.webp | Qué se ve
 
 Si falta un dato o hay algo mal escrito, la web no se publica y el mensaje dice qué archivo arreglar. La que ya estaba publicada sigue igual.
 
+## Los generadores de ejercicios
+
+Están en `/generadores/ipv4/`, `/vlsm/`, `/ipv6/` y `/sql/`. Cada uno tiene tres piezas con el mismo nombre:
+
+- `contenido/generadores/ipv4.md`: el título, el texto de debajo y lo que sale en Google.
+- `plantillas/generadores/ipv4.html`: las casillas y los botones.
+- `publico/js/gen-ipv4.js`: cómo se inventa y se corrige cada ejercicio. Los 57 de SQL están escritos ahí, en `EX`.
+
+El diseño de los cuatro está en `publico/css/generadores.css`. Lo que hace cada persona se guarda en su navegador (nivel, resueltos y SQL a medias) y no se envía a ningún sitio.
+
 ## Lo que se hace solo
 
 - **Con cada push**, Cloudflare construye la web y la publica.
@@ -129,7 +140,7 @@ La web queda en `marcosmartinez.<tu-cuenta>.workers.dev`. Mientras no haya domin
 La parte de la web ya está hecha y se actualiza sola: títulos, textos, datos sobre quién eres, mapa del sitio e imágenes. Con el dominio puesto, falta esto, una sola vez:
 
 1. **Google Search Console:** añade el dominio, verifícalo por DNS y envía `sitemap.xml`. En «Inspección de URLs», pide que indexe la portada. En Ajustes → IA generativa en la Búsqueda, comprueba que está en «Incluir».
-2. **Bing Webmaster Tools:** importa el sitio desde Search Console. De Bing beben Copilot y otras IA.
+2. **Bing Webmaster Tools:** importa el sitio desde Search Console, o añádelo a mano y verifícalo por DNS. De Bing beben Copilot y otras IA.
 3. **Cloudflare:** activa Crawler Hints, que avisa a los buscadores cuando cambias algo. En los ajustes de rastreadores de IA, deja permitidos los de búsqueda.
 4. **El mismo nombre en todas partes:** «Marcos Martínez, desarrollador web en Valencia» en LinkedIn y GitHub, los dos con el enlace a esta web.
 5. **Enlaces desde tus webs:** un «Hecho por Marcos Martínez» en el pie de cada una, apuntando aquí.
@@ -149,11 +160,11 @@ ajustes.js          lo que cambia de un día para otro
 contenido/          los textos
 imagenes/           las capturas originales
 plantillas/         el HTML de cada tipo de página
-publico/            estilos, guiones, tipografías e iconos
+publico/            estilos, guiones, tipografías, iconos y librerías
 herramientas/       lo que monta y revisa la web
 wrangler.jsonc      cómo se publica en Cloudflare
 .github/workflows/  las revisiones automáticas
 dist/               la web ya montada (se genera sola, no se sube)
 ```
 
-Las tipografías son Saira Condensed y Overpass, con licencia SIL Open Font License 1.1. Los iconos de correo, LinkedIn y GitHub son de Bootstrap Icons, con licencia MIT.
+Las tipografías son Saira Condensed y Overpass, con licencia SIL Open Font License 1.1. El SQL lo ejecuta [sql.js](https://sql.js.org) 1.17.0, con licencia MIT. Los iconos de correo, LinkedIn y GitHub son de Bootstrap Icons, con licencia MIT.

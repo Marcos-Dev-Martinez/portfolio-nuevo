@@ -10,7 +10,7 @@ import { leerContenido } from './contenido.mjs';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { proyectos, formacion } = leerContenido(raiz);
 const enlaces = new Map();
-const apuntar = (url, donde) => { if (url) enlaces.set(url, [...(enlaces.get(url) || []), donde]); };
+const apuntar = (url, donde) => { if (url?.startsWith('https://')) enlaces.set(url, [...(enlaces.get(url) || []), donde]); };
 for (const p of proyectos) {
   apuntar(p.web, p.titulo);
   apuntar(p.codigo, `${p.titulo} (código)`);

@@ -1,0 +1,74 @@
+<div class="g-opciones">
+<div class="opt" id="cats" role="group" aria-label="Tipo de ejercicio">
+<button class="pill" type="button" data-cat="basico">Tablas básicas</button>
+<button class="pill" type="button" data-cat="restric">Restricciones</button>
+<button class="pill" type="button" data-cat="fk">Claves ajenas</button>
+<button class="pill" type="button" data-cat="alter">Modificar y borrar</button>
+<button class="pill" type="button" data-cat="dml">Insertar y modificar</button>
+<button class="pill" type="button" data-cat="select">Consultas</button>
+<button class="pill" type="button" data-cat="join">Uniones (JOIN)</button>
+<button class="pill" type="button" data-cat="mix">Mezcla</button>
+</div>
+</div>
+<section class="work" aria-label="Ejercicio" data-sqlite="{{SQLITE}}">
+<div class="enunciado">
+<div aria-live="polite"><p class="lbl" id="plbl"></p><h2 class="ttl" id="ttl">Ejercicio</h2><div class="txt" id="txt"></div></div>
+<div class="exists" id="exists" hidden><p class="lbl" id="exlbl">Ya existe en la base de datos (no lo vuelvas a crear):</p><pre id="setup" tabindex="0"></pre><div id="datapanel"></div></div>
+</div>
+<div>
+<div class="edhead"><label for="sql">Tu SQL</label><div class="meta"><p>Tiempo <b id="time">0:00</b></p><p>Resueltos <b id="solved">0</b></p></div></div>
+<textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="teclas" placeholder="CREATE TABLE ..."></textarea>
+<p class="used" id="teclas">Con Ctrl e Intro se comprueba (⌘ e Intro en Mac). Tab mete dos espacios; para salir del cuadro con el teclado, pulsa Esc y después Tab.</p>
+</div>
+</section>
+<div class="actions">
+<button class="boton" id="check" type="button" disabled>Cargando SQLite…</button>
+<button class="boton hueco" id="hint" type="button">Pista</button>
+<button class="boton hueco" id="show" type="button">Ver solución</button>
+<button class="boton hueco" id="new" type="button">Nuevo ejercicio</button>
+</div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<section class="res" id="res" hidden aria-labelledby="resh"><h3 id="resh">Así ha quedado tu base de datos</h3><div class="cards" id="mine"></div></section>
+<section class="sol" id="sol" hidden aria-labelledby="solh">
+<h2 id="solh">Solución</h2>
+<div class="soltop"><div><pre id="solsql" tabindex="0"></pre><ul class="steps" id="solnotes"></ul></div><div class="cards" id="solcards"></div></div>
+</section>
+<details class="chuleta"><summary>Chuleta de SQL (DDL en SQLite)</summary>
+<div class="cheat ancha">
+<div><h3>Crear y borrar</h3><pre tabindex="0">CREATE TABLE t ( ... );
+CREATE TABLE IF NOT EXISTS t ( ... );
+DROP TABLE t;
+DROP TABLE IF EXISTS t;</pre></div>
+<div><h3>Restricciones</h3><pre tabindex="0">id INTEGER PRIMARY KEY,
+dni TEXT UNIQUE NOT NULL,
+cuota REAL DEFAULT 30,
+edad INTEGER CHECK (edad &gt;= 16),
+PRIMARY KEY (a, b)   -- clave compuesta</pre></div>
+<div><h3>Claves ajenas</h3><pre tabindex="0">FOREIGN KEY (id_socio)
+  REFERENCES socios(id)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE</pre><p>Opciones: <code>CASCADE</code>, <code>SET NULL</code>, <code>SET DEFAULT</code>, <code>RESTRICT</code>, <code>NO ACTION</code> (la de por defecto). En DBeaver acuérdate de <code>PRAGMA foreign_keys = ON;</code> cada vez que conectes (aquí ya está activado).</p></div>
+<div><h3>Modificar</h3><pre tabindex="0">ALTER TABLE t ADD COLUMN c TEXT;
+ALTER TABLE t RENAME TO t2;
+ALTER TABLE t RENAME COLUMN a TO b;
+ALTER TABLE t DROP COLUMN c;</pre><p>En SQLite no existen <code>TRUNCATE</code> (usa <code>DELETE FROM t;</code>), <code>MODIFY COLUMN</code> ni <code>AUTO_INCREMENT</code> (un <code>INTEGER PRIMARY KEY</code> ya se numera solo).</p></div>
+<div><h3>Insertar, modificar y borrar filas</h3><pre tabindex="0">INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y');
+UPDATE t SET precio = 89.99 WHERE id = 1;  -- ¡el WHERE!
+DELETE FROM t WHERE stock = 0;</pre><p>Sin <code>WHERE</code>, <code>UPDATE</code> y <code>DELETE</code> afectan a <b>todas</b> las filas.</p></div>
+<div><h3>Consultas</h3><pre tabindex="0">SELECT titulo, precio
+FROM videojuegos
+WHERE genero = 'Acción' AND stock &gt; 0
+  AND precio BETWEEN 30 AND 80
+  AND titulo LIKE 'F%'   -- empieza por F
+ORDER BY precio DESC
+LIMIT 2;</pre><p><code>'F%'</code> empieza por F, <code>'%F%'</code> contiene una F. Textos con comillas simples rectas.</p></div>
+<div><h3>Agrupar</h3><pre tabindex="0">SELECT genero, COUNT(*) AS juegos
+FROM videojuegos
+GROUP BY genero
+HAVING COUNT(*) &gt; 1;</pre><p><code>WHERE</code> filtra filas antes de agrupar; <code>HAVING</code> filtra grupos después. <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MAX</code>, <code>MIN</code>.</p></div>
+<div><h3>Unir tablas</h3><pre tabindex="0">SELECT v.titulo, d.nombre
+FROM videojuegos v
+LEFT JOIN desarrolladoras d
+  ON v.id_desarrolladora = d.id_desarrolladora;</pre><p><code>INNER JOIN</code>: solo las filas con pareja. <code>LEFT JOIN</code>: todas las de la izquierda, con NULL si no hay pareja. <code>COALESCE(x, 0)</code> cambia NULL por 0.</p></div>
+</div>
+</details>

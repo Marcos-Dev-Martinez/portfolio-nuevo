@@ -12,6 +12,7 @@ const enLinea = (s) =>
   esc(s)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(\d)\^(\d+)/g, '$1<sup>$2</sup>') // 2^13
     .replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|#|mailto:)[^)\s]+)\)/g, '<a href="$2">$1</a>');
 
 const pares = (lineas) =>

@@ -1,0 +1,31 @@
+<div class="g-opciones">
+<div class="opt" id="levels" role="group" aria-label="Nivel"></div>
+<p class="lvdesc" id="lvdesc"></p>
+</div>
+<section class="prob" aria-labelledby="netlbl">
+<div aria-live="polite"><p class="lbl" id="netlbl">Red de partida</p><p class="big" id="net"></p></div>
+<div class="meta"><p>Tiempo <b id="time">0:00</b></p><p>Resueltos <b id="solved">0</b></p></div>
+<ul class="reqs" id="reqs" aria-label="Redes que hay que repartir"></ul>
+</section>
+<div class="reparto-red" id="strip"></div>
+<p class="used" id="used"></p>
+<section class="rejilla" aria-label="Tus respuestas">
+<div class="head" aria-hidden="true"><span>Subred</span><span>Red</span><span>Prefijo</span><span>Máscara</span><span>Primer host</span><span>Último host</span><span>Broadcast</span></div>
+<div id="rows"></div>
+</section>
+<div class="actions">
+<button class="boton" id="check" type="button">Comprobar</button>
+<button class="boton hueco" id="show" type="button">Ver solución</button>
+<button class="boton hueco" id="new" type="button">Nuevo ejercicio</button>
+</div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<section class="sol" id="sol" hidden aria-labelledby="solh">
+<h2 id="solh">Solución</h2>
+<p class="used">Ordenadas de mayor a menor y seguidas, sin huecos.</p>
+<div class="reparto-red" id="solstrip"></div>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla con la solución"><table class="stack" id="soltable"></table></div>
+</section>
+<details class="chuleta"><summary>Chuleta de prefijos</summary>
+<div class="tabla cheat-una" tabindex="0" role="region" aria-label="Prefijos y máscaras"><table class="stack" id="cheat"></table></div>
+</details>
+<p class="note">Se corrige de mayor a menor y sin huecos. Si dos subredes tienen el mismo tamaño, vale cualquier orden entre ellas. El prefijo lo puedes escribir como /26 o como 26, y con Intro también compruebas.</p>

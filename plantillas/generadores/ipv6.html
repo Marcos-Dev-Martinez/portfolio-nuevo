@@ -1,0 +1,39 @@
+<div class="g-opciones">
+<div class="opt" id="modes" role="group" aria-label="Tipo de ejercicio">
+<button class="pill" type="button" data-mode="abrev">Abreviar</button>
+<button class="pill" type="button" data-mode="expand">Expandir</button>
+<button class="pill" type="button" data-mode="tipo">¿Qué tipo es?</button>
+<button class="pill" type="button" data-mode="sub">Subredes</button>
+</div>
+<div class="opt" id="opts"></div>
+</div>
+<section class="prob" aria-labelledby="plbl">
+<div aria-live="polite"><p class="lbl" id="plbl"></p><p class="big larga" id="big"></p><p class="given" id="given"></p></div>
+<div class="meta"><p>Tiempo <b id="time">0:00</b></p><p>Resueltos <b id="solved">0</b></p></div>
+</section>
+<div class="cifras-hex" id="strip"></div>
+<section class="form" aria-label="Tu respuesta"><div class="fields" id="fields"></div></section>
+<div class="actions">
+<button class="boton" id="check" type="button">Comprobar</button>
+<button class="boton hueco" id="hint" type="button">Pista</button>
+<button class="boton hueco" id="show" type="button">Ver solución</button>
+<button class="boton hueco" id="new" type="button">Nuevo ejercicio</button>
+</div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<section class="sol" id="sol" hidden aria-labelledby="solh">
+<h2 id="solh">Solución</h2>
+<div class="cifras-hex" id="solstrip"></div>
+<div class="soltop"><div class="tabla" tabindex="0" role="region" aria-label="Tabla con la solución"><table id="soltable"></table></div><div><h3>Cómo se saca</h3><ol class="steps" id="steps"></ol></div></div>
+</section>
+<details class="chuleta"><summary>Chuleta</summary>
+<div class="cheat">
+<div>
+<h2 class="menor">Las dos reglas</h2>
+<p><b>Regla 1:</b> quita los ceros a la izquierda de cada grupo. <code>00FE</code> → <code>FE</code>, <code>0000</code> → <code>0</code>. Los de la derecha se quedan: <code>9800</code> sigue siendo <code>9800</code>.</p>
+<p><b>Regla 2:</b> cambia una racha de grupos que son todo ceros por <code>::</code>. Solo una vez por dirección, y en la racha más larga.</p>
+<p><b>Para expandir:</b> cuenta los grupos que hay. El <code>::</code> vale los que faltan hasta 8. Cada grupo, con 4 cifras.</p>
+</div>
+<div class="tabla" tabindex="0" role="region" aria-label="Tipos de dirección"><table id="cheattypes"></table></div>
+<div class="tabla" tabindex="0" role="region" aria-label="Subredes"><table id="cheatsub"></table></div>
+</div>
+</details>

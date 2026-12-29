@@ -8,12 +8,12 @@ fecha: 2026
 con: HTML, CSS, JavaScript, SQLite, Claude
 imagen: sql.webp
 alt: Generador de SQL con el enunciado, la tabla de datos y el cuadro para escribir la consulta
-web: https://claude.ai/artifact/YZ3gDxSudth1pF6FPDYf2o
+web: /generadores/sql/
 boton: Abrir generador
 resumen: Un SQLite de verdad comprueba tu consulta en el navegador.
 encorto: te pone un ejercicio de bases de datos, escribes el SQL y lo ejecuta de verdad. No compara tu texto con una respuesta: mira si funciona.
-buscador: 57 ejercicios de SQL que se corrigen solos
-descripcion: Ejercicios de SQL para hacer en el navegador: crear tablas, claves ajenas, insertar, consultas y JOIN. Ejecuta tu consulta y comprueba si funciona.
+buscador: Generador de SQL: cómo es y cómo corrige
+descripcion: Cómo es mi generador de ejercicios de SQL: 57 ejercicios de siete temas que se ejecutan con SQLite en el navegador, y quién hizo qué.
 ---
 
 ## Para qué sirve
@@ -45,5 +45,5 @@ Son 57 ejercicios, y también hay un modo que los mezcla.
 
 :::reparto
 yo: En clase teníamos dosieres con ejercicios y me parecían pocos, así que le pedí a Claude un generador para practicar más.
-ia: Claude escribió el código. Está publicado como artefacto de Claude.
+ia: Claude escribió el código. Empezó como un artefacto de Claude y ahora está en esta web.
 :::
