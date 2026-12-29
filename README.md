@@ -1,0 +1,157 @@
+# Portfolio de Marcos Martínez
+
+Mi web: un mapa de red en el que cada proyecto es un puerto. HTML, CSS y JavaScript, sin frameworks. Un programa pequeño de Node monta las páginas y Cloudflare las publica solo con cada push.
+
+## El día a día
+
+**Añadir un proyecto**
+
+1. Copia `contenido/proyectos/_plantilla.md` con otro nombre, en minúsculas y con guiones: `mi-proyecto.md`. Si tienes Node, lo hace `npm run nuevo -- "Mi proyecto"`.
+2. Guarda la captura en `imagenes/proyectos/`. Mejor si es horizontal y de 1600 × 900.
+3. Rellena los datos y el texto, y borra la línea `borrador: sí`.
+4. Commit y push. En uno o dos minutos está publicado.
+
+Su puerto en el mapa, su página, el índice, las fotos para móvil, la imagen para redes y el mapa del sitio se hacen solos.
+
+**Cambiar otras cosas**
+
+| Quiero cambiar… | Está en… |
+|---|---|
+| Los colores | `publico/css/colores.css` |
+| Dominio, correo, analíticas, foto, proyecto que sale abierto | `ajustes.js` |
+| Los textos de un proyecto | `contenido/proyectos/` |
+| Lo que sale en Google: tu título y tu texto | `ajustes.js` |
+| Lo que sale en Google de cada proyecto | `buscador:` y `descripcion:`, en su archivo |
+| Los certificados | `contenido/formacion.json` |
+| «Sobre mí»: textos, idiomas y conocimientos | `contenido/sobre-mi.json` |
+| Los cables del mapa y sus nombres | `contenido/lineas.json` |
+| Los textos de la portada | `plantillas/inicio.mjs` |
+| Aviso legal, privacidad y cookies | `plantillas/legales.mjs` |
+| El icono de la pestaña | `publico/iconos/favicon.svg`: de ahí salen todos los tamaños |
+
+## Cómo se escribe un proyecto
+
+Arriba, entre las dos líneas de `---`, van los datos. Debajo, el texto:
+
+```
+## Un título            → sale también en el índice de la página
+Un párrafo normal.
+- Una lista
+1. Una lista con números
+**negrita**   [un enlace](https://ejemplo.com)
+```
+
+Y hay bloques especiales. Todos se cierran con `:::`.
+
+```
+:::cifras               Números grandes
+4:00 | para salir
+:::
+
+:::fichas Un título     Casillas con un número o una letra
+7 | Cuadro eléctrico
+:::
+
+:::fallo                Un problema y cómo se resolvió
+fallo: Qué pasaba.
+arreglo: Qué cambié.
+:::
+
+:::reparto              Quién hizo qué, en los proyectos con IA
+yo: Lo que hice yo.
+ia: Lo que hizo la IA.
+:::
+
+:::abrir                Tarjetas con su enlace (si quieres foto, ponla delante: foto.webp | …)
+Nombre | Qué es | https://ejemplo.com
+:::
+
+:::imagen foto.webp     Una captura a lo ancho
+alt: Qué se ve.
+pie: Lo que sale debajo.
+:::
+
+:::imagenes             Capturas verticales, una al lado de otra
+foto-1.webp | Qué se ve
+foto-2.webp | Qué se ve
+:::
+```
+
+Si falta un dato o hay algo mal escrito, la web no se publica y el mensaje dice qué archivo arreglar. La que ya estaba publicada sigue igual.
+
+## Lo que se hace solo
+
+- **Con cada push**, Cloudflare construye la web y la publica.
+- **Con cada push**, GitHub revisa enlaces internos, fotos sin descripción, títulos y contraste de los colores.
+- **Cada lunes**, GitHub comprueba que todos los proyectos enlazados siguen abiertos y que ningún certificado caduca en menos de 30 días. Si encuentra algo, abre un *issue* y te llega un correo.
+
+## Verla en el ordenador
+
+Hace falta [Node](https://nodejs.org) 22.
+
+```
+npm install
+npm run dev        # abre http://localhost:8787
+npm run revisar    # la misma revisión que hace GitHub
+```
+
+## Ponerla en marcha
+
+### 1. Publicarla en Cloudflare
+
+1. Sube esta carpeta a un repositorio nuevo de GitHub.
+2. Crea una cuenta gratuita en [dash.cloudflare.com](https://dash.cloudflare.com).
+3. En **Workers & Pages**, crea una aplicación importando un repositorio, conecta GitHub y elige este.
+4. Deja estos valores y publica:
+   - Nombre del proyecto: `marcosmartinez`, igual que en `wrangler.jsonc`
+   - Build command: `npm run build`
+   - Deploy command: `npx wrangler deploy`
+
+La web queda en `marcosmartinez.<tu-cuenta>.workers.dev`. Mientras no haya dominio, los buscadores no la guardan.
+
+### 2. El dominio
+
+1. Cómpralo en un registrador que venda `.es`. Cloudflare no los vende.
+2. En Cloudflare, añade el dominio con el plan gratuito. Te da dos *nameservers*.
+3. En el registrador, cambia los *nameservers* del dominio por esos dos.
+4. Cuando Cloudflare diga que está activo, pon `url` en `ajustes.js` y quita las barras de `routes` en `wrangler.jsonc`.
+5. Commit y push. Se encienden solos el mapa del sitio, la imagen para redes y los buscadores.
+
+### 3. Las analíticas
+
+- **Google Analytics:** crea la propiedad y pega su identificador (`G-…`) en `ajustes.js`. El aviso de cookies y las páginas legales cambian solos. En la propiedad, pon la retención de datos en 2 meses.
+- **Cloudflare Web Analytics:** crea el sitio y pega el `token` en `ajustes.js`.
+
+### 4. Que te encuentren
+
+La parte de la web ya está hecha y se actualiza sola: títulos, textos, datos sobre quién eres, mapa del sitio e imágenes. Con el dominio puesto, falta esto, una sola vez:
+
+1. **Google Search Console:** añade el dominio, verifícalo por DNS y envía `sitemap.xml`. En «Inspección de URLs», pide que indexe la portada. En Ajustes → IA generativa en la Búsqueda, comprueba que está en «Incluir».
+2. **Bing Webmaster Tools:** importa el sitio desde Search Console. De Bing beben Copilot y otras IA.
+3. **Cloudflare:** activa Crawler Hints, que avisa a los buscadores cuando cambias algo. En los ajustes de rastreadores de IA, deja permitidos los de búsqueda.
+4. **El mismo nombre en todas partes:** «Marcos Martínez, desarrollador web en Valencia» en LinkedIn y GitHub, los dos con el enlace a esta web.
+5. **Enlaces desde tus webs:** un «Hecho por Marcos Martínez» en el pie de cada una, apuntando aquí.
+
+### 5. La web antigua
+
+La de Firebase se queda, pero mandando a la nueva. En su `firebase.json`, dentro de `hosting`:
+
+```json
+"redirects": [{ "source": "/:ruta*", "destination": "https://marcosmartinez.es/:ruta", "type": 301 }]
+```
+
+## Cómo está organizado
+
+```
+ajustes.js          lo que cambia de un día para otro
+contenido/          los textos
+imagenes/           las capturas originales
+plantillas/         el HTML de cada tipo de página
+publico/            estilos, guiones, tipografías e iconos
+herramientas/       lo que monta y revisa la web
+wrangler.jsonc      cómo se publica en Cloudflare
+.github/workflows/  las revisiones automáticas
+dist/               la web ya montada (se genera sola, no se sube)
+```
+
+Las tipografías son Saira Condensed y Overpass, con licencia SIL Open Font License 1.1. Los iconos de correo, LinkedIn y GitHub son de Bootstrap Icons, con licencia MIT.

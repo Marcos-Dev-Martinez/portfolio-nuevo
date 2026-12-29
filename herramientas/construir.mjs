@@ -1,0 +1,205 @@
+// Construye la web entera en dist/. Cloudflare lo ejecuta solo con cada push.
+//   npm run build
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, cpSync, existsSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
+import sharp from 'sharp';
+import { leerContenido } from './contenido.mjs';
+import { calcularMapa } from './mapa.mjs';
+import { prepararImagenes, etiquetaImg } from './imagenes.mjs';
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
+const final = join(raiz, 'dist');
+const dist = join(raiz, 'node_modules/.cache/dist'); // se monta aquí y al terminar se pasa a dist/
+const leer = (...r) => readFileSync(join(raiz, ...r), 'utf8');
+// De los SVG se usa solo el dibujo: los metadatos pesan más que el icono
+const leerSvg = (...r) => leer(...r).replace(/<\?xml[^>]*>|<metadata[\s\S]*?<\/metadata>/g, '').trim();
+
+// Pasa a dist/ solo lo que ha cambiado y quita lo que sobra. Así, si algo
+// falla a medias, dist/ se queda como estaba.
+function pasarADist() {
+  const archivos = (d) => (existsSync(d) ? readdirSync(d, { recursive: true }).map(String).filter((f) => statSync(join(d, f)).isFile()) : []);
+  const nuevos = archivos(dist);
+  for (const f of nuevos) {
+    const bytes = readFileSync(join(dist, f));
+    if (existsSync(join(final, f)) && bytes.equals(readFileSync(join(final, f)))) continue;
+    mkdirSync(dirname(join(final, f)), { recursive: true });
+    writeFileSync(join(final, f), bytes);
+  }
+  const siguen = new Set(nuevos);
+  for (const f of archivos(final)) if (!siguen.has(f)) rmSync(join(final, f));
+}
+
+// Mete varios PNG en un solo .ico, que es lo que piden algunos buscadores y navegadores
+function unirIco(pngs) {
+  const cabecera = Buffer.alloc(6 + 16 * pngs.length);
+  cabecera.writeUInt16LE(1, 2);
+  cabecera.writeUInt16LE(pngs.length, 4);
+  let donde = cabecera.length;
+  pngs.forEach(([t, png], i) => {
+    const e = 6 + 16 * i;
+    cabecera.writeUInt8(t, e);
+    cabecera.writeUInt8(t, e + 1);
+    cabecera.writeUInt16LE(1, e + 4);
+    cabecera.writeUInt16LE(32, e + 6);
+    cabecera.writeUInt32LE(png.length, e + 8);
+    cabecera.writeUInt32LE(donde, e + 12);
+    donde += png.length;
+  });
+  return Buffer.concat([cabecera, ...pngs.map(([, png]) => png)]);
+}
+
+export async function construir() {
+  const inicioReloj = Date.now();
+  const v = '?v=' + inicioReloj; // para que «npm run dev» vea los cambios en las plantillas
+  const traer = (r) => import(pathToFileURL(join(raiz, r)).href + v);
+  const ajustes = { ...(await traer('ajustes.js')).default };
+  // Para probar sin tocar ajustes.js: GA=G-PRUEBA URL_WEB=https://ejemplo.es npm run build
+  if (process.env.GA) ajustes.googleAnalytics = process.env.GA;
+  if (process.env.URL_WEB) ajustes.url = process.env.URL_WEB;
+  ajustes.url = ajustes.url.replace(/\/+$/, '');
+  if (ajustes.url && !/^https:\/\/[^/]+$/.test(ajustes.url)) throw new Error('ajustes.js: «url» tiene que ser como https://marcosmartinez.es, sin nada detrás');
+  if (ajustes.googleAnalytics && !/^G-[A-Z0-9]+$/.test(ajustes.googleAnalytics)) throw new Error('ajustes.js: «googleAnalytics» tiene que ser como G-XXXXXXXXXX');
+
+  const { lineas, formacion, proyectos, sobre } = leerContenido(raiz);
+  const { inicio } = await traer('plantillas/inicio.mjs');
+  const { proyecto, indice, noEncontrada } = await traer('plantillas/proyecto.mjs');
+  const { legales } = await traer('plantillas/legales.mjs');
+
+  rmSync(dist, { recursive: true, force: true });
+  mkdirSync(join(dist, 'a'), { recursive: true });
+
+  const escribir = (ruta, texto) => {
+    const f = join(dist, ruta);
+    mkdirSync(dirname(f), { recursive: true });
+    writeFileSync(f, texto);
+  };
+  // Los archivos de /a/ llevan una huella en el nombre: se pueden guardar un
+  // año en el navegador, porque si cambian, cambia su nombre.
+  const conHuella = (nombre, contenido) => {
+    const [, base, ext] = nombre.match(/^(.*)\.([a-z0-9]+)$/);
+    const u = `a/${base}.${createHash('sha256').update(contenido).digest('hex').slice(0, 10)}.${ext}`;
+    writeFileSync(join(dist, u), contenido);
+    return '/' + u;
+  };
+
+  // Puertos de cada línea
+  for (const c of formacion) {
+    if (c.caduca) c.caducaTexto = new Date(c.caduca + 'T12:00:00Z').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+  }
+  for (const l of lineas) {
+    l.puertos = l.centro
+      ? formacion.map((c, i) => ({ id: 'c-' + i, nombre: c.nombre, href: '#formacion', curso: c }))
+      : l.proyectos.map((p) => ({ id: 'p-' + p.slug, nombre: p.corto, href: `/proyectos/${p.slug}/`, proyecto: p }));
+  }
+  const mapa = calcularMapa(lineas);
+  const pct = (n, t) => +((n / t) * 100).toFixed(3) + '%';
+  const cssMapa = `@media (min-width:1100px){.mapa{aspect-ratio:${mapa.ancho}/${mapa.alto}}.switch{top:${pct(mapa.yCentro, mapa.alto)}}
+${mapa.puertos.map((p) => `.${p.id}{left:${pct(p.x, mapa.ancho)};top:${pct(p.y, mapa.alto)}}${p.junto ? `.${p.id}.${p.id}{width:7.8%;margin-left:-3.9%}` : ''}`).join('')}
+${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === 'der' ? 'right' : 'left'}:2.8%}`).join('')}}`;
+
+  // Fotos
+  const enTexto = proyectos.flatMap((p) => [...p.cuerpo.matchAll(/^:::imagen\s+(\S+)|^([\w-]+\.(?:webp|png|jpe?g))\s*\|/gm)].map((m) => m[1] || m[2]));
+  const fotos = await prepararImagenes(raiz, dist, [...(ajustes.foto ? [ajustes.foto] : []), ...proyectos.filter((p) => p.imagen).map((p) => 'proyectos/' + p.imagen), ...enTexto.map((f) => 'proyectos/' + f)]);
+  const img = etiquetaImg(fotos);
+
+  // Tipografías, estilos y guiones
+  const fuentes = { titulos: conHuella('saira-condensed-800.woff2', readFileSync(join(raiz, 'publico/fuentes/saira-condensed-800.woff2'))), texto: conHuella('overpass-variable.woff2', readFileSync(join(raiz, 'publico/fuentes/overpass-variable.woff2'))) };
+  const colores = leer('publico/css/colores.css');
+  const estilos = [colores, ...['base', 'inicio', 'proyecto'].map((n) => leer(`publico/css/${n}.css`)), cssMapa].join('\n')
+    .replace('FUENTE_TITULOS', fuentes.titulos).replace('FUENTE_TEXTO', fuentes.texto)
+    .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n{2,}/g, '\n');
+  const js = {};
+  for (const f of readdirSync(join(raiz, 'publico/js'))) js[f.replace('.js', '')] = conHuella(f, leer('publico/js', f));
+  const color = (n) => colores.match(new RegExp(`--${n}:\\s*(#[0-9a-f]{6})`, 'i'))[1];
+  // El icono y la imagen para compartir se dibujan con los colores de la web
+  const pintar = (f) => leerSvg('publico/iconos', f).replace(/COLOR_([A-Z_]+)/g, (_, c) => color(c.toLowerCase().replaceAll('_', '-')));
+  const icono = pintar('favicon.svg').replace(/<!--[\s\S]*?-->/g, '');
+  const cuadrado = icono.replace('rx="14"', ''); // el móvil ya redondea las esquinas
+  const holgado = cuadrado.replace('<g ', '<g transform="translate(32 32) scale(.74) translate(-32 -32)" '); // para los Android que recortan en círculo
+  const aPng = (svg, t) => sharp(Buffer.from(svg), { density: Math.ceil((72 * t) / 64) }).resize(t, t).png().toBuffer();
+  escribir('favicon.svg', icono);
+  escribir('favicon.ico', unirIco(await Promise.all([16, 32, 48].map(async (t) => [t, await aPng(icono, t)]))));
+  escribir('apple-touch-icon.png', await aPng(cuadrado, 180));
+  escribir('icono-192.png', await aPng(icono, 192));
+  escribir('icono-512.png', await aPng(icono, 512));
+  escribir('icono-android.png', await aPng(holgado, 512));
+  escribir('web.webmanifest', JSON.stringify({
+    name: ajustes.nombre, short_name: ajustes.nombre.split(' ')[0], lang: 'es', start_url: '/', display: 'browser',
+    background_color: color('fondo'), theme_color: color('fondo'),
+    icons: [['icono-192.png', 192], ['icono-512.png', 512], ['icono-android.png', 512, 'maskable']].map(([f, t, purpose = 'any']) => ({ src: '/' + f, sizes: `${t}x${t}`, type: 'image/png', purpose })),
+  }));
+  await sharp(Buffer.from(pintar('compartir.svg'))).png({ palette: true }).toFile(join(dist, 'compartir.png'));
+  for (const f of readdirSync(join(raiz, 'publico/fuentes')).filter((f) => f.endsWith('.txt'))) cpSync(join(raiz, 'publico/fuentes', f), join(dist, 'licencias', f));
+  cpSync(join(raiz, 'publico/logos/LICENCIA.txt'), join(dist, 'licencias/LICENCIA-Bootstrap-Icons.txt'));
+
+  const w = {
+    ajustes, lineas, formacion, proyectos, sobre, mapa, img, js, fuentes,
+    css: conHuella('web.css', estilos),
+    colores: { fondo: color('fondo') },
+    foto: ajustes.foto ? img(ajustes.foto, `Foto de ${ajustes.nombre}`, '116px', { eager: true }) : '',
+    og: '/compartir.png',
+    ogDe: Object.fromEntries(proyectos.map((p) => [p.slug, fotos['proyectos/' + p.imagen]?.redes || '/compartir.png'])),
+    logos: Object.fromEntries(['correo', 'linkedin', 'github'].map((n) => [n, leerSvg(`publico/logos/${n}.svg`).replace(/<svg[^>]*?viewBox="([^"]+)"[^>]*>/, '<svg class="logo" viewBox="$1" aria-hidden="true">').trim()])),
+    hoy: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }),
+    anyo: new Date().getFullYear(),
+    fechaIso: new Date().toISOString().slice(0, 10),
+  };
+
+  // Páginas
+  const rutas = ['/', '/proyectos/'];
+  escribir('index.html', inicio(w));
+  escribir('proyectos/index.html', indice(w));
+  for (const p of proyectos) { rutas.push(`/proyectos/${p.slug}/`); escribir(`proyectos/${p.slug}/index.html`, proyecto(w, p)); }
+  for (const l of legales(w)) { rutas.push(l.ruta); escribir(l.ruta.slice(1) + 'index.html', l.html); }
+  escribir('404.html', noEncontrada(w));
+
+  // Buscadores
+  // Abierto a todos, también a los de ChatGPT, Claude o Perplexity. Sin dominio, cada
+  // página lleva «noindex», y para que los buscadores lo lean hay que dejarles entrar.
+  escribir('robots.txt', `User-agent: *\nAllow: /\n${ajustes.url ? `\nSitemap: ${ajustes.url}/sitemap.xml\n` : ''}`);
+  if (ajustes.url) escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rutas.map((r) => `<url><loc>${ajustes.url}${r}</loc></url>`).join('\n')}\n</urlset>\n`);
+
+  // Cabeceras de Cloudflare: seguridad y caché
+  const ga = !!ajustes.googleAnalytics, cf = !!ajustes.cloudflareAnalytics;
+  const formulario = new URL(ajustes.formulario).origin;
+  const g = ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com';
+  const csp = [
+    "default-src 'none'",
+    `script-src 'self'${ga ? ' https://*.googletagmanager.com' : ''}${cf ? ' https://static.cloudflareinsights.com' : ''}`,
+    "style-src 'self'",
+    "font-src 'self'",
+    `img-src 'self'${ga ? ' https://*.google-analytics.com https://*.googletagmanager.com' : ''}`,
+    `connect-src 'self' ${formulario}${ga ? g : ''}${cf ? ' https://cloudflareinsights.com' : ''}`,
+    `form-action 'self' ${formulario}`,
+    "base-uri 'none'", "frame-ancestors 'none'", "manifest-src 'self'",
+  ].join('; ');
+  escribir('_headers', `/*
+  Content-Security-Policy: ${csp}
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/a/*
+  Cache-Control: public, max-age=31536000, immutable
+`);
+  // Direcciones de la web antigua, para que no se rompa ningún enlace
+  escribir('_redirects', `/aviso-legal.html /aviso-legal/ 301
+/politica-privacidad.html /privacidad/ 301
+/politica-privacidad /privacidad/ 301
+/politica-cookies.html /cookies/ 301
+/politica-cookies /cookies/ 301
+/divulgacion.html / 301
+/divulgacion / 301
+`);
+  pasarADist();
+  console.log(`Web lista en dist/: ${rutas.length + 1} páginas, ${proyectos.length} proyectos (${((Date.now() - inicioReloj) / 1000).toFixed(1)} s)${ajustes.url ? '' : '\nSin dominio todavía: los buscadores no la guardarán.'}`);
+  return { rutas, proyectos };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  construir().catch((e) => { console.error('\nNo se ha podido construir la web.\n' + e.message + '\n'); process.exit(1); });
+}

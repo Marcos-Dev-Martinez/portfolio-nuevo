@@ -1,0 +1,38 @@
+[
+  {
+    "nombre": "Claude 101",
+    "centro": "Claude Academy",
+    "fecha": "25 de septiembre de 2026",
+    "detalle": "Insignia de curso.",
+    "enlace": "https://academy.claude.com/verify/25276ab26c67fd98bab7237b8a271b9e"
+  },
+  {
+    "nombre": "AI Foundations",
+    "centro": "OpenAI Academy",
+    "fecha": "28 de septiembre de 2026",
+    "caduca": "2027-03-28",
+    "detalle": "Certificado de curso.",
+    "enlace": "https://oaiacademy.credential.net/4cfa34eb-f4cb-4bfa-b246-338fa611413d"
+  },
+  {
+    "nombre": "Claude Code 101",
+    "centro": "Claude Academy",
+    "fecha": "18 de diciembre de 2026",
+    "detalle": "Insignia de curso.",
+    "enlace": "https://academy.claude.com/verify/cdb6fb43d8e5cc0a7fb9a4105a1af9cb"
+  },
+  {
+    "nombre": "Python Essentials 1",
+    "centro": "Cisco Networking Academy",
+    "fecha": "20 de diciembre de 2026",
+    "detalle": "Fundamentos de Python: variables, bucles, listas, funciones y excepciones.",
+    "enlace": "https://www.credly.com/badges/8bccd532-4467-4728-bfd4-160c9da5199d"
+  },
+  {
+    "nombre": "SMR, 1.º",
+    "centro": "IES Les Alfàbegues, Bétera",
+    "fecha": "2026-2028, en curso",
+    "detalle": "Ciclo de Sistemas Microinformáticos y Redes.",
+    "encurso": true
+  }
+]

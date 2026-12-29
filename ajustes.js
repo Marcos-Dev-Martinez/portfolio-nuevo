@@ -1,0 +1,48 @@
+// ════════════════════════════════════════════════════════════════
+// AJUSTES DE LA WEB
+// Lo que cambia de un día para otro está aquí. Se guarda, se sube a
+// GitHub y la web se publica sola con el cambio puesto.
+// ════════════════════════════════════════════════════════════════
+
+export default {
+  nombre: 'Marcos Martínez',
+  oficio: 'Desarrollador web y estudiante de Sistemas y Redes',
+
+  // DOMINIO. Vacío = la web está en pruebas y Google no la guarda.
+  // Cuando lo tengas: url: 'https://marcosmartinez.es'   (sin barra al final)
+  url: '',
+
+  // GOOGLE ANALYTICS. Vacío = no se carga y no sale el aviso de cookies.
+  // Cuando lo tengas: googleAnalytics: 'G-XXXXXXXXXX'
+  // El aviso, la política de cookies y la de privacidad cambian solos.
+  googleAnalytics: '',
+
+  // CLOUDFLARE WEB ANALYTICS (sin cookies). Es el «token» del código que
+  // te da Cloudflare. Vacío = apagado.
+  cloudflareAnalytics: '',
+
+  // GOOGLE SEARCH CONSOLE. Solo si eliges verificar con «etiqueta HTML».
+  searchConsole: '',
+
+  // CONTACTO
+  correo: 'marcos.dev.martinez@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/marcos-dev-martinez',
+  github: 'https://github.com/Marcos-Dev-Martinez',
+  formulario: 'https://formspree.io/f/xwvjgpvg',
+
+  // GOOGLE Y LAS IA
+  // Lo que sale en Google detrás de tu nombre, y el texto de debajo.
+  tituloGoogle: 'Desarrollador web y SMR en Valencia',
+  textoGoogle: 'Soy Marcos Martínez, desarrollador web y estudiante de Sistemas Microinformáticos y Redes (SMR) en Valencia. Mis webs, apps, juegos y ejercicios de redes.',
+  // Otros perfiles tuyos, para que se sepa que todos son la misma persona.
+  // LinkedIn y GitHub ya van solos. Ejemplo: ['https://www.credly.com/users/tu-usuario']
+  perfiles: [],
+
+  // PORTADA
+  disponible: 'Valencia, abierto a prácticas',
+  foto: '', // la del centro del mapa. Guárdala en imagenes/ y pon aquí su nombre: 'marcos.webp'
+  destacado: 'coasterle', // el proyecto que sale abierto al entrar
+
+  // Fecha de los textos legales. Cámbiala si cambias los textos.
+  legalActualizado: '29 de diciembre de 2026',
+};

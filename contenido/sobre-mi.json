@@ -1,0 +1,25 @@
+{
+  "parrafos": [
+    "Soy Marcos Martínez, desarrollador web de Valencia. Aprendí a hacer webs por mi cuenta. Ahora estudio Sistemas Microinformáticos y Redes para entender también lo que hay debajo: los equipos, los sistemas y la red.",
+    "En el ciclo ya he montado y diagnosticado equipos reales, como uno con la memoria mal colocada y otro con una UEFI que solo salía por el segundo monitor. También crimpo cables, configuro redes en Packet Tracer y hago consultas en SQL.",
+    "Me gusta entender por qué funcionan las cosas, aprendo rápido y no me importa empezar por lo más sencillo."
+  ],
+  "datos": [
+    ["Estudio", "1.º de SMR en el IES Les Alfàbegues, en Bétera (2026-2028)"],
+    ["Por mi cuenta", "Certificación de desarrollo web de freeCodeCamp, en curso"],
+    ["Idiomas", "Español, valenciano (B1, aprobado en toda la ESO) e inglés medio; leo documentación técnica"],
+    ["Busco", "Una empresa para las prácticas en la que aprender sistemas, redes y soporte"]
+  ],
+  "idiomas": ["es", "ca-valencia", "en"],
+  "conocimientos": [
+    ["Redes", ["IPv4 e IPv6", "Subredes y VLSM", "DHCP en router", "Cisco Packet Tracer"]],
+    ["Equipos", ["Montaje y diagnóstico", "BIOS y UEFI", "Arranque dual", "Crimpado de cables"]],
+    ["Sistemas", ["Windows 11", "Linux (Ubuntu)", "macOS"]],
+    ["Web", ["HTML", "CSS", "JavaScript", "Firebase"]],
+    ["Bases de datos", ["SQL", "SQLite", "DBeaver"]],
+    ["Programación", ["Python (fundamentos)", "PSeInt"]],
+    ["Herramientas", ["Git y GitHub", "VS Code", "Office 365", "draw.io", "Canva"]],
+    ["IA", ["Claude", "Claude con Roblox Studio (MCP)", "ChatGPT"]],
+    ["Normativa", ["Accesibilidad WCAG 2.1", "RGPD", "LSSI"]]
+  ]
+}

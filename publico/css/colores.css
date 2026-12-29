@@ -1,0 +1,32 @@
+/* ════════════════════════════════════════════════════════════════
+   LOS COLORES DE TODA LA WEB
+   Cambia aquí y cambia en todas partes. No hay ningún color suelto
+   en los demás archivos.
+   «npm run revisar» avisa si un texto se queda sin contraste.
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  --esquema: light;        /* light o dark: cómo pinta el navegador barras y campos */
+
+  /* Base */
+  --fondo: #FFFFFF;
+  --panel: #FFEADD;        /* secciones suaves y etiquetas */
+  --tinta: #000000;        /* textos y bordes */
+  --suave: #4D4D4D;        /* textos secundarios */
+  --raya: #C7C7C7;         /* líneas finas */
+
+  /* Color principal: botones, contacto, zonas grandes */
+  --principal: #0774CA;
+  --sobre-principal: #FFFFFF;
+  --resalte: #0766B1;      /* el principal cuando es texto sobre el fondo */
+
+  /* Zonas oscuras */
+  --noche: #101114;
+  --sobre-noche: #FFFFFF;
+
+  /* Un color por cable: cambia uno y cambian su cable, sus puertos,
+     su ficha y sus páginas. El segundo es el del texto que va encima. */
+  --webs: #FF8030;         --sobre-webs: #000000;
+  --ia: #3694DD;           --sobre-ia: #000000;
+  --generadores: #0774CA;  --sobre-generadores: #FFFFFF;
+  --formacion: #17120F;    --sobre-formacion: #FFFFFF;
+}

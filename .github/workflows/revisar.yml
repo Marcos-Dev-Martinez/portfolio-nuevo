@@ -1,0 +1,20 @@
+# Con cada cambio, construye la web y la revisa. Si algo está mal, GitHub te
+# avisa por correo y dice qué arreglar.
+name: Revisar la web
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run revisar

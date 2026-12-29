@@ -1,0 +1,21 @@
+{
+  "name": "marcosmartinez",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio de Marcos Martínez",
+  "scripts": {
+    "build": "node herramientas/construir.mjs",
+    "dev": "node herramientas/dev.mjs",
+    "nuevo": "node herramientas/nuevo.mjs",
+    "revisar": "node herramientas/revisar.mjs",
+    "enlaces": "node herramientas/enlaces.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "wrangler": "^4.177.0"
+  }
+}

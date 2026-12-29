@@ -1,0 +1,110 @@
+// El marco de todas las páginas: cabecera, pie, metadatos y aviso de cookies.
+import { esc } from '../herramientas/markdown.mjs';
+
+export const flecha = '<svg class="flecha" viewBox="0 0 74 50" aria-hidden="true"><path d="M2 25 H66 M44 5 L66 25 L44 45"/></svg>';
+export const fuera = '<span class="oculto"> (se abre en otra pestaña)</span>';
+export const enlaceFuera = (url, texto, clase = '', de = '') =>
+  `<a href="${esc(url)}" target="_blank" rel="noopener"${clase ? ` class="${clase}"` : ''} data-evento="salir">${esc(texto)}${de ? `<span class="oculto"> de ${esc(de)}</span>` : ''}${fuera}</a>`;
+
+export function pagina(w, { ruta, titulo, tituloCompartir = titulo, descripcion, clase, cuerpo, og, jsonld, guiones = [], inicio = false, noindex = false }) {
+  const a = w.ajustes;
+  const abs = (r) => (a.url ? a.url + r : r);
+  const tituloFinal = inicio ? `${a.nombre} | ${a.tituloGoogle}` : `${titulo} | ${a.nombre}`;
+  const oculta = noindex || !a.url;
+  const js = [...guiones, ...(a.googleAnalytics ? ['medicion'] : [])];
+
+  return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(tituloFinal)}</title>
+<meta name="description" content="${esc(descripcion)}">
+${oculta ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="max-image-preview:large">\n<link rel="canonical" href="${abs(ruta)}">`}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="${esc(a.nombre)}">
+<meta property="og:title" content="${esc(inicio ? tituloFinal : tituloCompartir)}">
+<meta property="og:description" content="${esc(descripcion)}">
+${a.url ? `<meta property="og:url" content="${abs(ruta)}">\n<meta property="og:image" content="${abs(og || w.og)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">` : ''}
+${a.searchConsole ? `<meta name="google-site-verification" content="${esc(a.searchConsole)}">` : ''}
+<meta name="theme-color" content="${w.colores.fondo}">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/web.webmanifest">
+<link rel="preload" href="${w.fuentes.titulos}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${w.fuentes.texto}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${w.css}">
+${js.map((n) => `<script type="module" src="${w.js[n]}"${n === 'medicion' ? ` data-ga="${esc(a.googleAnalytics)}"` : ''}></script>`).join('\n')}
+${a.cloudflareAnalytics ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: a.cloudflareAnalytics })).replace(/&quot;/g, '"')}'></script>` : ''}
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
+</head>
+<body class="${clase}">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+${a.googleAnalytics ? aviso() : ''}
+<header class="cabecera ancho" id="arriba">
+${inicio ? `<p class="disponible">${esc(a.disponible)}</p>` : `<a class="marca" href="/">${esc(a.nombre)}</a>`}
+<nav aria-label="Principal">
+<ul>
+<li><a href="${inicio ? '#red' : '/#red'}">Proyectos</a></li>
+<li><a href="${inicio ? '#generadores' : '/#generadores'}">Generadores</a></li>
+<li><a href="${inicio ? '#formacion' : '/#formacion'}">Formación</a></li>
+<li><a href="${inicio ? '#sobre-mi' : '/#sobre-mi'}">Sobre mí</a></li>
+<li><a href="${inicio ? '#contacto' : '/#contacto'}">Contacto</a></li>
+</ul>
+</nav>
+</header>
+<main id="contenido" tabindex="-1">
+${cuerpo}
+</main>
+${pie(w, inicio)}
+</body>
+</html>
+`.replace(/\n{2,}/g, '\n');
+}
+
+const aviso = () => `<section class="cookies" id="cookies" aria-label="Aviso de cookies" hidden>
+<h2>¿Cuento tu visita?</h2>
+<p>Uso las cookies de Google Analytics para saber qué proyectos se miran más. Si dices que no, Google Analytics no se carga y la web funciona igual. <a href="/cookies/">Política de cookies</a></p>
+<div class="cookies-botones"><button type="button" class="boton" data-cookies="no">Rechazar</button><button type="button" class="boton" data-cookies="si">Aceptar</button></div>
+</section>`;
+
+export const redes = (w) => [
+  { id: 'correo', nombre: 'Correo', detalle: w.ajustes.correo, url: 'mailto:' + w.ajustes.correo },
+  { id: 'linkedin', nombre: 'LinkedIn', detalle: 'marcos-dev-martinez', url: w.ajustes.linkedin },
+  { id: 'github', nombre: 'GitHub', detalle: w.ajustes.github.split('/').pop(), url: w.ajustes.github },
+];
+
+// El pie es un panel de parcheo: un puerto encendido por proyecto
+function pie(w, inicio) {
+  const a = w.ajustes;
+  const n = w.proyectos.length;
+  const puertos = Math.ceil((n + 1) / 24) * 24;
+  const casa = inicio ? '' : '/';
+  const lista = (titulo, enlaces) => `<div><h2>${titulo}</h2><ul>${enlaces.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>`;
+  return `<footer class="pie">
+<div class="ancho">
+<div class="parcheo" aria-hidden="true">${Array.from({ length: puertos }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</div>
+<p class="parcheo-texto">${n} proyectos conectados y ${puertos - n} puertos libres para los que vengan.</p>
+<div class="pie-cuerpo">
+<div class="pie-marca">
+<p class="marca"><a href="${inicio ? '#arriba' : '/'}">${esc(a.nombre)}</a></p>
+<p>Hago webs y estudio Sistemas y Redes en Valencia. Abierto a prácticas y a colaboraciones.</p>
+<ul class="pie-redes">${redes(w).map((r) => `<li><a href="${esc(r.url)}"${r.id === 'correo' ? ' data-evento="correo"' : ' target="_blank" rel="noopener me"'}>${w.logos[r.id]}<span class="oculto">${r.id === 'correo' ? 'Escribirme a ' + esc(r.detalle) : esc(r.nombre) + ' (se abre en otra pestaña)'}</span></a></li>`).join('')}</ul>
+</div>
+<nav class="pie-enlaces" aria-label="Pie de página">
+${lista('Proyectos', [...w.lineas.filter((l) => !l.centro).map((l) => [l.nombre, `/proyectos/#${l.id}`]), ['Todos los proyectos', '/proyectos/']])}
+${lista('Sobre Marcos', [['Formación', casa + '#formacion'], ['Sobre mí', casa + '#sobre-mi'], ['Contacto', casa + '#contacto']])}
+${lista('Legal', [['Aviso legal', '/aviso-legal/'], ['Privacidad', '/privacidad/'], ['Cookies', '/cookies/']])}
+</nav>
+</div>
+<div class="pie-final">
+<p>© ${w.anyo} ${esc(a.nombre)}</p>
+<p>Actualizada el ${w.hoy}</p>
+${a.googleAnalytics ? '<p class="solo-js"><button type="button" class="enlace" data-cookies="abrir">Cambiar mi elección de cookies</button></p>' : ''}
+<p><a href="#arriba">Volver arriba</a></p>
+</div>
+</div>
+</footer>`;
+}

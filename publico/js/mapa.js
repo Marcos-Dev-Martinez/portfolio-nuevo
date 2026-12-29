@@ -1,0 +1,83 @@
+// El mapa de la portada: al pulsar un puerto, un paquete recorre el cable y
+// sale la ficha del proyecto. Sin JavaScript, cada puerto es un enlace a su
+// página, así que no se pierde nada.
+const red = document.querySelector('#red');
+const mapa = red.querySelector('.mapa');
+const ficha = red.querySelector('#ficha');
+const tablero = red.querySelector('.tablero');
+const anuncio = red.querySelector('#anuncio');
+const paquete = red.querySelector('.paquete');
+const pestanas = [...red.querySelectorAll('.pestanas button')];
+const lineas = [...red.querySelectorAll('.linea')];
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+const estrecho = matchMedia('(max-width: 719px)');
+const ancho = matchMedia('(min-width: 1100px)');
+
+// Con JavaScript, los enlaces pasan a ser botones
+const puertos = [...red.querySelectorAll('a.puerto')].map((a) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'puerto';
+  b.dataset.id = a.dataset.id;
+  b.append(...a.childNodes);
+  b.setAttribute('aria-pressed', a.hasAttribute('data-elegido'));
+  a.replaceWith(b);
+  return b;
+});
+let elegido = puertos.find((b) => b.getAttribute('aria-pressed') === 'true') || puertos[0];
+
+// En el móvil la ficha va justo debajo de su puerto; en lo demás, en su sitio
+function colocar() {
+  if (estrecho.matches) elegido.closest('li').append(ficha);
+  else if (ficha.parentNode !== tablero) tablero.append(ficha);
+}
+
+function mandarPaquete(li) {
+  if (quieto.matches || !ancho.matches || !paquete.animate) return;
+  paquete.style.offsetPath = `path('${li.dataset.camino}')`;
+  paquete.animate(
+    [{ offsetDistance: '0%', opacity: 1 }, { offsetDistance: '100%', opacity: 1, offset: 0.94 }, { offsetDistance: '100%', opacity: 0 }],
+    { duration: 750, easing: 'cubic-bezier(.5,0,.2,1)' },
+  );
+}
+
+function elegir(boton) {
+  const li = boton.closest('li');
+  const linea = boton.closest('.linea');
+  const arribaAntes = boton.getBoundingClientRect().top;
+  for (const b of puertos) b.setAttribute('aria-pressed', b === boton);
+  elegido = boton;
+  ficha.dataset.linea = linea.dataset.linea;
+  ficha.replaceChildren(li.querySelector('template').content.cloneNode(true));
+  colocar();
+  // En el móvil, al cerrarse la ficha de arriba el puerto se movería del dedo
+  if (estrecho.matches) scrollBy({ top: boton.getBoundingClientRect().top - arribaAntes, behavior: 'instant' });
+  mandarPaquete(li);
+  anuncio.textContent = `Conectado: ${ficha.querySelector('h2').textContent}. La ficha está ${ancho.matches || estrecho.matches ? 'debajo' : 'al lado'}.`;
+  window.contarEvento?.('ver_ficha', { proyecto: boton.dataset.id.slice(2) });
+}
+
+mapa.addEventListener('click', (e) => {
+  const b = e.target.closest('button.puerto');
+  if (b) elegir(b);
+});
+
+// Pestañas de los cables, en pantallas pequeñas
+for (const p of pestanas) {
+  p.addEventListener('click', () => {
+    for (const q of pestanas) q.setAttribute('aria-pressed', q === p);
+    for (const l of lineas) l.toggleAttribute('data-activa', l.dataset.linea === p.dataset.ver);
+    elegir(lineas.find((l) => l.dataset.linea === p.dataset.ver).querySelector('button.puerto'));
+  });
+}
+
+// Al ensanchar o girar la pantalla, la pestaña sigue al puerto elegido
+function alCambiar() {
+  const id = elegido.closest('.linea').dataset.linea;
+  for (const q of pestanas) q.setAttribute('aria-pressed', q.dataset.ver === id);
+  for (const l of lineas) l.toggleAttribute('data-activa', l.dataset.linea === id);
+  colocar();
+}
+estrecho.addEventListener('change', alCambiar);
+ancho.addEventListener('change', alCambiar);
+colocar();

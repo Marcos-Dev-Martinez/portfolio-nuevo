@@ -1,0 +1,38 @@
+# Cada lunes comprueba que tus proyectos siguen abiertos y que ningún
+# certificado está a punto de caducar. Si encuentra algo, abre un «issue».
+name: Revisión semanal
+on:
+  schedule:
+    - cron: '17 7 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  enlaces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Comprobar enlaces y certificados
+        id: comprobar
+        continue-on-error: true
+        env:
+          INFORME: ${{ runner.temp }}/informe.md
+        run: node herramientas/enlaces.mjs
+      - name: Abrir un aviso
+        if: steps.comprobar.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          INFORME: ${{ runner.temp }}/informe.md
+        run: |
+          titulo="Revisión semanal: hay algo que mirar"
+          abierto=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number // empty')
+          if [ -n "$abierto" ]; then
+            gh issue comment "$abierto" --body-file "$INFORME"
+          else
+            gh issue create --title "$titulo" --body-file "$INFORME"
+          fi

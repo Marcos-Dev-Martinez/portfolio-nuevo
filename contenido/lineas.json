@@ -1,0 +1,6 @@
+[
+  { "id": "webs", "nombre": "Webs", "corto": "Webs", "clase": "Con Claude y código mío" },
+  { "id": "formacion", "nombre": "Formación", "corto": "Formación", "centro": true },
+  { "id": "ia", "nombre": "Dirigidos con IA", "corto": "Con IA", "clase": "Dirigido con IA" },
+  { "id": "generadores", "nombre": "Generadores y cubos", "corto": "Generadores y cubos", "clase": "Hecho con Claude" }
+]
