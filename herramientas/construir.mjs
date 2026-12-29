@@ -59,7 +59,7 @@ export async function construir() {
   if (process.env.GA) ajustes.googleAnalytics = process.env.GA;
   if (process.env.URL_WEB) ajustes.url = process.env.URL_WEB;
   ajustes.url = ajustes.url.replace(/\/+$/, '');
-  if (ajustes.url && !/^https:\/\/[^/]+$/.test(ajustes.url)) throw new Error('ajustes.js: «url» tiene que ser como https://marcosmartinez.es, sin nada detrás');
+  if (ajustes.url && !/^https:\/\/[^/]+$/.test(ajustes.url)) throw new Error('ajustes.js: «url» tiene que ser como https://marcosmartinezdev.com, sin nada detrás');
   if (ajustes.googleAnalytics && !/^G-[A-Z0-9]+$/.test(ajustes.googleAnalytics)) throw new Error('ajustes.js: «googleAnalytics» tiene que ser como G-XXXXXXXXXX');
 
   const { lineas, formacion, proyectos, sobre } = leerContenido(raiz);

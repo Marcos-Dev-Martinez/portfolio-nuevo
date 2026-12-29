@@ -8,9 +8,9 @@ export default {
   nombre: 'Marcos Martínez',
   oficio: 'Desarrollador web y estudiante de Sistemas y Redes',
 
-  // DOMINIO. Vacío = la web está en pruebas y Google no la guarda.
-  // Cuando lo tengas: url: 'https://marcosmartinez.es'   (sin barra al final)
-  url: '',
+  // DOMINIO, sin barra al final. Si se deja vacío, la web se pone en pruebas
+  // y Google no la guarda.
+  url: 'https://marcosmartinezdev.com',
 
   // GOOGLE ANALYTICS. Vacío = no se carga y no sale el aviso de cookies.
   // Cuando lo tengas: googleAnalytics: 'G-XXXXXXXXXX'

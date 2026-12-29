@@ -8,12 +8,9 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
-
-  // CUANDO TENGAS EL DOMINIO y ya esté en Cloudflare, pon una coma detrás de la
-  // llave de arriba y quita las dos barras de estas líneas (cambia el nombre si es otro):
-  // "routes": [
-  //   { "pattern": "marcosmartinez.es", "custom_domain": true },
-  //   { "pattern": "www.marcosmartinez.es", "custom_domain": true }
-  // ]
+  },
+  // El dominio. Al ponerlo aquí, la dirección de prueba (workers.dev) se apaga sola.
+  "routes": [
+    { "pattern": "marcosmartinezdev.com", "custom_domain": true }
+  ]
 }

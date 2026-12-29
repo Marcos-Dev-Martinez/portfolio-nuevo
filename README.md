@@ -111,11 +111,13 @@ La web queda en `marcosmartinez.<tu-cuenta>.workers.dev`. Mientras no haya domin
 
 ### 2. El dominio
 
-1. Cómpralo en un registrador que venda `.es`. Cloudflare no los vende.
-2. En Cloudflare, añade el dominio con el plan gratuito. Te da dos *nameservers*.
-3. En el registrador, cambia los *nameservers* del dominio por esos dos.
-4. Cuando Cloudflare diga que está activo, pon `url` en `ajustes.js` y quita las barras de `routes` en `wrangler.jsonc`.
-5. Commit y push. Se encienden solos el mapa del sitio, la imagen para redes y los buscadores.
+`marcosmartinezdev.com`, comprado en DonDominio el 29/12/2026. Caduca el 29/12/2027.
+
+1. En Cloudflare, **Domains → Onboard a domain**, con el plan gratuito. Te da dos *nameservers*.
+2. En DonDominio, cambia los *nameservers* del dominio por esos dos y espera a que Cloudflare diga **Active**.
+3. En Cloudflare, en **DNS**, borra los registros de `@` y de `www` que haya traído de DonDominio, si los hay.
+4. El dominio va en `url`, en `ajustes.js`, y en `routes`, en `wrangler.jsonc`. Con el commit y el push se encienden solos el mapa del sitio, la imagen para redes y los buscadores.
+5. Para que `www` lleve a la buena: en **DNS**, un registro **A** de nombre `www` a `192.0.2.0`, con la nube naranja, y en **Rules**, la plantilla **Redirect from www to root**.
 
 ### 3. Las analíticas
 
@@ -137,7 +139,7 @@ La parte de la web ya está hecha y se actualiza sola: títulos, textos, datos s
 La de Firebase se queda, pero mandando a la nueva. En su `firebase.json`, dentro de `hosting`:
 
 ```json
-"redirects": [{ "source": "/:ruta*", "destination": "https://marcosmartinez.es/:ruta", "type": 301 }]
+"redirects": [{ "source": "/:ruta*", "destination": "https://marcosmartinezdev.com/:ruta", "type": 301 }]
 ```
 
 ## Cómo está organizado
