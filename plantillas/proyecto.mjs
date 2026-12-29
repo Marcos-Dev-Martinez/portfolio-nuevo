@@ -63,9 +63,38 @@ ${grupos.map((l) => `<section id="${l.id}" data-linea="${l.id}">
   return pagina(w, { ruta: '/proyectos/', titulo: 'Proyectos: webs, apps, juegos y redes', clase: 'indice-proyectos', cuerpo, descripcion: `Los ${w.proyectos.length} proyectos de ${w.ajustes.nombre}, explicados uno a uno: webs, apps de iPhone, juegos y ejercicios de IPv4, VLSM, IPv6 y SQL.` });
 }
 
+// La clavija se queda a medio enchufar. Al ir a «Volver a la red» entra en el
+// puerto y se enciende la luz: eso lo hace el CSS.
+const DESENCHUFADO = `<svg class="desenchufado" viewBox="0 0 620 420" aria-hidden="true">
+<text class="cifra" x="0" y="250">4</text><text class="cifra" x="620" y="250" text-anchor="end">4</text>
+<rect class="puerto-marco" x="213" y="17" width="194" height="233" rx="30"/>
+<path class="puerto-hueco" d="M243 47h134v150h-32v23h-70v-23h-32z"/>
+<path class="puerto-pines" d="M262 47v34M278 47v34M294 47v34M310 47v34M326 47v34M342 47v34M358 47v34"/>
+<circle class="puerto-luz" cx="388" cy="229" r="9"/>
+<g class="clavija"><path class="cable" d="M310 350v14a40 40 0 0 1-40 40H-3000"/>
+<path class="clavija-cuerpo" d="M266 268h88v78h-88z"/><path class="clavija-pines" d="M278 272v22M290 272v22M302 272v22M318 272v22M330 272v22M342 272v22"/><path class="clavija-funda" d="M284 342h52v26a8 8 0 0 1-8 8h-36a8 8 0 0 1-8-8z"/></g>
+</svg>`;
+
 export function noEncontrada(w) {
+  const pistas = [
+    ...w.proyectos.map((p) => [p.titulo, `/proyectos/${p.slug}/`, `${p.slug} ${p.titulo} ${p.corto || ''}`]),
+    ['Todos los proyectos', '/proyectos/', 'proyecto portfolio trabajos webs'],
+    ['Formación', '/#formacion', 'formacion estudios certificados cursos'],
+    ['Sobre mí', '/#sobre-mi', 'sobre marcos quien curriculum about'],
+    ['Contacto', '/#contacto', 'contacto contactar correo email formulario contact'],
+    ['Privacidad', '/privacidad/', 'privacidad politica datos'],
+    ['Aviso legal', '/aviso-legal/', 'aviso legal'],
+    ['Cookies', '/cookies/', 'cookies galletas'],
+  ];
   return pagina(w, {
-    ruta: '/404.html', titulo: 'Página no encontrada', noindex: true, clase: 'perdida', descripcion: 'Esta página no existe.',
-    cuerpo: `<section class="error ancho"><span class="jack grande" aria-hidden="true"></span><h1>Aquí no hay nada conectado</h1><p class="entrada">Error 404. La dirección está mal escrita o la página ha cambiado de sitio.</p><p class="botones"><a class="boton" href="/">Volver a la red</a><a class="boton hueco" href="/proyectos/">Ver todos los proyectos</a></p></section>`,
+    ruta: '/404.html', titulo: 'Página no encontrada', noindex: true, clase: 'perdida', descripcion: 'Esta página no existe.', guiones: ['perdida'],
+    cuerpo: `<section class="error"><div class="ancho">
+${DESENCHUFADO}
+<div class="error-texto"><h1>Aquí no hay nada conectado</h1>
+<p class="entrada">Error 404. La dirección está mal escrita o la página ha cambiado de sitio.</p>
+<nav id="pistas" aria-label="Páginas parecidas" hidden><p>¿Buscabas esto?</p><ul>${pistas.map(([t, u, c]) => `<li data-claves="${esc(c)}"><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></nav>
+<p class="botones"><a class="boton" href="/">Volver a la red</a><a class="boton hueco" href="/proyectos/">Ver todos los proyectos</a></p></div>
+<div class="ping"><p><span aria-hidden="true">C:\\&gt; </span>ping <span id="ping-ruta">esta-pagina</span></p><p>Host de destino inaccesible.</p><p>Paquetes: enviados = 4, recibidos = 0, perdidos = 4</p></div>
+</div></section>`,
   });
 }

@@ -78,8 +78,30 @@ figcaption { margin-top: .6rem; color: var(--suave); }
 @media (min-width: 900px) { .todos li a { grid-template-columns: 19rem minmax(0, 1fr) 16rem; align-items: baseline; } }
 
 /* ── 404 ── */
-.error { padding-block: 4rem 6rem; }
-.error h1 { margin-top: 2rem; font-size: clamp(3rem, 9vw, 6.5rem); }
+.error { padding-block: 2.2rem 4.5rem; overflow-x: clip; }
+.error > .ancho { display: grid; gap: 1.8rem 4rem; }
+.error h1 { font-size: clamp(3rem, 8vw, 6rem); }
+.desenchufado { display: block; width: min(100%, 30rem); overflow: visible; }
+.cifra { font: 800 336px 'Saira Condensed', Impact, sans-serif; fill: var(--tinta); }
+.puerto-marco { fill: var(--principal); }
+.puerto-hueco { fill: var(--noche); }
+.puerto-pines { stroke: var(--sobre-noche); stroke-width: 6; }
+.puerto-luz { fill: var(--noche); }
+.cable { fill: none; stroke: var(--webs); stroke-width: 24; }
+.clavija-cuerpo { fill: var(--panel); stroke: var(--tinta); stroke-width: 7; }
+.clavija-pines { stroke: var(--tinta); stroke-width: 5; }
+.clavija-funda { fill: var(--webs); stroke: var(--tinta); stroke-width: 7; }
+.clavija { transition: transform .28s cubic-bezier(.3, 1.5, .6, 1); animation: casi 1.5s .5s ease-in-out both; }
+.error:has(.boton[href="/"]:hover, .boton[href="/"]:focus-visible) .clavija { animation: none; transform: translateY(-104px); }
+.error:has(.boton[href="/"]:hover, .boton[href="/"]:focus-visible) .puerto-luz { fill: var(--webs); transition: fill 0s .22s; }
+@keyframes casi { 0%, 55%, 100% { transform: none; } 22% { transform: translateY(-16px); } 28% { transform: translateY(-12px); } 78% { transform: translateY(-9px); } }
+.ping { align-self: end; min-width: 0; padding: 1.1rem 1.3rem 1.2rem; border-radius: .75rem; background: var(--noche); color: var(--sobre-noche); font: 1rem/1.6 ui-monospace, Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+#pistas { margin-top: 1.4rem; }
+#pistas p { font-weight: 900; }
+#pistas ul { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
+#pistas a { display: inline-block; padding: .6rem 1.1rem; border-radius: .5rem; background: var(--panel); font-weight: 600; text-decoration: none; }
+#pistas a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+@media (min-width: 900px) { .error > .ancho { grid-template-columns: 30rem minmax(0, 1fr); } .error-texto { grid-area: 2 / 1 / auto / -1; } .ping { grid-area: 1 / 2; margin-bottom: .6rem; } }
 
 /* ── Páginas legales ── */
 .hoja { max-width: 52rem; padding-block: 2.5rem 5rem; }
