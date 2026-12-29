@@ -37,7 +37,7 @@ export function legales(w) {
 <p>Se aplica la ley española. Si hay un conflicto, lo resolverán los juzgados que correspondan según esa ley.</p>`),
 
     hoja('/privacidad/', 'Política de privacidad', 'Qué datos se recogen en esta web, para qué y cómo pedir que se borren.', `
-<div class="resumen-legal"><p><strong>En corto:</strong> solo tengo los datos que me envíes por el formulario o por correo, y los uso para contestarte.${ga ? ' Si aceptas las cookies, Google Analytics me da estadísticas de visitas.' : ' No hay cookies de analítica.'}</p></div>
+<div class="resumen-legal"><p><strong>En corto:</strong> solo tengo los datos que me envíes por el formulario o por correo, y los uso para contestarte.${ga ? ' Si aceptas las cookies, Google Analytics me da estadísticas de visitas.' : ' No hay cookies de analítica.'}${cf ? ' También cuento las visitas con Cloudflare, sin cookies.' : ''}</p></div>
 <h2>Responsable</h2>
 <p>${esc(a.nombre)}, Valencia (España). Correo: ${mail}.</p>
 <h2>Si me escribes</h2>
@@ -53,7 +53,7 @@ export function legales(w) {
 <p>Las tipografías y las imágenes se sirven desde esta misma web, así que tu navegador no se conecta con otras empresas al entrar${cf || ga ? ', salvo lo que se explica en el siguiente apartado' : ''}.</p>
 ${cf || ga ? '<h2>Estadísticas de visitas</h2>' : ''}
 ${cf ? '<p><strong>Cloudflare Web Analytics.</strong> Cuenta las visitas y mide lo que tarda en cargar cada página. No usa cookies, no guarda nada en tu dispositivo y no te reconoce de una visita a otra. La base legal es el interés legítimo en saber si la web funciona bien.</p>' : ''}
-${ga ? `<p><strong>Google Analytics 4.</strong> Solo se carga si pulsas «Aceptar» en el aviso de cookies. Me dice cuántas personas entran, desde qué país, con qué tipo de dispositivo y qué páginas miran. Lo presta Google Ireland Limited, y los datos pueden tratarse en Estados Unidos bajo el Marco de Privacidad de Datos UE-EE. UU. He desactivado las funciones de publicidad. La base legal es tu consentimiento, y lo puedes retirar con el botón «Cambiar mi elección de cookies» que hay al final de cada página. Los detalles están en la <a href="/cookies/">política de cookies</a>.</p>` : ''}
+${ga ? `<p><strong>Google Analytics 4.</strong> Solo se carga si pulsas «Aceptar» en el aviso de cookies. Me dice cuántas personas entran, desde qué país, con qué tipo de dispositivo, qué páginas miran y qué enlaces pulsan. Los datos de cada visitante se borran a los 2 meses; después solo quedan los totales. Lo presta Google Ireland Limited, y los datos pueden tratarse en Estados Unidos bajo el Marco de Privacidad de Datos UE-EE. UU. He desactivado las funciones de publicidad. La base legal es tu consentimiento, y lo puedes retirar con el botón «Cambiar mi elección de cookies» que hay al final de cada página. Los detalles están en la <a href="/cookies/">política de cookies</a>.</p>` : ''}
 <h2>Tus derechos</h2>
 <p>Puedes pedirme que te diga qué datos tuyos tengo, que los corrija, los borre, los limite o te los entregue, y puedes oponerte a que los use. Escríbeme a ${mail} y te contesto en un mes como máximo. Si hay dudas razonables de que seas tú, te pediré algún dato más para comprobarlo.</p>
 <p>Si crees que no lo he hecho bien, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos<span class="oculto"> (se abre en otra pestaña)</span></a>.</p>

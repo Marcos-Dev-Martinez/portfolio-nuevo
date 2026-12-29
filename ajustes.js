@@ -15,11 +15,11 @@ export default {
   // GOOGLE ANALYTICS. Vacío = no se carga y no sale el aviso de cookies.
   // Cuando lo tengas: googleAnalytics: 'G-XXXXXXXXXX'
   // El aviso, la política de cookies y la de privacidad cambian solos.
-  googleAnalytics: '',
+  googleAnalytics: 'G-N8GND4N2SW',
 
   // CLOUDFLARE WEB ANALYTICS (sin cookies). Es el «token» del código que
   // te da Cloudflare. Vacío = apagado.
-  cloudflareAnalytics: '',
+  cloudflareAnalytics: '14b155df11e64a409e7fad497daca801',
 
   // GOOGLE SEARCH CONSOLE. Solo si eliges verificar con «etiqueta HTML».
   searchConsole: '',

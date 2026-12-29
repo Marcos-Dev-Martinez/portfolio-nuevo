@@ -87,7 +87,7 @@ figcaption { margin-top: .6rem; color: var(--suave); }
 .puerto-hueco { fill: var(--noche); }
 .puerto-pines { stroke: var(--sobre-noche); stroke-width: 6; }
 .puerto-luz { fill: var(--noche); }
-.cable { fill: none; stroke: var(--webs); stroke-width: 24; }
+.desenchufado .cable { fill: none; stroke: var(--webs); stroke-width: 24; }
 .clavija-cuerpo { fill: var(--panel); stroke: var(--tinta); stroke-width: 7; }
 .clavija-pines { stroke: var(--tinta); stroke-width: 5; }
 .clavija-funda { fill: var(--webs); stroke: var(--tinta); stroke-width: 7; }

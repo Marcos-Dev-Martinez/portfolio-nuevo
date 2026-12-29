@@ -37,7 +37,7 @@ ${a.searchConsole ? `<meta name="google-site-verification" content="${esc(a.sear
 <link rel="preload" href="${w.fuentes.texto}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${w.css}">
 ${js.map((n) => `<script type="module" src="${w.js[n]}"${n === 'medicion' ? ` data-ga="${esc(a.googleAnalytics)}"` : ''}></script>`).join('\n')}
-${a.cloudflareAnalytics ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: a.cloudflareAnalytics })).replace(/&quot;/g, '"')}'></script>` : ''}
+${a.cloudflareAnalytics ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: a.cloudflareAnalytics })).replace(/&quot;/g, '"')}'></script>` : ''}
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="${clase}">
