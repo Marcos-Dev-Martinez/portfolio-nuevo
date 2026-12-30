@@ -36,7 +36,10 @@ export default {
   textoGoogle: 'Soy Marcos Martínez, desarrollador web y de apps, y estudio Sistemas Microinformáticos y Redes (SMR) en Valencia. Mira mis webs, juegos y ejercicios de redes.',
   // Otros perfiles tuyos, para que se sepa que todos son la misma persona.
   // LinkedIn y GitHub ya van solos. Ejemplo: ['https://www.credly.com/users/tu-usuario']
-  perfiles: [],
+  perfiles: [
+    'https://www.instagram.com/marcosdevmartinez/',
+    'https://www.tiktok.com/@marcosdevmartinez',
+  ],
 
   // PORTADA
   disponible: 'Valencia, abierto a prácticas',
