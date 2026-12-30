@@ -62,10 +62,12 @@ export async function construir() {
   if (ajustes.url && !/^https:\/\/[^/]+$/.test(ajustes.url)) throw new Error('ajustes.js: «url» tiene que ser como https://marcosmartinezdev.com, sin nada detrás');
   if (ajustes.googleAnalytics && !/^G-[A-Z0-9]+$/.test(ajustes.googleAnalytics)) throw new Error('ajustes.js: «googleAnalytics» tiene que ser como G-XXXXXXXXXX');
 
-  const { lineas, formacion, proyectos, generadores, sobre } = leerContenido(raiz);
+  // Con BORRADORES=1, como hace «npm run dev», se ven también los capítulos sin publicar
+  const { lineas, formacion, proyectos, generadores, capitulos, sobre } = leerContenido(raiz, { borradores: !!process.env.BORRADORES });
   const { inicio } = await traer('plantillas/inicio.mjs');
   const { proyecto, indice, noEncontrada } = await traer('plantillas/proyecto.mjs');
   const { generador } = await traer('plantillas/generador.mjs');
+  const { indiceBlog, capitulo, SECCION } = await traer('plantillas/blog.mjs');
   const { legales } = await traer('plantillas/legales.mjs');
 
   rmSync(dist, { recursive: true, force: true });
@@ -96,12 +98,12 @@ export async function construir() {
   }
   const mapa = calcularMapa(lineas);
   const pct = (n, t) => +((n / t) * 100).toFixed(3) + '%';
-  const cssMapa = `@media (min-width:1100px){.mapa{aspect-ratio:${mapa.ancho}/${mapa.alto}}.switch{top:${pct(mapa.yCentro, mapa.alto)}}
+  const cssMapa = `@media (min-width:1180px){.mapa{aspect-ratio:${mapa.ancho}/${mapa.alto}}.switch,.tablero>.ficha{top:${pct(mapa.yCentro, mapa.alto)};width:${pct(mapa.pantalla.ancho, mapa.ancho)};height:${pct(mapa.pantalla.alto, mapa.alto)}}
 ${mapa.puertos.map((p) => `.${p.id}{left:${pct(p.x, mapa.ancho)};top:${pct(p.y, mapa.alto)}}${p.junto ? `.${p.id}.${p.id}{width:7.8%;margin-left:-3.9%}` : ''}`).join('')}
 ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === 'der' ? 'right' : 'left'}:2.8%}`).join('')}}`;
 
   // Fotos
-  const enTexto = proyectos.flatMap((p) => [...p.cuerpo.matchAll(/^:::imagen\s+(\S+)|^([\w-]+\.(?:webp|png|jpe?g))\s*\|/gm)].map((m) => m[1] || m[2]));
+  const enTexto = [...proyectos, ...capitulos].flatMap((p) => [...p.cuerpo.matchAll(/^:::imagen\s+(\S+)|^([\w-]+\.(?:webp|png|jpe?g))\s*\|/gm)].map((m) => m[1] || m[2]));
   const fotos = await prepararImagenes(raiz, dist, [...(ajustes.foto ? [ajustes.foto] : []), ...proyectos.filter((p) => p.imagen).map((p) => 'proyectos/' + p.imagen), ...enTexto.map((f) => 'proyectos/' + f)]);
   const img = etiquetaImg(fotos);
 
@@ -109,7 +111,7 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   const fuentes = { titulos: conHuella('saira-condensed-800.woff2', readFileSync(join(raiz, 'publico/fuentes/saira-condensed-800.woff2'))), texto: conHuella('overpass-variable.woff2', readFileSync(join(raiz, 'publico/fuentes/overpass-variable.woff2'))) };
   const colores = leer('publico/css/colores.css');
   const encoger = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n{2,}/g, '\n');
-  const estilos = encoger([colores, ...['base', 'inicio', 'proyecto'].map((n) => leer(`publico/css/${n}.css`)), cssMapa].join('\n')
+  const estilos = encoger([colores, ...['base', 'inicio', 'proyecto', 'blog'].map((n) => leer(`publico/css/${n}.css`)), cssMapa].join('\n')
     .replace('FUENTE_TITULOS', fuentes.titulos).replace('FUENTE_TEXTO', fuentes.texto));
   const js = {};
   for (const f of readdirSync(join(raiz, 'publico/js'))) js[f.replace('.js', '')] = conHuella(f, leer('publico/js', f));
@@ -137,12 +139,12 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   cpSync(join(raiz, 'publico/librerias/LICENCIA-sql.js.txt'), join(dist, 'licencias/LICENCIA-sql.js.txt'));
 
   const w = {
-    ajustes, lineas, formacion, proyectos, generadores, sobre, mapa, img, js, fuentes,
+    ajustes, lineas, formacion, proyectos, generadores, capitulos, sobre, mapa, img, js, fuentes,
     css: conHuella('web.css', estilos),
     cssGeneradores: conHuella('generadores.css', encoger(leer('publico/css/generadores.css'))),
     sqlite: conHuella('sqlite.js', readFileSync(join(raiz, 'publico/librerias/sql-asm.js'))),
     colores: { fondo: color('fondo') },
-    foto: ajustes.foto ? img(ajustes.foto, `Foto de ${ajustes.nombre}`, '116px', { eager: true }) : '',
+    foto: ajustes.foto ? img(ajustes.foto, `Foto de ${ajustes.nombre}`, '26px', { eager: true }) : '',
     og: '/compartir.png',
     ogDe: Object.fromEntries(proyectos.map((p) => [p.slug, fotos['proyectos/' + p.imagen]?.redes || '/compartir.png'])),
     logos: Object.fromEntries(['correo', 'linkedin', 'github'].map((n) => [n, leerSvg(`publico/logos/${n}.svg`).replace(/<svg[^>]*?viewBox="([^"]+)"[^>]*>/, '<svg class="logo" viewBox="$1" aria-hidden="true">').trim()])),
@@ -157,6 +159,8 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   escribir('proyectos/index.html', indice(w));
   for (const p of proyectos) { rutas.push(`/proyectos/${p.slug}/`); escribir(`proyectos/${p.slug}/index.html`, proyecto(w, p)); }
   for (const g of generadores) { rutas.push(g.ruta); escribir(g.ruta.slice(1) + 'index.html', generador(w, g)); }
+  if (capitulos.length) { rutas.push(SECCION.ruta); escribir(SECCION.ruta.slice(1) + 'index.html', indiceBlog(w)); }
+  for (const c of capitulos) { if (!c.borrador) rutas.push(c.ruta); escribir(c.ruta.slice(1) + 'index.html', capitulo(w, c)); }
   for (const l of legales(w)) { rutas.push(l.ruta); escribir(l.ruta.slice(1) + 'index.html', l.html); }
   escribir('404.html', noEncontrada(w));
 
@@ -164,7 +168,7 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   // Abierto a todos, también a los de ChatGPT, Claude o Perplexity. Sin dominio, cada
   // página lleva «noindex», y para que los buscadores lo lean hay que dejarles entrar.
   escribir('robots.txt', `User-agent: *\nAllow: /\n${ajustes.url ? `\nSitemap: ${ajustes.url}/sitemap.xml\n` : ''}`);
-  if (ajustes.url) escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rutas.map((r) => `<url><loc>${ajustes.url}${r}</loc></url>`).join('\n')}\n</urlset>\n`);
+  if (ajustes.url) escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rutas.map((r) => { const c = capitulos.find((x) => x.ruta === r); return `<url><loc>${ajustes.url}${r}</loc>${c ? `<lastmod>${c.cambiado || c.fecha}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`);
 
   // Cabeceras de Cloudflare: seguridad y caché
   const ga = !!ajustes.googleAnalytics, cf = !!ajustes.cloudflareAnalytics;
@@ -200,9 +204,9 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
 /divulgacion.html / 301
 /divulgacion / 301
 /generadores/ /#generadores 302
-`);
+${capitulos.length ? `/blog/ ${SECCION.ruta} 301\n/blog ${SECCION.ruta} 301\n` : ''}`);
   pasarADist();
-  console.log(`Web lista en dist/: ${rutas.length + 1} páginas, ${proyectos.length} proyectos (${((Date.now() - inicioReloj) / 1000).toFixed(1)} s)${ajustes.url ? '' : '\nSin dominio todavía: los buscadores no la guardarán.'}`);
+  console.log(`Web lista en dist/: ${rutas.length + 1} páginas, ${proyectos.length} proyectos, ${capitulos.length} ${capitulos.length === 1 ? 'capítulo' : 'capítulos'}${process.env.BORRADORES ? ' con los borradores' : ''} (${((Date.now() - inicioReloj) / 1000).toFixed(1)} s)${ajustes.url ? '' : '\nSin dominio todavía: los buscadores no la guardarán.'}`);
   return { rutas, proyectos };
 }
 

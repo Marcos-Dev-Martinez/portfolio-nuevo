@@ -2,14 +2,16 @@
 // publicación y dice en qué archivo y qué hay que arreglar.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
-import { leerAbrir } from './markdown.mjs';
+import { leerAbrir, leerOpiniones } from './markdown.mjs';
 
 const datos = (cabecera) => cabecera.split('\n').filter((l) => l.trim()).map((l) => { const i = l.indexOf(':'); return [i < 1 ? '' : l.slice(0, i).trim(), l.slice(i + 1).trim(), l]; });
 
 const OBLIGATORIOS = ['titulo', 'linea', 'orden', 'tipo', 'fecha', 'con', 'resumen', 'encorto'];
 const CONOCIDOS = [...OBLIGATORIOS, 'corto', 'como', 'imagen', 'alt', 'web', 'boton', 'codigo', 'buscador', 'descripcion', 'borrador'];
 
-export function leerContenido(raiz) {
+const DE_CAPITULO = ['titulo', 'tema', 'fecha', 'para', 'resumen', 'encorto', 'descripcion'];
+
+export function leerContenido(raiz, { borradores = false } = {}) {
   const carpeta = join(raiz, 'contenido');
   const json = (f) => JSON.parse(readFileSync(join(carpeta, f), 'utf8'));
   const lineas = json('lineas.json');
@@ -68,11 +70,50 @@ export function leerContenido(raiz) {
   }
   generadores.sort((a, b) => a.orden - b.orden);
 
+  // Blog: un archivo por capítulo. Van por fecha, y el número sale solo.
+  const temas = json('temas.json');
+  const capitulos = [];
+  const carpetaBlog = join(carpeta, 'blog');
+  for (const f of existsSync(carpetaBlog) ? readdirSync(carpetaBlog).filter((f) => f.endsWith('.md') && !f.startsWith('_')) : []) {
+    const falla = (m) => errores.push(`contenido/blog/${f}: ${m}`);
+    const m = readFileSync(join(carpetaBlog, f), 'utf8').replace(/^\uFEFF/, '').replace(/\r/g, '').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    if (!m) { falla('tiene que empezar con los datos entre dos líneas de ---'); continue; }
+    const slug = basename(f, '.md');
+    const c = { slug, ruta: `/por-mi-cuenta/${slug}/`, cuerpo: m[2] };
+    for (const [k, valor, l] of datos(m[1])) {
+      if (![...DE_CAPITULO, 'buscador', 'visual', 'cambiado', 'borrador'].includes(k)) { falla(`no conozco el dato «${l.slice(0, 40)}»`); continue; }
+      c[k] = valor;
+    }
+    c.borrador = /^s[ií]$/i.test(c.borrador || '');
+    if (c.borrador && !borradores) continue;
+    for (const k of DE_CAPITULO) if (!c[k]) falla(`falta «${k}:»`);
+    if (!/^[a-z0-9-]+$/.test(slug)) falla('el nombre del archivo solo puede llevar minúsculas sin tilde, números y guiones');
+    for (const k of ['fecha', 'cambiado']) if (c[k] && (!/^\d{4}-\d{2}-\d{2}$/.test(c[k]) || Number.isNaN(Date.parse(c[k])))) falla(`«${k}:» se escribe así: 2026-12-30`);
+    const tema = temas.find((t) => t.id === c.tema);
+    if (!tema) falla(`el tema «${c.tema}» no existe. Vale: ${temas.map((t) => t.id).join(', ')}`);
+    c.tema = tema;
+    if (c.resumen?.length > 160) falla(`«resumen:» tiene ${c.resumen.length} letras y el máximo son 160`);
+    if (c.buscador?.length > 50) falla(`«buscador:» tiene ${c.buscador.length} letras y el máximo son 50`);
+    if (c.descripcion && (c.descripcion.length < 70 || c.descripcion.length > 160)) falla(`«descripcion:» tiene ${c.descripcion.length} letras y tiene que tener entre 70 y 160`);
+    if (!c.borrador && /\[Marcos:/.test(c.cuerpo)) falla('queda algún hueco «[Marcos: …]» por escribir');
+    if (c.visual && !/^(opiniones|bits (\d{1,3}\.){3}\d{1,3}\/\d{1,2})$/.test(c.visual)) falla('«visual:» puede ser «opiniones» o «bits 192.168.10.77/26»');
+    if (c.visual === 'opiniones') {
+      const b = c.cuerpo.match(/^:::opiniones.*\n([\s\S]*?)\n:::/m);
+      if (!b) falla('«visual: opiniones» necesita un bloque «:::opiniones» en el texto');
+      else try { c.opiniones = leerOpiniones(b[1].split('\n').filter((l) => l.trim())); } catch (e) { falla(e.message); }
+    }
+    if (!errores.length) c.fechaTexto = new Date(c.fecha + 'T12:00:00Z').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+    capitulos.push(c);
+  }
+  // El más nuevo, primero
+  capitulos.sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || b.slug.localeCompare(a.slug));
+  capitulos.forEach((c, i) => { c.n = capitulos.length - i; });
+
   for (const c of formacion) for (const k of ['nombre', 'centro', 'fecha', 'detalle']) if (!c[k]) errores.push(`contenido/formacion.json: a «${c.nombre || '?'}» le falta «${k}»`);
   if (errores.length) throw new Error('Hay cosas que arreglar:\n  - ' + errores.join('\n  - '));
 
   for (const l of lineas) {
     l.proyectos = proyectos.filter((p) => p.linea === l.id).sort((a, b) => a.orden - b.orden || a.titulo.localeCompare(b.titulo, 'es'));
   }
-  return { generadores, sobre: json('sobre-mi.json'), lineas: lineas.filter((l) => l.centro || l.proyectos.length), formacion, proyectos: lineas.flatMap((l) => l.proyectos) };
+  return { capitulos, generadores, sobre: json('sobre-mi.json'), lineas: lineas.filter((l) => l.centro || l.proyectos.length), formacion, proyectos: lineas.flatMap((l) => l.proyectos) };
 }

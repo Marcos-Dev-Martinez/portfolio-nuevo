@@ -1,5 +1,6 @@
 import { esc, markdown } from '../herramientas/markdown.mjs';
 import { pagina, enlaceFuera, flecha } from './base.mjs';
+import { SECCION } from './blog.mjs';
 
 const lista = (xs) => new Intl.ListFormat('es', { type: 'conjunction' }).format(xs);
 
@@ -79,6 +80,8 @@ export function noEncontrada(w) {
   const pistas = [
     ...w.proyectos.map((p) => [p.titulo, `/proyectos/${p.slug}/`, `${p.slug} ${p.titulo} ${p.corto || ''}`]),
     ...w.generadores.map((g) => [g.titulo, g.ruta, `${g.corto} ${g.titulo} generadores practicar`]),
+    ...w.capitulos.filter((c) => !c.borrador).map((c) => [c.titulo, c.ruta, `${c.slug} ${c.titulo}`]),
+    ...(w.capitulos.length ? [[SECCION.nombre, SECCION.ruta, 'blog por mi cuenta capitulos articulos']] : []),
     ['Todos los proyectos', '/proyectos/', 'proyecto portfolio trabajos webs'],
     ['Formación', '/#formacion', 'formacion estudios certificados cursos'],
     ['Sobre mí', '/#sobre-mi', 'sobre marcos quien curriculum about'],

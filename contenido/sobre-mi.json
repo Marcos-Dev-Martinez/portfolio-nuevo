@@ -17,8 +17,8 @@
     ["Sistemas", ["Windows 11", "Linux (Ubuntu)", "macOS"]],
     ["Web", ["HTML", "CSS", "JavaScript", "Firebase"]],
     ["Bases de datos", ["SQL", "SQLite", "DBeaver"]],
-    ["Programación", ["Python (fundamentos)", "PSeInt"]],
-    ["Herramientas", ["Git y GitHub", "VS Code", "Office 365", "draw.io", "Canva"]],
+    ["Programación", ["Python (fundamentos)"]],
+    ["Herramientas", ["Git y GitHub", "VS Code", "Office 365", "draw.io"]],
     ["IA", ["Claude", "Claude con Roblox Studio (MCP)", "ChatGPT"]],
     ["Normativa", ["Accesibilidad WCAG 2.1", "RGPD", "LSSI"]]
   ]

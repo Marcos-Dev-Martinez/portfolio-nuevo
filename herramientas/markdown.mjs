@@ -28,6 +28,11 @@ export const leerAbrir = (lineas) => columnas(lineas).map((c) => {
 });
 export const tarjetas = (lista, img, nivel = 3) =>
   `<ul class="abrir">${lista.map((t) => `<li>${t.foto ? img(t.foto, '', '(min-width: 1000px) 380px, 92vw') : ''}<div><h${nivel}>${esc(t.nombre)}</h${nivel}><p>${esc(t.texto)}</p><p><a class="boton claro" href="${esc(t.url)}" target="_blank" rel="noopener" data-evento="salir">Abrir<span class="oculto"> ${esc(t.nombre)} (se abre en otra pestaña)</span></a></p></div></li>`).join('')}</ul>`;
+// «Qué le dije | Qué contestó | Qué hizo»
+export const leerOpiniones = (lineas) => columnas(lineas).map((c) => {
+  if (c.length !== 3) throw new Error(`en «:::opiniones», «${c[0]}» tiene que llevar tres partes separadas por |`);
+  return c;
+});
 const mayus = (s) => s[0].toUpperCase() + s.slice(1);
 
 const bloques = {
@@ -62,6 +67,18 @@ const bloques = {
 
   // :::abrir → «Nombre | Qué es | https://…», tarjetas con su enlace. La foto es opcional y va delante
   abrir: (l, _t, _i, img) => tarjetas(leerAbrir(l), img),
+
+  // :::opiniones → «Qué le dije | Qué contestó | Qué hizo»
+  opiniones: (l) =>
+    `<ul class="opiniones">${leerOpiniones(l).map(([dije, dijo, hizo]) => `<li><span class="dije">${enLinea(dije)}</span><strong>${esc(dijo)}</strong><span>${enLinea(hizo)}</span></li>`).join('')}</ul>`,
+
+  // :::practica Te toca a ti → «texto: …» y «enlace: Abrir el generador | /generadores/ipv4/»
+  practica: (l, titulo) => {
+    const d = Object.fromEntries(pares(l));
+    const [nombre, url] = (d.enlace || '').split('|').map((x) => x.trim());
+    if (!/^(\/|https:\/\/)/.test(url || '')) throw new Error('en «:::practica» falta «enlace: Texto del botón | dirección»');
+    return `<section class="practica"><div><h2>${esc(titulo || 'Te toca a ti')}</h2>${d.texto ? `<p>${enLinea(d.texto)}</p>` : ''}</div><a class="boton" href="${esc(url)}">${esc(nombre)}</a></section>`;
+  },
 
   // :::imagen archivo.webp → «alt: …» y «pie: …»
   imagen: (l, archivo, _i, img) => {
@@ -119,7 +136,8 @@ export function markdown(texto, img) {
       const p = [];
       while (i < lineas.length && lineas[i].trim() && !/^(#{2,3} |- |\d+\. |:::)/.test(lineas[i])) p.push(lineas[i++].trim());
       if (!p.length) throw new Error(`no entiendo esta línea: «${l}»`);
-      salida.push(`<p>${enLinea(p.join(' '))}</p>`);
+      // «[Marcos: …]» es un hueco por escribir: se ve en el borrador y no deja publicar
+      salida.push(`<p${/^\[Marcos:/.test(p[0]) ? ' class="por-escribir"' : ''}>${enLinea(p.join(' '))}</p>`);
     }
   }
   return { html: salida.join('\n'), indice };

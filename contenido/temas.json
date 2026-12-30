@@ -1,0 +1,6 @@
+[
+  { "id": "redes", "nombre": "Redes", "linea": "generadores" },
+  { "id": "ia", "nombre": "IA", "linea": "ia" },
+  { "id": "equipos", "nombre": "Equipos", "linea": "formacion" },
+  { "id": "webs", "nombre": "Webs", "linea": "webs" }
+]

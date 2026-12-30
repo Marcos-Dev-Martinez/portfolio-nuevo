@@ -1,5 +1,6 @@
 // El marco de todas las páginas: cabecera, pie, metadatos y aviso de cookies.
 import { esc } from '../herramientas/markdown.mjs';
+import { SECCION } from './blog.mjs';
 
 export const flecha = '<svg class="flecha" viewBox="0 0 74 50" aria-hidden="true"><path d="M2 25 H66 M44 5 L66 25 L44 45"/></svg>';
 export const fuera = '<span class="oculto"> (se abre en otra pestaña)</span>';
@@ -8,11 +9,12 @@ export const enlaceFuera = (url, texto, clase = '', de = '') => url.startsWith('
   ? `<a href="${esc(url)}"${clase ? ` class="${clase}"` : ''}>${esc(texto)}${de ? `<span class="oculto"> ${esc(de)}</span>` : ''}</a>`
   : `<a href="${esc(url)}" target="_blank" rel="noopener"${clase ? ` class="${clase}"` : ''} data-evento="salir">${esc(texto)}${de ? `<span class="oculto"> de ${esc(de)}</span>` : ''}${fuera}</a>`;
 
-export function pagina(w, { ruta, titulo, tituloCompartir = titulo, descripcion, clase, cuerpo, og, jsonld, guiones = [], estilos = [], inicio = false, noindex = false }) {
+export function pagina(w, { ruta, titulo, tituloCompartir = titulo, descripcion, clase, cuerpo, og, jsonld, guiones = [], estilos = [], inicio = false, noindex = false, tipoOg = 'website' }) {
   const a = w.ajustes;
   const abs = (r) => (a.url ? a.url + r : r);
   const tituloFinal = inicio ? `${a.nombre} | ${a.tituloGoogle}` : `${titulo} | ${a.nombre}`;
   const oculta = noindex || !a.url;
+  const casa = inicio ? '' : '/';
   const js = [...guiones, ...(a.googleAnalytics ? ['medicion'] : [])];
 
   return `<!doctype html>
@@ -23,7 +25,7 @@ export function pagina(w, { ruta, titulo, tituloCompartir = titulo, descripcion,
 <title>${esc(tituloFinal)}</title>
 <meta name="description" content="${esc(descripcion)}">
 ${oculta ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="max-image-preview:large">\n<link rel="canonical" href="${abs(ruta)}">`}
-<meta property="og:type" content="website">
+<meta property="og:type" content="${tipoOg}">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="${esc(a.nombre)}">
 <meta property="og:title" content="${esc(inicio ? tituloFinal : tituloCompartir)}">
@@ -50,11 +52,12 @@ ${a.googleAnalytics ? aviso() : ''}
 ${inicio ? `<p class="disponible">${esc(a.disponible)}</p>` : `<a class="marca" href="/">${esc(a.nombre)}</a>`}
 <nav aria-label="Principal">
 <ul>
-<li><a href="${inicio ? '#red' : '/#red'}">Proyectos</a></li>
-<li><a href="${inicio ? '#generadores' : '/#generadores'}">Generadores</a></li>
-<li><a href="${inicio ? '#formacion' : '/#formacion'}">Formación</a></li>
-<li><a href="${inicio ? '#sobre-mi' : '/#sobre-mi'}">Sobre mí</a></li>
-<li><a href="${inicio ? '#contacto' : '/#contacto'}">Contacto</a></li>
+<li><a href="${casa}#red">Proyectos</a></li>
+<li><a href="${casa}#sobre-mi">Sobre mí</a></li>
+<li><a href="${casa}#generadores">Generadores</a></li>
+${w.capitulos.length ? `<li><a href="${SECCION.ruta}"${ruta === SECCION.ruta ? ' aria-current="page"' : ruta.startsWith(SECCION.ruta) ? ' aria-current="true"' : ''}>${SECCION.nombre}</a></li>` : ''}
+<li><a href="${casa}#formacion">Formación</a></li>
+<li><a href="${casa}#contacto">Contacto</a></li>
 </ul>
 </nav>
 </header>
@@ -68,8 +71,7 @@ ${pie(w, inicio)}
 }
 
 const aviso = () => `<section class="cookies" id="cookies" aria-label="Aviso de cookies" hidden>
-<h2>¿Cuento tu visita?</h2>
-<p>Uso las cookies de Google Analytics para saber qué proyectos se miran más. Si dices que no, Google Analytics no se carga y la web funciona igual. <a href="/cookies/">Política de cookies</a></p>
+<p><strong>¿Cuento tu visita?</strong> Uso las cookies de Google Analytics para saber qué se mira más. Si dices que no, no se cargan y la web funciona igual. <a href="/cookies/">Política de cookies</a></p>
 <div class="cookies-botones"><button type="button" class="boton" data-cookies="no">Rechazar</button><button type="button" class="boton" data-cookies="si">Aceptar</button></div>
 </section>`;
 
@@ -99,7 +101,7 @@ function pie(w, inicio) {
 <nav class="pie-enlaces" aria-label="Pie de página">
 ${lista('Proyectos', [...w.lineas.filter((l) => !l.centro).map((l) => [l.nombre, `/proyectos/#${l.id}`]), ['Todos los proyectos', '/proyectos/']])}
 ${lista('Ejercicios', w.generadores.map((g) => [g.titulo.replace('Ejercicios de ', ''), g.ruta]))}
-${lista('Sobre Marcos', [['Formación', casa + '#formacion'], ['Sobre mí', casa + '#sobre-mi'], ['Contacto', casa + '#contacto']])}
+${lista('Sobre Marcos', [...(w.capitulos.length ? [[SECCION.nombre, SECCION.ruta]] : []), ['Sobre mí', casa + '#sobre-mi'], ['Formación', casa + '#formacion'], ['Contacto', casa + '#contacto']])}
 ${lista('Legal', [['Aviso legal', '/aviso-legal/'], ['Privacidad', '/privacidad/'], ['Cookies', '/cookies/']])}
 </nav>
 </div>

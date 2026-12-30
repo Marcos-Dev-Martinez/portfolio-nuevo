@@ -3,10 +3,10 @@
 .recorrido ol { position: relative; display: flex; justify-content: space-between; align-items: center; height: 44px; }
 .recorrido ol::before { content: ''; position: absolute; left: 0; right: 0; top: 16px; height: 12px; border-radius: 6px; background: var(--c); }
 .recorrido li { flex: 0 1 44px; min-width: 24px; }
-.recorrido a { position: relative; display: grid; place-items: center; height: 44px; }
-.recorrido a::before { content: ''; width: min(34px, 100% - 4px); height: 30px; border: 4px solid var(--tinta); border-radius: 7px; background: var(--fondo); transition: transform .15s; }
-.recorrido a:hover::before { transform: translateY(-3px); }
-.recorrido a[aria-current]::before { width: 100%; height: 38px; border-color: var(--tinta); background: var(--c); }
+.recorrido li a { position: relative; display: grid; place-items: center; height: 44px; }
+.recorrido li a::before { content: ''; width: min(34px, 100% - 4px); height: 30px; border: 4px solid var(--tinta); border-radius: 7px; background: var(--fondo); transition: transform .15s; }
+.recorrido li a:hover::before { transform: translateY(-3px); }
+.recorrido li a[aria-current]::before { width: 100%; height: 38px; border-color: var(--tinta); background: var(--c); }
 .recorrido p { margin-top: .4rem; font-weight: 600; color: var(--resalte); }
 
 .presentacion { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 4rem; align-items: end; padding-block: 1.6rem 3rem; }
@@ -63,6 +63,7 @@ figcaption { margin-top: .6rem; color: var(--suave); }
 .siguiente-aviso { display: block; font-weight: 600; }
 .siguiente-nombre { display: block; font-size: clamp(2.5rem, 7vw, 5.2rem); line-height: .94; letter-spacing: -.02em; }
 .siguiente:focus-visible { outline-offset: -8px; }
+.siguiente > .ancho > span { flex: 1 1 0; min-width: min(100%, 16rem); }
 .flecha { flex: none; width: 74px; height: 50px; fill: none; stroke: currentColor; stroke-width: 9; transition: transform .2s; }
 .siguiente:hover .flecha { transform: translateX(10px); }
 

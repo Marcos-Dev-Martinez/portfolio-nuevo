@@ -1,5 +1,5 @@
-// El mapa de la portada: al pulsar un puerto, un paquete recorre el cable y
-// sale la ficha del proyecto. Sin JavaScript, cada puerto es un enlace a su
+// El mapa de la portada: al pulsar un puerto, un paquete recorre el cable hasta
+// el switch y el proyecto sale en su pantalla. Sin JavaScript, cada puerto es un enlace a su
 // página, así que no se pierde nada.
 const red = document.querySelector('#red');
 const mapa = red.querySelector('.mapa');
@@ -11,7 +11,7 @@ const pestanas = [...red.querySelectorAll('.pestanas button')];
 const lineas = [...red.querySelectorAll('.linea')];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const estrecho = matchMedia('(max-width: 719px)');
-const ancho = matchMedia('(min-width: 1100px)');
+const ancho = matchMedia('(min-width: 1180px)');
 
 // Con JavaScript, los enlaces pasan a ser botones
 const puertos = [...red.querySelectorAll('a.puerto')].map((a) => {
@@ -36,9 +36,11 @@ function mandarPaquete(li) {
   if (quieto.matches || !ancho.matches || !paquete.animate) return;
   paquete.style.offsetPath = `path('${li.dataset.camino}')`;
   paquete.animate(
-    [{ offsetDistance: '0%', opacity: 1 }, { offsetDistance: '100%', opacity: 1, offset: 0.94 }, { offsetDistance: '100%', opacity: 0 }],
-    { duration: 750, easing: 'cubic-bezier(.5,0,.2,1)' },
+    [{ offsetDistance: '100%', opacity: 1 }, { offsetDistance: '0%', opacity: 1 }],
+    { duration: 520, easing: 'cubic-bezier(.5,0,.4,1)' },
   );
+  // La pantalla cambia de color al momento y el proyecto aparece cuando llega el paquete
+  for (const x of ficha.firstElementChild.children) x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: 300, fill: 'backwards' });
 }
 
 function elegir(boton) {
@@ -53,13 +55,16 @@ function elegir(boton) {
   // En el móvil, al cerrarse la ficha de arriba el puerto se movería del dedo
   if (estrecho.matches) scrollBy({ top: boton.getBoundingClientRect().top - arribaAntes, behavior: 'instant' });
   mandarPaquete(li);
-  anuncio.textContent = `Conectado: ${ficha.querySelector('h2').textContent}. La ficha está ${ancho.matches || estrecho.matches ? 'debajo' : 'al lado'}.`;
+  anuncio.textContent = `Conectado: ${ficha.querySelector('h2').textContent}. ${ancho.matches ? 'Sale en la pantalla del switch' : `La ficha está ${estrecho.matches ? 'debajo' : 'al lado'}`}.`;
   window.contarEvento?.('ver_ficha', { proyecto: boton.dataset.id.slice(2) });
 }
 
 mapa.addEventListener('click', (e) => {
   const b = e.target.closest('button.puerto');
-  if (b) elegir(b);
+  if (!b) return;
+  elegir(b);
+  // Que nunca parezca que no pasa nada: si la ficha no cabe en la pantalla del móvil, se sube el puerto
+  if (estrecho.matches && ficha.getBoundingClientRect().bottom > innerHeight) b.scrollIntoView({ block: 'start' });
 });
 
 // Pestañas de los cables, en pantallas pequeñas

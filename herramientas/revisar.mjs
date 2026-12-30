@@ -82,7 +82,7 @@ for (const [texto, fondo] of parejas) {
   const c = contraste(color[texto], color[fondo]);
   if (c < 4.5) errores.push(`colores.css: el texto --${texto} (${color[texto]}) sobre --${fondo} (${color[fondo]}) tiene un contraste de ${c.toFixed(1)} y hace falta 4,5`);
 }
-for (const f of ['base.css', 'inicio.css', 'proyecto.css', 'generadores.css']) {
+for (const f of ['base.css', 'inicio.css', 'proyecto.css', 'blog.css', 'generadores.css']) {
   const sueltos = readFileSync(join(raiz, 'publico/css', f), 'utf8').match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b(?!\w)/gi)?.filter((c) => c.toUpperCase() !== '#FFF');
   if (sueltos?.length) avisos.push(`${f}: hay colores fuera de colores.css: ${[...new Set(sueltos)].join(', ')}`);
 }

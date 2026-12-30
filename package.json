@@ -8,6 +8,7 @@
     "build": "node herramientas/construir.mjs",
     "dev": "node herramientas/dev.mjs",
     "nuevo": "node herramientas/nuevo.mjs",
+    "capitulo": "node herramientas/capitulo.mjs",
     "revisar": "node herramientas/revisar.mjs",
     "enlaces": "node herramientas/enlaces.mjs"
   },

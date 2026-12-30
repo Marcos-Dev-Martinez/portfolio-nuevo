@@ -13,6 +13,14 @@ Mi web: un mapa de red en el que cada proyecto es un puerto. HTML, CSS y JavaScr
 
 Su puerto en el mapa, su página, el índice, las fotos para móvil, la imagen para redes y el mapa del sitio se hacen solos.
 
+**Escribir un capítulo de «Por mi cuenta»**
+
+1. Copia `contenido/blog/_plantilla.md` con otro nombre, en minúsculas y con guiones: `mi-capitulo.md`. Con Node, lo hace `npm run capitulo -- "Mi capítulo"`.
+2. Rellena los datos y el texto. Con `npm run dev` lo ves aunque sea un borrador.
+3. Borra la línea `borrador: sí`, y haz commit y push.
+
+Van por fecha y el número sale solo. Mientras no haya ninguno publicado, la sección no aparece por ningún lado: ni el menú, ni la portada, ni Google. Un hueco `[Marcos: …]` se ve en el borrador, pero no deja publicar el capítulo hasta que lo escribas.
+
 **Cambiar otras cosas**
 
 | Quiero cambiar… | Está en… |
@@ -23,6 +31,9 @@ Su puerto en el mapa, su página, el índice, las fotos para móvil, la imagen p
 | Lo que sale en Google: tu título y tu texto | `ajustes.js` |
 | Lo que sale en Google de cada proyecto | `buscador:` y `descripcion:`, en su archivo |
 | Los generadores de ejercicios: título, texto y lo que sale en Google | `contenido/generadores/` |
+| Los capítulos de «Por mi cuenta» | `contenido/blog/` |
+| Los temas de los capítulos y su color | `contenido/temas.json` |
+| El nombre de la sección | `SECCION`, en `plantillas/blog.mjs` |
 | Los certificados | `contenido/formacion.json` |
 | «Sobre mí»: textos, idiomas y conocimientos | `contenido/sobre-mi.json` |
 | Los cables del mapa y sus nombres | `contenido/lineas.json` |
@@ -78,6 +89,21 @@ foto-2.webp | Qué se ve
 :::
 ```
 
+En los capítulos de «Por mi cuenta» valen los mismos, y además:
+
+```
+:::opiniones            Tres partes: qué dije, qué contestó y qué hizo
+Diciéndole que es mía | Una base brutal | Empezó con la enhorabuena.
+:::
+
+:::practica Te toca a ti    Una tarjeta con un botón
+texto: Practica con el mismo generador que usé yo.
+enlace: Abrir el generador de IPv4 | /generadores/ipv4/
+:::
+```
+
+El dibujo del capítulo se pide con `visual:`, y es opcional: `bits 192.168.10.77/26` pinta esa dirección en 32 interruptores, y `opiniones` saca lo más corto del bloque `:::opiniones`.
+
 Si falta un dato o hay algo mal escrito, la web no se publica y el mensaje dice qué archivo arreglar. La que ya estaba publicada sigue igual.
 
 ## Los generadores de ejercicios
@@ -102,7 +128,7 @@ Hace falta [Node](https://nodejs.org) 22.
 
 ```
 npm install
-npm run dev        # abre http://localhost:8787
+npm run dev        # abre http://localhost:8787, con los borradores del blog
 npm run revisar    # la misma revisión que hace GitHub
 ```
 
