@@ -154,7 +154,7 @@ ${redes(w).map((r) => `<li><a href="${esc(r.url)}"${r.id === 'correo' ? ' data-e
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': 'WebSite', '@id': a.url + '/#web', url: a.url + '/', name: a.nombre, alternateName: new URL(a.url).host, inLanguage: 'es', publisher: { '@id': a.url + '/#marcos' } },
-        { '@type': 'ProfilePage', '@id': a.url + '/#pagina', url: a.url + '/', name: `${a.nombre} | ${a.tituloGoogle}`, inLanguage: 'es', dateModified: w.fechaIso, isPartOf: { '@id': a.url + '/#web' }, mainEntity: { '@id': a.url + '/#marcos' } },
+        { '@type': 'ProfilePage', '@id': a.url + '/#pagina', url: a.url + '/', name: `${a.nombre} | ${a.tituloGoogle}`, inLanguage: 'es', dateModified: new Date().toISOString().slice(0, 19) + 'Z', isPartOf: { '@id': a.url + '/#web' }, mainEntity: { '@id': a.url + '/#marcos' } },
         persona(w),
       ],
     },
