@@ -26,7 +26,7 @@ Van por fecha y el número sale solo. Mientras no haya ninguno publicado, la sec
 | Quiero cambiar… | Está en… |
 |---|---|
 | Los colores | `publico/css/colores.css` |
-| Dominio, correo, analíticas, foto, proyecto que sale abierto | `ajustes.js` |
+| Dominio, correo, redes, analíticas, foto, proyecto que sale abierto | `ajustes.js` |
 | Los textos de un proyecto | `contenido/proyectos/` |
 | Lo que sale en Google: tu título y tu texto | `ajustes.js` |
 | Lo que sale en Google de cada proyecto | `buscador:` y `descripcion:`, en su archivo |

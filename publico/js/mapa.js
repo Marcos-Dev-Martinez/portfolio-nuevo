@@ -67,22 +67,35 @@ mapa.addEventListener('click', (e) => {
   if (estrecho.matches && ficha.getBoundingClientRect().bottom > innerHeight) b.scrollIntoView({ block: 'start' });
 });
 
-// Pestañas de los cables, en pantallas pequeñas
-for (const p of pestanas) {
-  p.addEventListener('click', () => {
-    for (const q of pestanas) q.setAttribute('aria-pressed', q === p);
-    for (const l of lineas) l.toggleAttribute('data-activa', l.dataset.linea === p.dataset.ver);
-    elegir(lineas.find((l) => l.dataset.linea === p.dataset.ver).querySelector('button.puerto'));
-  });
+function abrirCable(id) {
+  for (const q of pestanas) q.setAttribute('aria-pressed', q.dataset.ver === id);
+  for (const l of lineas) l.toggleAttribute('data-activa', l.dataset.linea === id);
 }
+
+// Pestañas de los cables, en pantallas pequeñas
+const elegirCable = (id) => {
+  abrirCable(id);
+  elegir(lineas.find((l) => l.dataset.linea === id).querySelector('button.puerto'));
+};
+for (const p of pestanas) p.addEventListener('click', () => elegirCable(p.dataset.ver));
+
+// «Generadores», en el menú, lleva al mapa con ese cable ya elegido
+function irAlCable() {
+  if (location.hash !== '#generadores') return;
+  if (elegido.closest('.linea').id !== 'generadores') elegirCable('generadores');
+  (ancho.matches ? red : red.querySelector('.pestanas')).scrollIntoView();
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href="#generadores"]')) setTimeout(irAlCable);
+});
 
 // Al ensanchar o girar la pantalla, la pestaña sigue al puerto elegido
 function alCambiar() {
-  const id = elegido.closest('.linea').dataset.linea;
-  for (const q of pestanas) q.setAttribute('aria-pressed', q.dataset.ver === id);
-  for (const l of lineas) l.toggleAttribute('data-activa', l.dataset.linea === id);
+  abrirCable(elegido.closest('.linea').dataset.linea);
   colocar();
 }
 estrecho.addEventListener('change', alCambiar);
 ancho.addEventListener('change', alCambiar);
 colocar();
+irAlCable();
+addEventListener('load', irAlCable); // el navegador baja al enlace por su cuenta al terminar de cargar

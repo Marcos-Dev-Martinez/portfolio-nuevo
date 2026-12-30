@@ -60,6 +60,7 @@ ${w.capitulos.length ? `<li><a href="${SECCION.ruta}"${ruta === SECCION.ruta ? '
 <li><a href="${casa}#contacto">Contacto</a></li>
 </ul>
 </nav>
+<ul class="cabecera-redes">${redes(w).filter((r) => r.id !== 'correo').map((r) => icono(w, r)).join('')}</ul>
 </header>
 <main id="contenido" tabindex="-1">
 ${cuerpo}
@@ -75,11 +76,18 @@ const aviso = () => `<section class="cookies" id="cookies" aria-label="Aviso de 
 <div class="cookies-botones"><button type="button" class="boton" data-cookies="no">Rechazar</button><button type="button" class="boton" data-cookies="si">Aceptar</button></div>
 </section>`;
 
+// Mis perfiles. Salen todos en el pie, todos menos el correo arriba, y los que
+// llevan «detalle» también en Contacto. Las direcciones están en ajustes.js.
 export const redes = (w) => [
   { id: 'correo', nombre: 'Correo', detalle: w.ajustes.correo, url: 'mailto:' + w.ajustes.correo },
-  { id: 'linkedin', nombre: 'LinkedIn', detalle: 'marcos-dev-martinez', url: w.ajustes.linkedin },
   { id: 'github', nombre: 'GitHub', detalle: w.ajustes.github.split('/').pop(), url: w.ajustes.github },
-];
+  { id: 'linkedin', nombre: 'LinkedIn', detalle: 'marcos-dev-martinez', url: w.ajustes.linkedin },
+  { id: 'youtube', nombre: 'YouTube', url: w.ajustes.youtube },
+  { id: 'instagram', nombre: 'Instagram', url: w.ajustes.instagram },
+  { id: 'tiktok', nombre: 'TikTok', url: w.ajustes.tiktok },
+].filter((r) => r.url);
+
+const icono = (w, r) => `<li><a href="${esc(r.url)}"${r.id === 'correo' ? ' data-evento="correo"' : ' target="_blank" rel="noopener me" data-evento="red"'}>${w.logos[r.id]}<span class="oculto">${r.id === 'correo' ? 'Escribirme a ' + esc(r.detalle) : esc(r.nombre) + ' (se abre en otra pestaña)'}</span></a></li>`;
 
 // El pie es un panel de parcheo: un puerto encendido por proyecto
 function pie(w, inicio) {
@@ -96,7 +104,7 @@ function pie(w, inicio) {
 <div class="pie-marca">
 <p class="marca"><a href="${inicio ? '#arriba' : '/'}">${esc(a.nombre)}</a></p>
 <p>Hago webs, apps y juegos, y estudio Sistemas y Redes en Valencia. Abierto a prácticas y a colaboraciones.</p>
-<ul class="pie-redes">${redes(w).map((r) => `<li><a href="${esc(r.url)}"${r.id === 'correo' ? ' data-evento="correo"' : ' target="_blank" rel="noopener me"'}>${w.logos[r.id]}<span class="oculto">${r.id === 'correo' ? 'Escribirme a ' + esc(r.detalle) : esc(r.nombre) + ' (se abre en otra pestaña)'}</span></a></li>`).join('')}</ul>
+<ul class="pie-redes">${redes(w).map((r) => icono(w, r)).join('')}</ul>
 </div>
 <nav class="pie-enlaces" aria-label="Pie de página">
 ${lista('Proyectos', [...w.lineas.filter((l) => !l.centro).map((l) => [l.nombre, `/proyectos/#${l.id}`]), ['Todos los proyectos', '/proyectos/']])}

@@ -28,18 +28,20 @@ export default {
   correo: 'marcos.dev.martinez@gmail.com',
   linkedin: 'https://www.linkedin.com/in/marcos-dev-martinez',
   github: 'https://github.com/Marcos-Dev-Martinez',
+  // Estas salen con su icono arriba y en el pie. Si dejas una vacía, desaparece.
+  youtube: 'https://www.youtube.com/@marcosdevmartinez',
+  instagram: 'https://www.instagram.com/marcosdevmartinez/',
+  tiktok: 'https://www.tiktok.com/@marcosdevmartinez',
   formulario: 'https://formspree.io/f/xwvjgpvg',
 
   // GOOGLE Y LAS IA
   // Lo que sale en Google detrás de tu nombre, y el texto de debajo.
   tituloGoogle: 'Desarrollador web, apps y SMR en Valencia',
   textoGoogle: 'Soy Marcos Martínez, desarrollador web y de apps, y estudio Sistemas Microinformáticos y Redes (SMR) en Valencia. Mira mis webs, juegos y ejercicios de redes.',
-  // Otros perfiles tuyos, para que se sepa que todos son la misma persona.
-  // LinkedIn y GitHub ya van solos. Ejemplo: ['https://www.credly.com/users/tu-usuario']
-  perfiles: [
-    'https://www.instagram.com/marcosdevmartinez/',
-    'https://www.tiktok.com/@marcosdevmartinez',
-  ],
+  // Otros perfiles tuyos, para que se sepa que todos son la misma persona. No se
+  // ven en la web, y las redes de arriba ya van solas.
+  // Ejemplo: ['https://www.credly.com/users/tu-usuario']
+  perfiles: [],
 
   // PORTADA
   disponible: 'Valencia, abierto a prácticas',
@@ -47,5 +49,5 @@ export default {
   destacado: 'coasterle', // el proyecto que sale abierto al entrar
 
   // Fecha de los textos legales. Cámbiala si cambias los textos.
-  legalActualizado: '29 de diciembre de 2026',
+  legalActualizado: '31 de diciembre de 2026',
 };

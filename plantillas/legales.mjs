@@ -29,7 +29,7 @@ export function legales(w) {
 <h2>Qué parte es de la IA</h2>
 <p>Esta web y las del apartado «Webs» están hechas con la ayuda de Claude, una inteligencia artificial. En los proyectos marcados como «hecho con IA», el código lo escribió una inteligencia artificial y yo los dirigí y los probé. En la página de cada uno se explica quién hizo qué.</p>
 <h2>Enlaces a otras webs</h2>
-<p>Hay enlaces a mis proyectos, a GitHub, a Roblox, a Claude y a las páginas que comprueban mis certificados. Cada una tiene sus propias condiciones y su propia política de privacidad.</p>
+<p>Hay enlaces a mis proyectos, a mis redes (LinkedIn, YouTube, Instagram y TikTok), a GitHub, a Roblox, a Claude y a las páginas que comprueban mis certificados. Cada una tiene sus propias condiciones y su propia política de privacidad.</p>
 <h2>Responsabilidad</h2>
 <p>Intento que todo esté al día y funcione, pero no puedo garantizar que la web esté siempre disponible ni que no haya ningún error. Si ves uno, dímelo y lo corrijo.</p>
 <h2 id="accesibilidad">Accesibilidad</h2>

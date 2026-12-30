@@ -147,7 +147,7 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
     foto: ajustes.foto ? img(ajustes.foto, `Foto de ${ajustes.nombre}`, '26px', { eager: true }) : '',
     og: '/compartir.png',
     ogDe: Object.fromEntries(proyectos.map((p) => [p.slug, fotos['proyectos/' + p.imagen]?.redes || '/compartir.png'])),
-    logos: Object.fromEntries(['correo', 'linkedin', 'github'].map((n) => [n, leerSvg(`publico/logos/${n}.svg`).replace(/<svg[^>]*?viewBox="([^"]+)"[^>]*>/, '<svg class="logo" viewBox="$1" aria-hidden="true">').trim()])),
+    logos: Object.fromEntries(['correo', 'linkedin', 'github', 'youtube', 'instagram', 'tiktok'].map((n) => [n, leerSvg(`publico/logos/${n}.svg`).replace(/<svg[^>]*?viewBox="([^"]+)"[^>]*>/, '<svg class="logo" viewBox="$1" aria-hidden="true">').trim()])),
     hoy: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }),
     anyo: new Date().getFullYear(),
     fechaIso: new Date().toISOString().slice(0, 10),

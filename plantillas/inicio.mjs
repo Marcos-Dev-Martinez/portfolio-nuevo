@@ -45,7 +45,7 @@ function persona({ ajustes: a, sobre, formacion, foto, fechaIso }) {
     hasCredential: formacion.filter((c) => c.enlace && !(c.caduca && c.caduca < fechaIso)).map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.nombre, url: c.enlace, recognizedBy: { '@type': 'Organization', name: c.centro } })),
     knowsAbout: sobre.conocimientos.flatMap(([, x]) => x),
     knowsLanguage: sobre.idiomas,
-    sameAs: [a.linkedin, a.github, ...a.perfiles],
+    sameAs: [...redes({ ajustes: a }).filter((r) => r.id !== 'correo').map((r) => r.url), ...a.perfiles],
   };
 }
 
@@ -55,7 +55,7 @@ export function inicio(w) {
   const camino = Object.fromEntries(mapa.puertos.map((p) => [p.id, p.camino]));
   const ficha = (p) => (p.curso ? fichaCurso(p.curso) : fichaProyecto(w, p.proyecto));
 
-  const grupos = lineas.map((l) => `<div class="linea" data-linea="${l.id}"${l.id === destacado.linea ? ' data-activa' : ''}>
+  const grupos = lineas.map((l) => `<div class="linea"${l.id === 'generadores' ? ' id="generadores"' : ''} data-linea="${l.id}"${l.id === destacado.linea ? ' data-activa' : ''}>
 <h3 class="rotulo r-${l.id}">${esc(l.nombre)}</h3>
 <ul>
 ${l.puertos.map((p) => `<li class="${p.id}" data-camino="${camino[p.id]}"><a class="puerto" href="${p.href}" data-id="${p.id}"${p.id === 'p-' + destacado.slug ? ' data-elegido' : ''}>${conector}<span class="puerto-nombre">${esc(p.nombre)}</span></a><template>${ficha(p)}</template></li>`).join('\n')}
@@ -63,9 +63,6 @@ ${l.puertos.map((p) => `<li class="${p.id}" data-camino="${camino[p.id]}"><a cla
 </div>`).join('\n');
 
   const bits = [0, 1, 2, 3].map((o) => `<span class="octeto">${Array.from({ length: 8 }, (_, b) => `<span class="bit${o * 8 + b < 26 ? ' red' : ''}" data-bit="${o * 8 + b + 1}"></span>`).join('')}</span>`).join('');
-  const deGeneradores = lineas.find((l) => l.id === 'generadores')?.proyectos || [];
-  const generadores = deGeneradores.filter((p) => p.web);
-  const guias = deGeneradores.filter((p) => p.abrir);
 
   const cuerpo = `<section class="saludo ancho">
 <h1>${esc(a.nombre)}</h1>
@@ -103,18 +100,14 @@ ${mapa.rotulos.filter((r) => r.sigue).map((r) => `<p class="rotulo sigue ${r.cla
 </div>
 </section>
 
-<section class="mascara" id="generadores">
+<section class="mascara" id="mascara">
 <div class="ancho">
 <h2>Una máscara son 32 interruptores</h2>
 <p class="entrada">A la izquierda queda la red y a la derecha, los equipos.<span class="solo-js"> Toca cualquiera o mueve el control.</span></p>
 <div class="bits" aria-hidden="true">${bits}</div>
 <p class="deslizador solo-js"><label for="prefijo">Bits de red</label><input type="range" id="prefijo" min="1" max="30" value="26"></p>
 <p class="resultado"><span id="m-prefijo">/26</span> <span id="m-mascara">255.255.255.192</span> <span id="m-equipos">62 equipos</span></p>
-<div class="gens-titulo"><h3>${['Cero', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho'][generadores.length] || generadores.length} ${generadores.length === 1 ? 'generador' : 'generadores'} de ejercicios</h3><p>Los de clase me parecían pocos, así que le pedí más a Claude</p></div>
-<ul class="gens" data-linea="generadores">
-${generadores.map((g) => `<li><h4>${esc(g.corto)}</h4><p>${esc(g.resumen)}</p><p class="gens-enlaces">${enlaceFuera(g.web, 'Abrir', 'boton claro', 'el generador de ' + g.corto)}<a href="/proyectos/${g.slug}/">Cómo es<span class="oculto"> el generador de ${esc(g.corto)}</span></a></p></li>`).join('\n')}
-</ul>
-${guias.map((g) => `<div class="guias"><h3>${esc(g.titulo)}, paso a paso</h3><p>Lo hago en 30 segundos y no me sé las letras. <a href="/proyectos/${g.slug}/">Cómo son las guías</a></p><ul>${g.abrir.map((x) => `<li>${enlaceFuera(x.url, x.nombre, 'boton hueco')}</li>`).join('')}</ul></div>`).join('\n')}
+<p class="mascara-seguir">Los ejercicios de clase me parecían pocos, así que le pedí más a Claude. <a class="boton" href="${w.generadores[0].ruta}">Practicar con ejercicios</a></p>
 </div>
 </section>
 
@@ -140,7 +133,7 @@ ${formacion.map((c) => `<li${c.encurso ? ' class="encurso"' : ''}><p class="curs
 <h2>¿Conectamos?</h2>
 <p>Estoy abierto a prácticas y a colaboraciones. Escríbeme y te contesto yo.</p>
 <ul class="vias">
-${redes(w).map((r) => `<li><a href="${esc(r.url)}"${r.id === 'correo' ? ' data-evento="correo"' : ' target="_blank" rel="noopener me"'}><span class="via-logo">${w.logos[r.id]}</span><span><strong>${r.nombre}</strong> <span class="via-detalle">${esc(r.detalle)}</span></span>${r.id === 'correo' ? '' : fuera}</a></li>`).join('\n')}
+${redes(w).filter((r) => r.detalle).map((r) => `<li><a href="${esc(r.url)}"${r.id === 'correo' ? ' data-evento="correo"' : ' target="_blank" rel="noopener me"'}><span class="via-logo">${w.logos[r.id]}</span><span><strong>${r.nombre}</strong> <span class="via-detalle">${esc(r.detalle)}</span></span>${r.id === 'correo' ? '' : fuera}</a></li>`).join('\n')}
 </ul>
 </div>
 <form id="formulario" action="${esc(a.formulario)}" method="post" aria-label="Formulario de contacto">

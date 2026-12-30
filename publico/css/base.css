@@ -50,11 +50,24 @@ main:focus { outline: none; }
 .enlace { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
 
 /* Cabecera */
-.cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-top: 1.1rem; font-weight: 600; }
+/* z-index: las letras del nombre son tan altas que su hueco invisible tapaba el menú */
+.cabecera { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-top: 1.1rem; font-weight: 600; }
 .cabecera ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
 .cabecera nav a { display: inline-block; padding: .65rem 0; text-decoration: none; }
 .cabecera nav a:hover, .cabecera nav a[aria-current], .marca:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .marca { font-size: 1.9rem; line-height: 1; padding: .45rem 0; text-decoration: none; }
+.cabecera .cabecera-redes { flex-wrap: nowrap; gap: 0 .15rem; margin-right: -.55rem; }
+.cabecera-redes a { display: grid; place-items: center; width: 2.5rem; height: 2.75rem; }
+.cabecera-redes a:hover { color: var(--resalte); }
+.cabecera-redes .logo { width: 1.35rem; height: 1.35rem; }
+@media (min-width: 1180px) { .cabecera nav { margin-left: auto; } }
+/* En lo demás, los iconos van arriba, junto al nombre, y el menú debajo */
+@media (max-width: 1179px) {
+  .cabecera { gap: 0 1rem; }
+  .cabecera > :first-child { flex: 1 1 0; min-width: 0; line-height: 1.25; }
+  .cabecera nav { order: 1; flex: 1 0 100%; }
+}
+@media (max-width: 419px) { .cabecera .cabecera-redes { gap: 0; } .cabecera-redes a { width: 2.15rem; } }
 
 /* Conector RJ45: el mismo dibujo en el mapa, el móvil y la 404 */
 .jack { display: block; flex: none; position: relative; width: 50px; height: 44px; border: 4px solid var(--c, var(--principal)); border-radius: 7px; background: var(--noche); transition: transform .15s; }
@@ -92,8 +105,8 @@ main:focus { outline: none; }
 .pie .marca { padding: 0; font-size: clamp(2.8rem, 6vw, 4rem); line-height: .92; letter-spacing: -.02em; }
 .pie .marca a { text-decoration: none; }
 .pie-marca p + p { margin-top: .9rem; max-width: 36ch; }
-.pie-redes { display: flex; gap: .7rem; margin-top: 1.3rem; }
-.pie-redes a { display: grid; place-items: center; width: 3.4rem; height: 3rem; border: 3px solid var(--principal); border-radius: .5rem; background: var(--principal); color: var(--sobre-principal); transition: transform .15s; }
+.pie-redes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.3rem; }
+.pie-redes a { display: grid; place-items: center; width: 3rem; height: 3rem; border: 3px solid var(--principal); border-radius: .5rem; background: var(--principal); color: var(--sobre-principal); transition: transform .15s; }
 .pie-redes a:hover { background: var(--fondo); border-color: var(--fondo); color: var(--resalte); transform: translateY(-3px); }
 .logo { display: block; width: 1.45rem; height: 1.45rem; fill: currentColor; }
 .pie-enlaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 1.6rem 2rem; }
