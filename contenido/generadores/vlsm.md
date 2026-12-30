@@ -3,7 +3,7 @@ titulo: Ejercicios de VLSM
 corto: VLSM
 orden: 20
 proyecto: generador-vlsm
-buscador: Ejercicios de VLSM con solución
+buscador: Generador de ejercicios de VLSM con solución
 descripcion: Ejercicios de VLSM al azar en cinco niveles, de redes locales a clase B. Dibuja tu reparto, te dice por qué fallas y enseña la tabla completa.
 entrada: Te da una red y varios departamentos. Repártela sin que sobre ni falte sitio y mira cómo se dibuja mientras escribes.
 ---

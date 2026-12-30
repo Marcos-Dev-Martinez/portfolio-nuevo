@@ -3,7 +3,7 @@ titulo: Ejercicios de IPv6
 corto: IPv6
 orden: 30
 proyecto: generador-ipv6
-buscador: Ejercicios de IPv6: abreviar, expandir y subredes
+buscador: Generador de ejercicios de IPv6 con solución
 descripcion: Ejercicios de IPv6 para practicar a abreviar y expandir direcciones, reconocer su tipo y calcular subredes, con pistas y solución explicada.
 entrada: Abrevia direcciones, expándelas, di de qué tipo son y calcula subredes. Tienes pistas y la solución paso a paso.
 ---

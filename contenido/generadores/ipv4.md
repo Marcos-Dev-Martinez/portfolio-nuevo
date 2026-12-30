@@ -3,7 +3,7 @@ titulo: Ejercicios de IPv4 y subnetting
 corto: IPv4
 orden: 10
 proyecto: generador-ipv4
-buscador: Ejercicios de IPv4 y subnetting con solución
+buscador: Generador de ejercicios de IPv4 y subnetting
 descripcion: Ejercicios de IPv4 al azar: máscara, red, broadcast, rango de equipos y subnetting. Se corrigen al momento y la solución explica cada paso.
 entrada: Cada ejercicio sale al azar. Lo resuelves, se corrige al momento y la solución explica cada paso con tus números.
 ---
