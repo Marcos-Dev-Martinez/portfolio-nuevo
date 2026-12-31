@@ -81,7 +81,7 @@ const aviso = () => `<section class="cookies" id="cookies" aria-label="Aviso de 
 export const redes = (w) => [
   { id: 'correo', nombre: 'Correo', detalle: w.ajustes.correo, url: 'mailto:' + w.ajustes.correo },
   { id: 'github', nombre: 'GitHub', detalle: w.ajustes.github.split('/').pop(), url: w.ajustes.github },
-  { id: 'linkedin', nombre: 'LinkedIn', detalle: 'marcos-dev-martinez', url: w.ajustes.linkedin },
+  { id: 'linkedin', nombre: 'LinkedIn', detalle: w.ajustes.linkedin.split('/').pop(), url: w.ajustes.linkedin },
   { id: 'youtube', nombre: 'YouTube', url: w.ajustes.youtube },
   { id: 'instagram', nombre: 'Instagram', url: w.ajustes.instagram },
   { id: 'tiktok', nombre: 'TikTok', url: w.ajustes.tiktok },

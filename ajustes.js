@@ -26,12 +26,12 @@ export default {
 
   // CONTACTO
   correo: 'marcos.dev.martinez@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/marcos-dev-martinez',
+  linkedin: 'https://www.linkedin.com/in/marcos-martinez-dev',
   github: 'https://github.com/Marcos-Dev-Martinez',
   // Estas salen con su icono arriba y en el pie. Si dejas una vacía, desaparece.
-  youtube: 'https://www.youtube.com/@marcosdevmartinez',
-  instagram: 'https://www.instagram.com/marcosdevmartinez/',
-  tiktok: 'https://www.tiktok.com/@marcosdevmartinez',
+  youtube: 'https://www.youtube.com/@marcosmartinezdev',
+  instagram: 'https://www.instagram.com/marcosmartinezdev/',
+  tiktok: 'https://www.tiktok.com/@marcosmartinezdev',
   formulario: 'https://formspree.io/f/xwvjgpvg',
 
   // GOOGLE Y LAS IA
