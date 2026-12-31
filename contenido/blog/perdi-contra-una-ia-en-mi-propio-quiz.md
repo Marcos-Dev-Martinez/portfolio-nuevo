@@ -8,7 +8,6 @@ encorto: juega a lo que haces, y con alguien más. En una partida de cinco minut
 buscador: Perdí contra una IA en mi propio quiz
 descripcion: Jugué contra Claude al quiz que hice en 4.º de ESO. Me ganó y salieron dos preguntas mal puestas. Qué estaba mal, qué cambié y cómo probar lo tuyo.
 visual: marcador Claude 10841 | Marcos 4258
-borrador: sí
 ---
 
 ## Cómo acabé jugando
