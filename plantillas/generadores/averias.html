@@ -1,0 +1,64 @@
+<div class="g-opciones">
+<div class="opt" id="redes" role="group" aria-label="Tipo de red"></div>
+<div class="opt" role="group" aria-label="Dónde está la avería"><span>Averías</span><div class="opt" id="tipos"></div></div>
+</div>
+<section class="prob" aria-labelledby="plbl">
+<div aria-live="polite"><p class="lbl" id="plbl">Aviso</p><p class="big larga" id="big"></p><p class="given">Hay una sola cosa mal puesta. Encuéntrala.</p></div>
+<div class="meta"><p>Tiempo <b id="time">0:00</b></p><p>Comandos <b id="pruebas">0</b></p><p>Resueltas <b id="solved">0</b></p></div>
+</section>
+<div class="taller">
+<section aria-labelledby="redh">
+<h2 id="redh">La red</h2>
+<div class="planta">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 25 30 50 10 75M30 50H70M90 25 70 50 90 75"/></svg>
+<ul id="aparatos"></ul>
+</div>
+<p class="menor" id="planh">Cómo tendría que estar</p>
+<table class="stack" id="plan" aria-labelledby="planh"></table>
+<p class="plandns" id="plandns"></p>
+</section>
+<section class="terminal" aria-labelledby="equipo">
+<div class="tcab"><h2 id="equipo"></h2><p id="cables"></p></div>
+<div class="log" id="log" role="log" aria-label="Lo que contesta la terminal" tabindex="0"></div>
+<form class="orden" id="orden"><label for="cmd"><span class="oculto">Comando para </span><b id="prompt"></b></label><input id="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="boton" type="submit">Enviar</button></form>
+<div class="opt rapidos" id="rapidos" role="group" aria-label="Comandos rápidos"></div>
+</section>
+</div>
+<section class="form" aria-labelledby="diagh">
+<h2 id="diagh">Tu diagnóstico</h2>
+<div class="fields dos">
+<label class="f"><span>¿Dónde está la avería?</span><select id="donde"></select></label>
+<label class="f"><span>¿Qué le pasa?</span><select id="que"></select></label>
+</div>
+</section>
+<div class="actions">
+<button class="boton" id="check" type="button">Comprobar</button>
+<button class="boton hueco" id="show" type="button">Ver solución</button>
+<button class="boton hueco" id="new" type="button">Nueva avería</button>
+</div>
+<div class="fb" id="fb" aria-live="polite"></div>
+<section class="sol" id="sol" hidden aria-labelledby="solh">
+<h2 id="solh">Solución</h2>
+<div class="soltop"><div><table id="soltable"></table><div class="arreglo" id="arreglo"></div></div><div><h3>Cómo se encuentra</h3><ol class="steps" id="steps"></ol></div></div>
+</section>
+<details class="chuleta"><summary>Chuleta</summary>
+<div class="cheat ancha"><div class="tabla" tabindex="0" role="region" aria-label="Qué mirar según lo que falla"><table>
+<thead><tr><th scope="col">Lo que ves</th><th scope="col">Dónde mirar</th></tr></thead>
+<tbody>
+<tr><td>Llega a su red, pero no a la otra</td><td>Puerta de enlace o router</td></tr>
+<tr><td>Por IP va y por nombre no</td><td>DNS</td></tr>
+<tr><td>No llega a nadie y sus datos están bien</td><td>El puerto del switch y su VLAN</td></tr>
+<tr><td>Les pasa a todos los de una zona</td><td>El router</td></tr>
+<tr><td>Le pasa solo a uno</td><td>Ese equipo o su puerto</td></tr>
+</tbody></table></div>
+<div class="tabla" tabindex="0" role="region" aria-label="Lo que contesta el ping"><table>
+<thead><tr><th scope="col">El ping dice</th><th scope="col">Qué significa aquí</th></tr></thead>
+<tbody>
+<tr><td>Host de destino inaccesible, desde su propia IP</td><td>El paquete no ha salido de su red</td></tr>
+<tr><td>Host de destino inaccesible, desde el router</td><td>El router no conoce esa red</td></tr>
+<tr><td>Tiempo de espera agotado</td><td>Sale, pero no llega o la respuesta no vuelve</td></tr>
+<tr><td>TTL=128</td><td>Ha contestado un equipo de su misma red</td></tr>
+<tr><td>TTL=127</td><td>Ha pasado por un router</td></tr>
+</tbody></table></div></div>
+</details>
+<p class="note">Los datos de «La red» son los buenos: lo que no coincida es la avería. En la terminal puedes escribir o usar los botones, y en el router y los switches valen las abreviaturas, como «sh ip int br». Aquí se siguen las reglas de clase. Un equipo de verdad a veces se las salta: con una IP repetida, por ejemplo, el ping puede ir a ratos.</p>

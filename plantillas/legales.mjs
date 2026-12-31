@@ -71,7 +71,7 @@ ${ga ? `<p><strong>Google Analytics 4.</strong> Solo se carga si pulsas «Acepta
 <thead><tr><th scope="col">Nombre</th><th scope="col">De quién</th><th scope="col">Para qué</th><th scope="col">Cuánto dura</th><th scope="col">¿Pide permiso?</th></tr></thead>
 <tbody>
 <tr><td><code>eleccion-cookies</code></td><td>Esta web</td><td>Recordar si has aceptado o rechazado, para no preguntarte en cada página. No es una cookie: se guarda en el almacenamiento local.</td><td>12 meses</td><td>No, es necesaria</td></tr>
-<tr><td><code>ipv4-…</code>, <code>vlsm-…</code>, <code>ipv6gen…</code> y <code>sqlgen…</code></td><td>Esta web</td><td>Solo si usas los generadores de ejercicios: recordar el nivel que eliges, cuántos llevas resueltos y el SQL que tienes a medias. Es almacenamiento local y no sale de tu dispositivo.</td><td>Hasta que lo borres</td><td>No, hace falta para lo que pides</td></tr>
+<tr><td><code>ipv4-…</code>, <code>vlsm-…</code>, <code>averias-…</code>, <code>ipv6gen…</code> y <code>sqlgen…</code></td><td>Esta web</td><td>Solo si usas los generadores de ejercicios: recordar el nivel que eliges, cuántos llevas resueltos y el SQL que tienes a medias. Es almacenamiento local y no sale de tu dispositivo.</td><td>Hasta que lo borres</td><td>No, hace falta para lo que pides</td></tr>
 <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Distinguir a una persona de otra al contar visitas</td><td>13 meses</td><td>Sí</td></tr>
 <tr><td><code>_ga_${esc(a.googleAnalytics.replace(/^G-/, ''))}</code></td><td>Google Analytics</td><td>Mantener el estado de la visita</td><td>13 meses</td><td>Sí</td></tr>
 </tbody></table></div>

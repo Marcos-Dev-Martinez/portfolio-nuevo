@@ -108,13 +108,13 @@ Si falta un dato o hay algo mal escrito, la web no se publica y el mensaje dice 
 
 ## Los generadores de ejercicios
 
-Están en `/generadores/ipv4/`, `/vlsm/`, `/ipv6/` y `/sql/`. Cada uno tiene tres piezas con el mismo nombre:
+Están en `/generadores/ipv4/`, `/vlsm/`, `/averias/`, `/ipv6/` y `/sql/`. Cada uno tiene tres piezas con el mismo nombre:
 
 - `contenido/generadores/ipv4.md`: el título, el texto de debajo y lo que sale en Google.
 - `plantillas/generadores/ipv4.html`: las casillas y los botones.
-- `publico/js/gen-ipv4.js`: cómo se inventa y se corrige cada ejercicio. Los 57 de SQL están escritos ahí, en `EX`.
+- `publico/js/gen-ipv4.js`: cómo se inventa y se corrige cada ejercicio. Los 57 de SQL están escritos ahí, en `EX`. El de averías lleva una red entera: cada ping se calcula, no está escrito.
 
-El diseño de los cuatro está en `publico/css/generadores.css`. Lo que hace cada persona se guarda en su navegador (nivel, resueltos y SQL a medias) y no se envía a ningún sitio.
+El diseño de los cinco está en `publico/css/generadores.css`. Lo que hace cada persona se guarda en su navegador (nivel, resueltos y SQL a medias) y no se envía a ningún sitio.
 
 ## Lo que se hace solo
 

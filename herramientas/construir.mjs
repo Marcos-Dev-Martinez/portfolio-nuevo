@@ -99,7 +99,7 @@ export async function construir() {
   const mapa = calcularMapa(lineas);
   const pct = (n, t) => +((n / t) * 100).toFixed(3) + '%';
   const cssMapa = `@media (min-width:1180px){.mapa{aspect-ratio:${mapa.ancho}/${mapa.alto}}.switch,.tablero>.ficha{top:${pct(mapa.yCentro, mapa.alto)};width:${pct(mapa.pantalla.ancho, mapa.ancho)};height:${pct(mapa.pantalla.alto, mapa.alto)}}
-${mapa.puertos.map((p) => `.${p.id}{left:${pct(p.x, mapa.ancho)};top:${pct(p.y, mapa.alto)}}${p.junto ? `.${p.id}.${p.id}{width:7.8%;margin-left:-3.9%}` : ''}`).join('')}
+${mapa.puertos.map((p) => `.${p.id}{left:${pct(p.x, mapa.ancho)};top:${pct(p.y, mapa.alto)}}${p.junto ? `.${p.id}.${p.id}{width:${p.junto}%;margin-left:-${p.junto / 2}%}` : ''}`).join('')}
 ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === 'der' ? 'right' : 'left'}:2.8%}`).join('')}}`;
 
   // Fotos
