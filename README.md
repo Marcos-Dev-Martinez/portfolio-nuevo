@@ -102,7 +102,7 @@ enlace: Abrir el generador de IPv4 | /generadores/ipv4/
 :::
 ```
 
-El dibujo del capítulo se pide con `visual:`, y es opcional: `bits 192.168.10.77/26` pinta esa dirección en 32 interruptores, y `opiniones` saca lo más corto del bloque `:::opiniones`.
+El dibujo del capítulo se pide con `visual:`, y es opcional: `bits 192.168.10.77/26` pinta esa dirección en 32 interruptores, `marcador Claude 10841 | Marcos 4258` pone el resultado de una partida y `opiniones` saca lo más corto del bloque `:::opiniones`.
 
 Si falta un dato o hay algo mal escrito, la web no se publica y el mensaje dice qué archivo arreglar. La que ya estaba publicada sigue igual.
 

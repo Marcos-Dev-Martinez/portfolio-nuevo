@@ -27,7 +27,16 @@ ${ip.split('.').map((n, i) => `<div class="fila-bits"><strong>${n}</strong>${Num
 // «opiniones»: lo más corto del bloque :::opiniones. Solo sale en la portada del
 // blog, porque en el capítulo ya está el bloque entero
 const opiniones = (c) => `<ul class="dibujo dibujo-opiniones">${c.opiniones.map(([dije, dijo]) => `<li><span>${esc(dije)}</span><strong>${esc(dijo)}</strong></li>`).join('')}</ul>`;
-const dibujo = (c) => (c.visual?.startsWith('bits ') ? bits(c.visual.slice(5).trim()) : c.visual === 'opiniones' ? opiniones(c) : '');
+// «marcador Claude 10841 | Marcos 4258»: el resultado de una partida, con una luz por cada mil puntos
+function marcador(dato) {
+  const filas = dato.split('|').map((f) => f.trim().match(/^(.*) (\d+)$/).slice(1));
+  const luces = Math.ceil(Math.max(...filas.map(([, n]) => Number(n))) / 1000);
+  return `<div class="dibujo dibujo-marcador">
+<ol>${filas.map(([quien, n]) => `<li><span>${esc(quien)}</span><strong>${Number(n).toLocaleString('es-ES', { useGrouping: 'always' })}</strong><span class="luces" aria-hidden="true">${Array.from({ length: luces }, (_, i) => `<i${i < Math.round(n / 1000) ? ' class="uno"' : ''}></i>`).join('')}</span></li>`).join('')}</ol>
+<p aria-hidden="true">Cada luz, mil puntos</p>
+</div>`;
+}
+const dibujo = (c) => (c.visual?.startsWith('bits ') ? bits(c.visual.slice(5).trim()) : c.visual?.startsWith('marcador ') ? marcador(c.visual.slice(9)) : c.visual === 'opiniones' ? opiniones(c) : '');
 
 const migas = (url, camino) => ({ '@type': 'BreadcrumbList', itemListElement: camino.map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url + r })) });
 const autor = (w) => ({ '@type': 'Person', '@id': w.ajustes.url + '/#marcos', name: w.ajustes.nombre, url: w.ajustes.url + '/' });

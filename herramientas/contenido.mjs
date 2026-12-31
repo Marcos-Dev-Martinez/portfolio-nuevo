@@ -96,7 +96,7 @@ export function leerContenido(raiz, { borradores = false } = {}) {
     if (c.buscador?.length > 50) falla(`«buscador:» tiene ${c.buscador.length} letras y el máximo son 50`);
     if (c.descripcion && (c.descripcion.length < 70 || c.descripcion.length > 160)) falla(`«descripcion:» tiene ${c.descripcion.length} letras y tiene que tener entre 70 y 160`);
     if (!c.borrador && /\[Marcos:/.test(c.cuerpo)) falla('queda algún hueco «[Marcos: …]» por escribir');
-    if (c.visual && !/^(opiniones|bits (\d{1,3}\.){3}\d{1,3}\/\d{1,2})$/.test(c.visual)) falla('«visual:» puede ser «opiniones» o «bits 192.168.10.77/26»');
+    if (c.visual && !/^(opiniones|bits (\d{1,3}\.){3}\d{1,3}\/\d{1,2}|marcador [^|]+ \d+( \| [^|]+ \d+)+)$/.test(c.visual)) falla('«visual:» puede ser «opiniones», «bits 192.168.10.77/26» o «marcador Claude 10841 | Marcos 4258»');
     if (c.visual === 'opiniones') {
       const b = c.cuerpo.match(/^:::opiniones.*\n([\s\S]*?)\n:::/m);
       if (!b) falla('«visual: opiniones» necesita un bloque «:::opiniones» en el texto');
