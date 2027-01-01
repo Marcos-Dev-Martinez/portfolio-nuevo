@@ -96,7 +96,7 @@ ${mapa.rotulos.filter((r) => r.sigue).map((r) => `<p class="rotulo sigue ${r.cla
 ${w.foto ? `<figure class="sobre-foto">${w.foto}</figure>
 ` : ''}<div class="sobre-texto">${w.sobre.parrafos.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 <div class="sobre-datos">
-<dl>${w.sobre.datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+<dl>${w.sobre.datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v).replace(/\d{4}-\d{4}/g, '<span class="junto">$&</span>')}</dd></div>`).join('')}</dl>
 <p class="botones"><a class="boton" href="/cv-marcos-martinez.pdf" download data-evento="cv">Descargar mi CV (PDF)</a></p>
 </div>
 </div>

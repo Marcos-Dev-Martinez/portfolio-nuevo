@@ -23,7 +23,7 @@ let cls = store.get('ipv4-cls','mix'); if (!['mix','A','B','C'].includes(cls)) c
 let ask = store.get('ipv4-ask','mix'); if (!['subs','hosts','mix'].includes(ask)) ask = 'mix';
 let rfc = store.get('ipv4-rfc','0') === '1';
 let solved = Number(store.get('ipv4-solved','0')) || 0;
-let ex = null, t0 = 0, running = false, seen = false, showBin = false;
+let ex = null, t0 = 0, running = false, seen = false, hecho = false, dicho = '', showBin = false;
 
 function genIP(){
   const c = cls === 'mix' ? pick(['A','B','B','C','C']) : cls;
@@ -112,7 +112,7 @@ function render(){
 
 function newEx(){
   ex = mode === 'sub' ? genSub() : genIP();
-  seen = false; t0 = Date.now(); running = true; showBin = false;
+  seen = false; hecho = false; t0 = Date.now(); running = true; showBin = false;
   if (ex.kind === 'ip'){
     $('#plbl').textContent = 'Dirección IP';
     $('#big').textContent = toStr(ex.ip) + (ex.useMask ? '' : '/' + ex.p);
@@ -204,9 +204,13 @@ function check(){
   const fb = $('#fb'), tot = rows.length;
   if (ok === tot){
     running = false;
-    if (!seen){ solved++; store.set('ipv4-solved', String(solved)); $('#solved').textContent = solved; }
+    if (!hecho){ // cada ejercicio cuenta una sola vez, aunque se compruebe más
+      hecho = true;
+      if (!seen){ solved++; store.set('ipv4-solved', String(solved)); $('#solved').textContent = solved; }
+      dicho = seen ? 'Todo bien, aunque esta vez habías mirado la solución.' : '¡Perfecto! Resuelto en ' + mmss(Date.now() - t0) + '.';
+    }
     fb.className = 'fb good';
-    fb.innerHTML = `<p>${seen ? 'Todo bien, aunque esta vez habías mirado la solución.' : '¡Perfecto! Resuelto en ' + mmss(Date.now() - t0) + '.'}</p>`;
+    fb.innerHTML = `<p>${dicho}</p>`;
   } else {
     fb.className = 'fb warn';
     const h = [...hints].slice(0, 4), empty = rows.filter(([k]) => !val(k)).length;
@@ -217,7 +221,8 @@ function check(){
 function showSol(){
   const sol = $('#sol');
   if (!sol.hidden){ sol.hidden = true; $('#show').textContent = 'Ver solución'; return; }
-  seen = true; running = false;
+  if (!hecho) seen = true;
+  running = false;
   const rows = expected();
   $('#soltable').innerHTML = '<thead><tr><th scope="col">Casilla</th><th scope="col">Respuesta</th></tr></thead><tbody>' + rows.map(r => `<tr><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('') + '</tbody>';
   $('#steps').innerHTML = [...new Set(rows.map(r => r[4]))].map(x => `<li>${esc(x)}</li>`).join('');

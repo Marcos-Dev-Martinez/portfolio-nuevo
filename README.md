@@ -152,7 +152,7 @@ El PDF lleva primero los enunciados, con la tabla en blanco, y detrás las soluc
 
 ## Lo que se hace solo
 
-- **Con cada push**, Cloudflare construye la web y la publica.
+- **Con cada push**, Cloudflare construye la web, la revisa y, si está todo bien, la publica.
 - **Con cada push**, GitHub revisa enlaces internos, fotos sin descripción, títulos y contraste de los colores.
 - **Con cada push**, cuando la web nueva ya está publicada, GitHub le dice a Bing qué páginas han cambiado.
 - **Cada lunes**, GitHub comprueba que todos los proyectos enlazados siguen abiertos y que ningún certificado caduca en menos de 30 días. Si encuentra algo, abre un *issue* y te llega un correo.
@@ -177,7 +177,7 @@ npm run pdf        # repite los PDF de los ejercicios resueltos
 3. En **Workers & Pages**, crea una aplicación importando un repositorio, conecta GitHub y elige este.
 4. Deja estos valores y publica:
    - Nombre del proyecto: `marcosmartinez`, igual que en `wrangler.jsonc`
-   - Build command: `npm run build`
+   - Build command: `npm run build && npm run revisar` (si la revisión falla, no se publica y se queda la web de antes)
    - Deploy command: `npx wrangler deploy`
 
 La web queda en `marcosmartinez.<tu-cuenta>.workers.dev`. Mientras no haya dominio, los buscadores no la guardan.

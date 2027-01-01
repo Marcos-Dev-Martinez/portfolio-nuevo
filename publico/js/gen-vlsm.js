@@ -67,7 +67,7 @@ function strip(el, segs, base, BS){
 
 let level = store.get('vlsm-level','wan'); if (!LEVELS[level]) level = 'wan';
 let solved = Number(store.get('vlsm-solved','0')) || 0;
-let prob = null, t0 = 0, running = false, seen = false;
+let prob = null, t0 = 0, running = false, seen = false, hecho = false, dicho = '';
 
 function renderLevels(){
   $('#levels').innerHTML = Object.entries(LEVELS).map(([k,v]) => `<button class="pill" type="button" data-lv="${k}" aria-pressed="${k===level}">${v.t}</button>`).join('');
@@ -77,7 +77,7 @@ function renderLevels(){
 function newProblem(){
   prob = gen(level);
   if (!prob) { $('#fb').innerHTML = '<p>No he podido generar un problema. Pulsa otra vez.</p>'; return; }
-  seen = false; t0 = Date.now(); running = true;
+  seen = false; hecho = false; t0 = Date.now(); running = true;
   $('#net').textContent = toStr(prob.base) + '/' + prob.P;
   $('#reqs').innerHTML = prob.reqs.map(r => `<li><i class="dot ${r.color}"></i><b>${esc(r.name)}</b><span>${r.wan ? '2 hosts' : r.hosts + ' hosts'}</span></li>`).join('');
   $('#rows').innerHTML = prob.reqs.map((r,i) => `<div class="row"><div class="who"><i class="dot ${r.color}"></i><span><b>${esc(r.name)}</b><small>${r.wan ? 'Enlace, 2 hosts' : r.hosts + ' hosts'}</small></span></div>` +
@@ -141,9 +141,13 @@ function check(){
   const fb = $('#fb');
   if (ok === tot){
     running = false;
-    if (!seen){ solved++; store.set('vlsm-solved', String(solved)); $('#solved').textContent = solved; }
+    if (!hecho){ // cada ejercicio cuenta una sola vez, aunque se compruebe más
+      hecho = true;
+      if (!seen){ solved++; store.set('vlsm-solved', String(solved)); $('#solved').textContent = solved; }
+      dicho = seen ? 'Todo bien, aunque esta vez habías mirado la solución.' : '¡Perfecto! Resuelto en ' + mmss(Date.now() - t0) + '.';
+    }
     fb.className = 'fb good';
-    fb.innerHTML = `<p>${seen ? 'Todo bien, aunque esta vez habías mirado la solución.' : '¡Perfecto! Resuelto en ' + mmss(Date.now() - t0) + '.'}</p>`;
+    fb.innerHTML = `<p>${dicho}</p>`;
   } else {
     fb.className = 'fb warn';
     const h = [...hints].slice(0, 5);
@@ -154,7 +158,8 @@ function check(){
 function showSol(){
   const sol = $('#sol');
   if (!sol.hidden){ sol.hidden = true; $('#show').textContent = 'Ver solución'; return; }
-  seen = true; running = false;
+  if (!hecho) seen = true;
+  running = false;
   const rs = prob.reqs.slice().sort((a,b) => a.sol - b.sol);
   strip($('#solstrip'), rs.map(r => ({start:r.sol, size:r.size, color:r.color, label:r.name})), prob.base, prob.BS);
   const H = ['Subred','Hosts','Red','Prefijo','Máscara','Primer host','Último host','Broadcast'];

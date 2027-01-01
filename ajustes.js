@@ -51,7 +51,7 @@ export default {
   // PORTADA
   disponible: 'Valencia, abierto a prácticas',
   foto: '', // la de «Sobre mí» y la de la ficha para Google. Guárdala en imagenes/ y pon aquí su nombre: 'marcos-martinez.webp'
-  destacado: 'coasterle', // el proyecto que sale abierto al entrar
+  destacado: 'generador-averias', // el proyecto que sale abierto al entrar
 
   // Fecha de los textos legales. Cámbiala si cambias los textos.
   legalActualizado: '31 de diciembre de 2026',

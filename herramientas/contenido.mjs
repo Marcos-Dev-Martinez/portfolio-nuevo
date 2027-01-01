@@ -7,6 +7,7 @@ import { resolver } from './vlsm.mjs';
 
 const datos = (cabecera) => cabecera.split('\n').filter((l) => l.trim()).map((l) => { const i = l.indexOf(':'); return [i < 1 ? '' : l.slice(0, i).trim(), l.slice(i + 1).trim(), l]; });
 
+const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }); // como 2026-12-30
 const noEsFecha = (f) => f && (!/^\d{4}-\d{2}-\d{2}$/.test(f) || Number.isNaN(Date.parse(f)));
 
 const OBLIGATORIOS = ['titulo', 'linea', 'orden', 'tipo', 'fecha', 'con', 'resumen', 'encorto'];
@@ -118,6 +119,7 @@ export function leerContenido(raiz, { borradores = false, sinPdf = false } = {})
     for (const k of DE_CAPITULO) if (!c[k]) falla(`falta «${k}:»`);
     if (!/^[a-z0-9-]+$/.test(slug)) falla('el nombre del archivo solo puede llevar minúsculas sin tilde, números y guiones');
     for (const k of ['fecha', 'cambiado']) if (noEsFecha(c[k])) falla(`«${k}:» se escribe así: 2026-12-30`);
+    if (!c.borrador && !noEsFecha(c.fecha) && c.fecha > hoy) falla(`la fecha (${c.fecha}) todavía no ha llegado. Cámbiala, o deja «borrador: sí» hasta ese día`);
     const tema = temas.find((t) => t.id === c.tema);
     if (!tema) falla(`el tema «${c.tema}» no existe. Vale: ${temas.map((t) => t.id).join(', ')}`);
     c.tema = tema;
