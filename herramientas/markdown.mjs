@@ -106,7 +106,9 @@ const bloques = {
     }).join('')}</div>`,
 };
 
-export function markdown(texto, img) {
+// «propios» son los bloques que solo valen en una página, como :::vlsm
+export function markdown(texto, img, propios = {}) {
+  const todos = { ...bloques, ...propios };
   const lineas = texto.replace(/\r/g, '').split('\n');
   const indice = [];
   const salida = [];
@@ -122,7 +124,7 @@ export function markdown(texto, img) {
     if (!l.trim()) { i++; continue; }
     const b = l.match(/^:::([a-z]+)\s*(.*)$/);
     if (b) {
-      if (!bloques[b[1]]) throw new Error(`no existe el bloque «:::${b[1]}»`);
+      if (!todos[b[1]]) throw new Error(`no existe el bloque «:::${b[1]}»`);
       const dentro = [];
       i++;
       while (i < lineas.length && lineas[i].trim() !== ':::') {
@@ -131,7 +133,7 @@ export function markdown(texto, img) {
       }
       if (i >= lineas.length) throw new Error(`el bloque «:::${b[1]}» no se cierra con :::`);
       i++;
-      salida.push(bloques[b[1]](dentro, b[2].trim(), indice, img));
+      salida.push(todos[b[1]](dentro, b[2].trim(), indice, img));
     } else if (/^## /.test(l)) {
       const titulo = l.slice(3).trim();
       const id = slug(titulo);

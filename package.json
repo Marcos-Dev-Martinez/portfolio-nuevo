@@ -10,7 +10,8 @@
     "nuevo": "node herramientas/nuevo.mjs",
     "capitulo": "node herramientas/capitulo.mjs",
     "revisar": "node herramientas/revisar.mjs",
-    "enlaces": "node herramientas/enlaces.mjs"
+    "enlaces": "node herramientas/enlaces.mjs",
+    "pdf": "node herramientas/pdf.mjs"
   },
   "engines": {
     "node": ">=20.9"

@@ -1,9 +1,9 @@
 ---
-titulo: Averías de red
+titulo: Ejercicios de averías de red
 corto: Averías
 orden: 25
 proyecto: generador-averias
-buscador: Averías de red para practicar, con solución
+buscador: Ejercicios de averías de red con solución
 descripcion: Un PC no llega a otro y hay una sola cosa mal. Usa ping, ipconfig y los comandos de Cisco para encontrar la avería. Con pistas y solución explicada.
 entrada: Un equipo no llega a otro y solo hay una cosa mal. Investiga con ping, ipconfig y los comandos de Cisco hasta dar con ella.
 ---

@@ -1,0 +1,35 @@
+# Con cada cambio, avisa a Bing de las páginas que son distintas (IndexNow).
+# Bing lo comparte con otros buscadores, y de Bing beben Copilot y otras IA.
+# Para mandarlas todas a mano: Actions → Avisar a Bing → Run workflow.
+name: Avisar a Bing
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # hace falta la versión de antes para comparar
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Montar la web de antes
+        if: github.event_name == 'push'
+        continue-on-error: true # si no se puede, se mandan todas
+        env:
+          ANTES: ${{ github.event.before }}
+        run: |
+          git worktree add "$RUNNER_TEMP/antes" "$ANTES"
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/antes/node_modules"
+          cd "$RUNNER_TEMP/antes" && npm run build
+      - name: Esperar a que se publique y avisar
+        run: node herramientas/avisar.mjs "$RUNNER_TEMP/antes/dist" dist

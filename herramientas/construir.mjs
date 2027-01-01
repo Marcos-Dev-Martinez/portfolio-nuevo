@@ -60,13 +60,15 @@ export async function construir() {
   if (process.env.URL_WEB) ajustes.url = process.env.URL_WEB;
   ajustes.url = ajustes.url.replace(/\/+$/, '');
   if (ajustes.url && !/^https:\/\/[^/]+$/.test(ajustes.url)) throw new Error('ajustes.js: «url» tiene que ser como https://marcosmartinezdev.com, sin nada detrás');
+  if (ajustes.indexNow && !/^[a-zA-Z0-9-]{8,128}$/.test(ajustes.indexNow)) throw new Error('ajustes.js: «indexNow» tiene que tener entre 8 y 128 letras, números o guiones');
   if (ajustes.googleAnalytics && !/^G-[A-Z0-9]+$/.test(ajustes.googleAnalytics)) throw new Error('ajustes.js: «googleAnalytics» tiene que ser como G-XXXXXXXXXX');
 
   // Con BORRADORES=1, como hace «npm run dev», se ven también los capítulos sin publicar
-  const { lineas, formacion, proyectos, generadores, capitulos, sobre } = leerContenido(raiz, { borradores: !!process.env.BORRADORES });
+  const { lineas, formacion, proyectos, generadores, resueltos: listaResueltos, capitulos, sobre } = leerContenido(raiz, { borradores: !!process.env.BORRADORES });
   const { inicio } = await traer('plantillas/inicio.mjs');
   const { proyecto, indice, noEncontrada } = await traer('plantillas/proyecto.mjs');
   const { generador, indiceGeneradores } = await traer('plantillas/generador.mjs');
+  const { resueltos } = await traer('plantillas/resueltos.mjs');
   const { indiceBlog, capitulo, SECCION } = await traer('plantillas/blog.mjs');
   const { legales } = await traer('plantillas/legales.mjs');
 
@@ -162,6 +164,11 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   rutas.push('/generadores/');
   escribir('generadores/index.html', indiceGeneradores(w));
   for (const g of generadores) { rutas.push(g.ruta); escribir(g.ruta.slice(1) + 'index.html', generador(w, g)); }
+  for (const r of listaResueltos) {
+    rutas.push(r.ruta);
+    escribir(r.ruta.slice(1) + 'index.html', resueltos(w, r));
+    cpSync(join(raiz, 'publico', r.pdf), join(dist, r.pdf));
+  }
   if (capitulos.length) { rutas.push(SECCION.ruta); escribir(SECCION.ruta.slice(1) + 'index.html', indiceBlog(w)); }
   for (const c of capitulos) { if (!c.borrador) rutas.push(c.ruta); escribir(c.ruta.slice(1) + 'index.html', capitulo(w, c)); }
   const hojas = legales(w); // con «noindex» y fuera del mapa del sitio: en Google le quitaban el sitio a los proyectos
@@ -172,7 +179,15 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   // Abierto a todos, también a los de ChatGPT, Claude o Perplexity. Sin dominio, cada
   // página lleva «noindex», y para que los buscadores lo lean hay que dejarles entrar.
   escribir('robots.txt', `User-agent: *\nAllow: /\n${ajustes.url ? `\nSitemap: ${ajustes.url}/sitemap.xml\n` : ''}`);
-  if (ajustes.url) escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rutas.map((r) => { const c = capitulos.find((x) => x.ruta === r); return `<url><loc>${ajustes.url}${r}</loc>${c ? `<lastmod>${c.cambiado || c.fecha}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`);
+  // La fecha solo va donde se sabe: el «cambiado:» de cada archivo, o la «fecha:» de un capítulo
+  const cambios = Object.fromEntries([...proyectos.map((p) => [`/proyectos/${p.slug}/`, p.cambiado]), ...generadores.map((g) => [g.ruta, g.cambiado]), ...listaResueltos.map((r) => [r.ruta, r.cambiado]), ...capitulos.map((c) => [c.ruta, c.cambiado || c.fecha])]);
+  if (ajustes.url) escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rutas.map((r) => { const dia = cambios[r]; return `<url><loc>${ajustes.url}${r}</loc>${dia ? `<lastmod>${dia}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`);
+
+  // Lo que necesita herramientas/avisar.mjs: la clave de IndexNow y qué commit está publicado
+  if (ajustes.url && ajustes.indexNow) {
+    escribir(`${ajustes.indexNow}.txt`, ajustes.indexNow);
+    escribir('version.txt', process.env.WORKERS_CI_COMMIT_SHA || process.env.GITHUB_SHA || 'local');
+  }
 
   // Cabeceras de Cloudflare: seguridad y caché
   const ga = !!ajustes.googleAnalytics, cf = !!ajustes.cloudflareAnalytics;
@@ -201,7 +216,7 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
 
 /cv-marcos-martinez.pdf
   X-Robots-Tag: noindex
-`);
+${ajustes.url ? listaResueltos.map((r) => `\n${r.pdf}\n  Link: <${ajustes.url}${r.ruta}>; rel="canonical"\n`).join('') : ''}`);
   // Direcciones de la web antigua, para que no se rompa ningún enlace
   escribir('_redirects', `/aviso-legal.html /aviso-legal/ 301
 /politica-privacidad.html /privacidad/ 301

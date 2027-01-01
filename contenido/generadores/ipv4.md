@@ -4,7 +4,7 @@ corto: IPv4
 orden: 10
 proyecto: generador-ipv4
 buscador: Generador de ejercicios de IPv4 y subnetting
-descripcion: Ejercicios de IPv4 al azar: máscara, red, broadcast, rango de equipos y subnetting. Se corrigen al momento y la solución explica cada paso.
+descripcion: Ejercicios de IPv4 para SMR, ASIR y CCNA: máscara, red, broadcast, rango y subnetting. Salen al azar, se corrigen al momento y explican cada paso.
 entrada: Cada ejercicio sale al azar. Lo resuelves, se corrige al momento y la solución explica cada paso con tus números.
 ---
 

@@ -66,7 +66,7 @@ ${l.puertos.map((p) => `<li class="${p.id}" data-camino="${camino[p.id]}"><a cla
 
   const cuerpo = `<section class="saludo ancho">
 <h1>${esc(a.nombre)}</h1>
-<p>Estudio Sistemas y Redes y busco prácticas. Monto y diagnostico equipos, configuro redes y hago webs y apps. <a href="#contacto">Escríbeme</a></p>
+<p>Este es mi portfolio. Soy desarrollador web, estudio Sistemas y Redes (SMR) en Valencia y busco prácticas. <a href="#contacto">Escríbeme</a></p>
 </section>
 
 <section class="red" id="red" aria-labelledby="red-titulo">

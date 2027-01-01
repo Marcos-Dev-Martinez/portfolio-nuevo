@@ -108,7 +108,7 @@ function pie(w, inicio) {
 </div>
 <nav class="pie-enlaces" aria-label="Pie de página">
 ${lista('Proyectos', [...w.lineas.filter((l) => !l.centro).map((l) => [l.nombre, `/proyectos/#${l.id}`]), ['Todos los proyectos', '/proyectos/']])}
-${lista('Ejercicios', [...w.generadores.map((g) => [g.titulo.replace('Ejercicios de ', ''), g.ruta]), ['Todos los ejercicios', '/generadores/']])}
+${lista('Ejercicios', [...w.generadores.map((g) => [g.titulo.replace(/^Ejercicios de (.)/, (_, l) => l.toUpperCase()), g.ruta]), ['Todos los ejercicios', '/generadores/']])}
 ${lista('Sobre Marcos', [...(w.capitulos.length ? [[SECCION.nombre, SECCION.ruta]] : []), ['Sobre mí', casa + '#sobre-mi'], ['Formación', casa + '#formacion'], ['Contacto', casa + '#contacto']])}
 ${lista('Legal', [['Aviso legal', '/aviso-legal/'], ['Privacidad', '/privacidad/'], ['Cookies', '/cookies/']])}
 </nav>

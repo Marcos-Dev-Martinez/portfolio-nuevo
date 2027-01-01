@@ -4,14 +4,17 @@
 import { esc, markdown } from '../herramientas/markdown.mjs';
 import { pagina } from './base.mjs';
 
+// El menú de arriba, con los cinco
+export const hermanos = (w, este, actual = 'page') => `<nav class="gen-otros" aria-label="Generadores"><ul>${w.generadores.map((x) => `<li><a href="${x.ruta}"${x === este ? ` aria-current="${actual}"` : ''}>${esc(x.corto)}</a></li>`).join('')}</ul></nav>`;
+
 export function generador(w, g) {
   const url = w.ajustes.url;
   const ruta = g.ruta;
-  const hermanos = w.generadores.map((x) => `<li><a href="${x.ruta}"${x === g ? ' aria-current="page"' : ''}>${esc(x.corto)}</a></li>`).join('');
   const cuerpo = `<div class="gen ancho" data-linea="generadores">
-<nav class="gen-otros" aria-label="Generadores"><ul>${hermanos}</ul></nav>
+${hermanos(w, g)}
 <h1>${esc(g.titulo)}</h1>
 <p class="entrada">${esc(g.entrada)}</p>
+${g.resueltos ? `<p class="en-papel"><a href="${g.resueltos.ruta}">${g.resueltos.ejercicios.length} ejercicios ya resueltos, con PDF para imprimir</a></p>` : ''}
 <noscript><p class="fb">Este generador necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a cargar la página.</p></noscript>
 <div class="solo-js herramienta">
 ${g.html.replace('{{SQLITE}}', w.sqlite)}
@@ -47,7 +50,7 @@ export function indiceGeneradores(w) {
 <p class="entrada">Se corrigen al momento y la solución explica cada paso. Son gratis y no hay que registrarse.</p>
 <section data-linea="generadores">
 <h2>Elige qué practicar</h2>
-<ul>${w.generadores.map((g) => `<li><a href="${g.ruta}"><strong>${esc(g.titulo)}</strong><span>${esc(g.entrada)}</span></a></li>`).join('')}</ul>
+<ul>${w.generadores.map((g) => `<li><a href="${g.ruta}"><strong>${esc(g.titulo)}</strong><span>${esc(g.entrada)}</span></a></li>${g.resueltos ? `<li><a href="${g.resueltos.ruta}"><strong>${esc(g.resueltos.titulo)}</strong><span>${esc(g.resueltos.entrada)}</span></a></li>` : ''}`).join('')}</ul>
 </section>
 </section>
 <div class="gen-texto" data-linea="generadores"><article class="ancho">
@@ -69,7 +72,7 @@ export function indiceGeneradores(w) {
     jsonld: url && {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'CollectionPage', name: titulo, description: descripcion, url: url + '/generadores/', inLanguage: 'es', author: { '@type': 'Person', '@id': url + '/#marcos', name: w.ajustes.nombre, url: url + '/' }, mainEntity: { '@type': 'ItemList', itemListElement: w.generadores.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.titulo, url: url + g.ruta })) } },
+        { '@type': 'CollectionPage', name: titulo, description: descripcion, url: url + '/generadores/', inLanguage: 'es', author: { '@type': 'Person', '@id': url + '/#marcos', name: w.ajustes.nombre, url: url + '/' }, mainEntity: { '@type': 'ItemList', itemListElement: w.generadores.flatMap((g) => [g, ...(g.resueltos ? [g.resueltos] : [])]).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.titulo, url: url + x.ruta })) } },
         { '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Ejercicios', '/generadores/']].map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url + r })) },
       ],
     },

@@ -24,6 +24,11 @@ export default {
   // GOOGLE SEARCH CONSOLE. Solo si eliges verificar con «etiqueta HTML».
   searchConsole: '',
 
+  // AVISO A BING (IndexNow). Con cada push se le dice qué páginas han cambiado.
+  // No es una contraseña: la web la enseña en /<clave>.txt para demostrar que es
+  // tuya. Vacía = no se avisa.
+  indexNow: 'fea1e1ac6e2995d8a3f31a4e0380043e',
+
   // CONTACTO
   correo: 'marcos.dev.martinez@gmail.com',
   linkedin: 'https://www.linkedin.com/in/marcos-martinez-dev',
@@ -37,7 +42,7 @@ export default {
   // GOOGLE Y LAS IA
   // Lo que sale en Google detrás de tu nombre, y el texto de debajo.
   tituloGoogle: 'Desarrollador web, apps y SMR en Valencia',
-  textoGoogle: 'Soy Marcos Martínez, desarrollador web y de apps, y estudio Sistemas Microinformáticos y Redes (SMR) en Valencia. Mira mis webs, juegos y ejercicios de redes.',
+  textoGoogle: 'Soy Marcos Martínez, desarrollador web, y estudio Sistemas Microinformáticos y Redes (SMR) en Valencia. Este es mi portfolio: webs, apps, juegos y ejercicios.',
   // Otros perfiles tuyos, para que se sepa que todos son la misma persona. No se
   // ven en la web, y las redes de arriba ya van solas.
   // Ejemplo: ['https://www.credly.com/users/tu-usuario']

@@ -11,6 +11,8 @@ Mi web: un mapa de red en el que cada proyecto es un puerto. HTML, CSS y JavaScr
 3. Rellena los datos y el texto, y borra la línea `borrador: sí`.
 4. Commit y push. En uno o dos minutos está publicado.
 
+Cuando cambies de verdad el texto de un proyecto o de un generador, puedes ponerle `cambiado: 2027-01-15` en los datos: sale en el mapa del sitio y los buscadores saben que hay algo nuevo.
+
 Su puerto en el mapa, su página, el índice, las fotos para móvil, la imagen para redes y el mapa del sitio se hacen solos.
 
 **Escribir un capítulo de «Por mi cuenta»**
@@ -31,6 +33,7 @@ Van por fecha y el número sale solo. Mientras no haya ninguno publicado, la sec
 | Lo que sale en Google: tu título y tu texto | `ajustes.js` |
 | Lo que sale en Google de cada proyecto | `buscador:` y `descripcion:`, en su archivo |
 | Los generadores de ejercicios: título, texto y lo que sale en Google | `contenido/generadores/` |
+| Los ejercicios resueltos y su PDF | `contenido/resueltos/`, y después `npm run pdf` |
 | Los capítulos de «Por mi cuenta» | `contenido/blog/` |
 | Los temas de los capítulos y su color | `contenido/temas.json` |
 | El nombre de la sección | `SECCION`, en `plantillas/blog.mjs` |
@@ -130,10 +133,28 @@ Si falta un dato o hay algo mal escrito, la web no se publica y el mensaje dice 
 
 El diseño de los cinco está en `publico/css/generadores.css`. Lo que hace cada persona se guarda en su navegador (nivel, resueltos y SQL a medias) y no se envía a ningún sitio.
 
+### Los ejercicios resueltos
+
+`/generadores/vlsm/resueltos/` sale de `contenido/resueltos/vlsm.md`. Ahí solo están los enunciados:
+
+```
+:::vlsm Una tienda | 192.168.50.0/24
+Almacén | 40
+Aula | 31 | 30 ordenadores y el router
+Enlace R1–R2 | 2
+nota: Una explicación al final de la solución, si hace falta.
+:::
+```
+
+Los pasos, la tabla y el dibujo los calcula `herramientas/vlsm.mjs` al montar la web. Si una red no cabe, no se publica y lo dice; si es aposta, se añade `cabe: no`.
+
+El PDF lleva primero los enunciados, con la tabla en blanco, y detrás las soluciones. Se hace en el ordenador con `npm run pdf`, que usa Chrome o Edge. Si cambias un ejercicio y no lo repites, la revisión de GitHub avisa.
+
 ## Lo que se hace solo
 
 - **Con cada push**, Cloudflare construye la web y la publica.
 - **Con cada push**, GitHub revisa enlaces internos, fotos sin descripción, títulos y contraste de los colores.
+- **Con cada push**, cuando la web nueva ya está publicada, GitHub le dice a Bing qué páginas han cambiado.
 - **Cada lunes**, GitHub comprueba que todos los proyectos enlazados siguen abiertos y que ningún certificado caduca en menos de 30 días. Si encuentra algo, abre un *issue* y te llega un correo.
 
 ## Verla en el ordenador
@@ -144,6 +165,7 @@ Hace falta [Node](https://nodejs.org) 22.
 npm install
 npm run dev        # abre http://localhost:8787, con los borradores del blog
 npm run revisar    # la misma revisión que hace GitHub
+npm run pdf        # repite los PDF de los ejercicios resueltos
 ```
 
 ## Ponerla en marcha
@@ -181,7 +203,7 @@ La parte de la web ya está hecha y se actualiza sola: títulos, textos, datos s
 
 1. **Google Search Console:** añade el dominio, verifícalo por DNS y envía `sitemap.xml`. En «Inspección de URLs», pide que indexe la portada. En Ajustes → IA generativa en la Búsqueda, comprueba que está en «Incluir».
 2. **Bing Webmaster Tools:** importa el sitio desde Search Console, o añádelo a mano y verifícalo por DNS. De Bing beben Copilot y otras IA.
-3. **Cloudflare:** activa Crawler Hints, que avisa a los buscadores cuando cambias algo. En los ajustes de rastreadores de IA, deja permitidos los de búsqueda.
+3. **El aviso a Bing** (IndexNow) ya está puesto: lo manda `.github/workflows/avisar.yml` con la clave de `ajustes.js`. Se ve en GitHub, en **Actions → Avisar a Bing**, y en Bing Webmaster Tools, en **IndexNow**. Crawler Hints, el de Cloudflare, no sirve aquí: no avisa de las webs publicadas con Workers. En los ajustes de rastreadores de IA de Cloudflare, deja permitidos los de búsqueda.
 4. **El mismo nombre en todas partes:** «Marcos Martínez, desarrollador web y de apps en Valencia» en LinkedIn y GitHub, los dos con el enlace a esta web.
 5. **Enlaces desde tus webs:** un «Hecho por Marcos Martínez» en el pie de cada una, apuntando aquí.
 

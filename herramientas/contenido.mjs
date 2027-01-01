@@ -3,15 +3,18 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { leerAbrir, leerOpiniones } from './markdown.mjs';
+import { resolver } from './vlsm.mjs';
 
 const datos = (cabecera) => cabecera.split('\n').filter((l) => l.trim()).map((l) => { const i = l.indexOf(':'); return [i < 1 ? '' : l.slice(0, i).trim(), l.slice(i + 1).trim(), l]; });
 
+const noEsFecha = (f) => f && (!/^\d{4}-\d{2}-\d{2}$/.test(f) || Number.isNaN(Date.parse(f)));
+
 const OBLIGATORIOS = ['titulo', 'linea', 'orden', 'tipo', 'fecha', 'con', 'resumen', 'encorto'];
-const CONOCIDOS = [...OBLIGATORIOS, 'corto', 'como', 'imagen', 'alt', 'web', 'boton', 'codigo', 'buscador', 'descripcion', 'borrador'];
+const CONOCIDOS = [...OBLIGATORIOS, 'corto', 'como', 'imagen', 'alt', 'web', 'boton', 'codigo', 'buscador', 'descripcion', 'cambiado', 'borrador'];
 
 const DE_CAPITULO = ['titulo', 'tema', 'fecha', 'para', 'resumen', 'encorto', 'descripcion'];
 
-export function leerContenido(raiz, { borradores = false } = {}) {
+export function leerContenido(raiz, { borradores = false, sinPdf = false } = {}) {
   const carpeta = join(raiz, 'contenido');
   const json = (f) => JSON.parse(readFileSync(join(carpeta, f), 'utf8'));
   const lineas = json('lineas.json');
@@ -43,6 +46,7 @@ export function leerContenido(raiz, { borradores = false } = {}) {
     if (p.resumen?.length > 160) falla(`«resumen:» tiene ${p.resumen.length} letras y el máximo son 160`);
     if (p.buscador?.length > 50) falla(`«buscador:» tiene ${p.buscador.length} letras y el máximo son 50`);
     if (p.descripcion && (p.descripcion.length < 70 || p.descripcion.length > 160)) falla(`«descripcion:» tiene ${p.descripcion.length} letras y tiene que tener entre 70 y 160`);
+    if (noEsFecha(p.cambiado)) falla('«cambiado:» se escribe así: 2026-12-30');
     p.orden = Number(p.orden);
     if (!Number.isFinite(p.orden)) falla('«orden:» tiene que ser un número');
     p.corto ||= p.titulo;
@@ -61,6 +65,7 @@ export function leerContenido(raiz, { borradores = false } = {}) {
     for (const k of ['titulo', 'corto', 'orden', 'proyecto', 'buscador', 'descripcion', 'entrada']) if (!g[k]) falla(`falta «${k}:»`);
     if (g.buscador?.length > 50) falla(`«buscador:» tiene ${g.buscador.length} letras y el máximo son 50`);
     if (g.descripcion && (g.descripcion.length < 70 || g.descripcion.length > 160)) falla(`«descripcion:» tiene ${g.descripcion.length} letras y tiene que tener entre 70 y 160`);
+    if (noEsFecha(g.cambiado)) falla('«cambiado:» se escribe así: 2026-12-30');
     if (!proyectos.some((p) => p.slug === g.proyecto)) falla(`no existe el proyecto «${g.proyecto}»`);
     const casillas = join(raiz, 'plantillas/generadores', id + '.html');
     if (!existsSync(casillas)) falla(`falta plantillas/generadores/${id}.html`);
@@ -69,6 +74,30 @@ export function leerContenido(raiz, { borradores = false } = {}) {
     generadores.push(g);
   }
   generadores.sort((a, b) => a.orden - b.orden);
+
+  // Ejercicios resueltos: uno por generador, con su mismo nombre. Aquí solo van
+  // los enunciados; las soluciones las calcula la web (herramientas/vlsm.mjs)
+  const resueltos = [];
+  for (const f of readdirSync(join(carpeta, 'resueltos')).filter((f) => f.endsWith('.md'))) {
+    const falla = (m) => errores.push(`contenido/resueltos/${f}: ${m}`);
+    const m = readFileSync(join(carpeta, 'resueltos', f), 'utf8').replace(/^\uFEFF/, '').replace(/\r/g, '').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    if (!m) { falla('tiene que empezar con los datos entre dos líneas de ---'); continue; }
+    const id = basename(f, '.md');
+    const r = { id, generador: generadores.find((g) => g.id === id), pdf: `/pdf/ejercicios-${id}-resueltos.pdf`, cuerpo: m[2], ejercicios: [] };
+    if (!r.generador) { falla(`no hay ningún generador que se llame «${id}»`); continue; }
+    r.ruta = r.generador.ruta + 'resueltos/';
+    for (const [, cabecera, dentro] of m[2].matchAll(/^:::vlsm (.*)\n([\s\S]*?)\n:::/gm)) {
+      try { r.ejercicios.push(resolver(cabecera, dentro.split('\n').map((l) => l.trim()).filter(Boolean))); } catch (e) { falla(e.message); }
+    }
+    for (const [k, v] of datos(m[1])) r[k] = v.replace('{n}', r.ejercicios.length); // {n}: cuántos hay
+    for (const k of ['titulo', 'buscador', 'descripcion', 'entrada']) if (!r[k]) falla(`falta «${k}:»`);
+    if (r.buscador?.length > 50) falla(`«buscador:» tiene ${r.buscador.length} letras y el máximo son 50`);
+    if (r.descripcion && (r.descripcion.length < 70 || r.descripcion.length > 160)) falla(`«descripcion:» tiene ${r.descripcion.length} letras y tiene que tener entre 70 y 160`);
+    if (noEsFecha(r.cambiado)) falla('«cambiado:» se escribe así: 2026-12-30');
+    if (!sinPdf && !existsSync(join(raiz, 'publico', r.pdf))) falla(`falta publico${r.pdf}. Se hace con «npm run pdf»`);
+    r.generador.resueltos = r;
+    resueltos.push(r);
+  }
 
   // Blog: un archivo por capítulo. Van por fecha, y el número sale solo.
   const temas = json('temas.json');
@@ -88,7 +117,7 @@ export function leerContenido(raiz, { borradores = false } = {}) {
     if (c.borrador && !borradores) continue;
     for (const k of DE_CAPITULO) if (!c[k]) falla(`falta «${k}:»`);
     if (!/^[a-z0-9-]+$/.test(slug)) falla('el nombre del archivo solo puede llevar minúsculas sin tilde, números y guiones');
-    for (const k of ['fecha', 'cambiado']) if (c[k] && (!/^\d{4}-\d{2}-\d{2}$/.test(c[k]) || Number.isNaN(Date.parse(c[k])))) falla(`«${k}:» se escribe así: 2026-12-30`);
+    for (const k of ['fecha', 'cambiado']) if (noEsFecha(c[k])) falla(`«${k}:» se escribe así: 2026-12-30`);
     const tema = temas.find((t) => t.id === c.tema);
     if (!tema) falla(`el tema «${c.tema}» no existe. Vale: ${temas.map((t) => t.id).join(', ')}`);
     c.tema = tema;
@@ -115,5 +144,5 @@ export function leerContenido(raiz, { borradores = false } = {}) {
   for (const l of lineas) {
     l.proyectos = proyectos.filter((p) => p.linea === l.id).sort((a, b) => a.orden - b.orden || a.titulo.localeCompare(b.titulo, 'es'));
   }
-  return { capitulos, generadores, sobre: json('sobre-mi.json'), lineas: lineas.filter((l) => l.centro || l.proyectos.length), formacion, proyectos: lineas.flatMap((l) => l.proyectos) };
+  return { capitulos, generadores, resueltos, sobre: json('sobre-mi.json'), lineas: lineas.filter((l) => l.centro || l.proyectos.length), formacion, proyectos: lineas.flatMap((l) => l.proyectos) };
 }

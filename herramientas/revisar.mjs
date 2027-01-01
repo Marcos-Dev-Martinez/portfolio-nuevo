@@ -4,6 +4,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { leerContenido } from './contenido.mjs';
+import { huella, leerHuellas } from './pdf.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(raiz, 'dist');
@@ -86,6 +88,9 @@ for (const f of ['base.css', 'inicio.css', 'proyecto.css', 'blog.css', 'generado
   const sueltos = readFileSync(join(raiz, 'publico/css', f), 'utf8').match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b(?!\w)/gi)?.filter((c) => c.toUpperCase() !== '#FFF');
   if (sueltos?.length) avisos.push(`${f}: hay colores fuera de colores.css: ${[...new Set(sueltos)].join(', ')}`);
 }
+
+// ── PDF ──
+for (const r of leerContenido(raiz).resueltos) if (huella(r) !== leerHuellas()[r.id]) errores.push(`contenido/resueltos/${r.id}.md: el PDF lleva los ejercicios de antes. Hazlo otra vez con «npm run pdf»`);
 
 // ── Resultado ──
 for (const a of juntar(avisos)) console.log('Aviso  ' + a);
