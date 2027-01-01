@@ -1,14 +1,13 @@
 ---
 titulo: La misma web, la misma IA y tres opiniones
 tema: ia
-fecha: 2026-12-30
+fecha: 2027-01-01
 para: Quien le pide opinión a una IA
 resumen: Le pedí a la IA de Google que criticara esta web. Tres veces, y solo cambié lo que le contaba de mí.
 encorto: si le dices a una IA que algo es tuyo, no cambia solo el tono: cambia lo que opina. Yo me quedo con lo que dice cuando no lo sabe.
 buscador: Pedir opinión a una IA sin que te haga la pelota
 descripcion: Le pedí a la IA de Google que criticara mi web tres veces, contándole cosas distintas de mí. Qué contestó, qué se inventó y con qué me quedé.
 visual: opiniones
-borrador: sí
 ---
 
 ## El experimento
@@ -35,7 +34,7 @@ Lo que decía bien y lo que decía mal sonaba igual de seguro. Estas tres cosas 
 
 Me quedé con lo que repetía, le contara lo que le contara. La portada iba muy cargada, las guías del cubo de Rubik ocupaban lo mismo que los generadores de redes y para enterarte de que busco prácticas había que bajar un montón. Ya está cambiado.
 
-Lo mejor fue una idea para más adelante: mis generadores entrenan las cuentas, pero no a encontrar averías. «El PC A no hace ping al PC B, ¿qué está mal?» es lo que toca en Packet Tracer y en unas prácticas.
+Lo mejor fue una idea. Mis generadores entrenaban las cuentas, pero no a encontrar averías, y eso es lo que toca en Packet Tracer y en unas prácticas. Al día siguiente ya estaba hecho: [un generador de averías](/generadores/averias/) en el que un equipo no llega a otro y tienes que averiguar por qué.
 
 :::fallo
 titulo: El fallo que no vio

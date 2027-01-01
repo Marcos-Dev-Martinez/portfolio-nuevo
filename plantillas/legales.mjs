@@ -10,7 +10,7 @@ export function legales(w) {
   const mail = `<a href="mailto:${a.correo}">${a.correo}</a>`;
   const hoja = (ruta, titulo, descripcion, html) => ({
     ruta,
-    html: pagina(w, { ruta, titulo, descripcion, clase: 'legal', cuerpo: `<article class="hoja ancho"><h1>${titulo}</h1><p class="actualizado">Actualizado el ${esc(a.legalActualizado)}</p>${html}</article>` }),
+    html: pagina(w, { ruta, titulo, descripcion, clase: 'legal', noindex: true, cuerpo: `<article class="hoja ancho"><h1>${titulo}</h1><p class="actualizado">Actualizado el ${esc(a.legalActualizado)}</p>${html}</article>` }),
   });
 
   return [

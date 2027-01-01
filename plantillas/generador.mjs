@@ -29,7 +29,48 @@ ${markdown(g.cuerpo, w.img).html}
       '@context': 'https://schema.org',
       '@graph': [
         { '@type': ['WebApplication', 'LearningResource'], name: g.titulo, description: g.descripcion, url: url + ruta, image: url + w.ogDe[g.proyecto], inLanguage: 'es', applicationCategory: 'EducationalApplication', operatingSystem: 'Cualquiera con navegador', isAccessibleForFree: true, learningResourceType: 'Ejercicios con solución', author: { '@type': 'Person', '@id': url + '/#marcos', name: w.ajustes.nombre, url: url + '/' } },
-        { '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Proyectos', '/proyectos/'], [g.titulo, ruta]].map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url + r })) },
+        { '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Ejercicios', '/generadores/'], [g.titulo, ruta]].map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url + r })) },
+      ],
+    },
+  });
+}
+
+// La página que los reúne todos: /generadores/
+export function indiceGeneradores(w) {
+  const url = w.ajustes.url;
+  const titulo = 'Ejercicios de redes y SQL';
+  const descripcion = 'Ejercicios de redes y SQL gratis, al azar y con la solución explicada: IPv4 y subnetting, VLSM, averías, IPv6 y consultas. Para SMR, ASIR y CCNA.';
+  const de = (id) => w.generadores.find((g) => g.id === id);
+  const enlace = (id, texto) => (de(id) ? `<a href="${de(id).ruta}">${texto}</a>` : texto);
+  const cuerpo = `<section class="todos ancho">
+<h1>${titulo}</h1>
+<p class="entrada">Se corrigen al momento y la solución explica cada paso. Son gratis y no hay que registrarse.</p>
+<section data-linea="generadores">
+<h2>Elige qué practicar</h2>
+<ul>${w.generadores.map((g) => `<li><a href="${g.ruta}"><strong>${esc(g.titulo)}</strong><span>${esc(g.entrada)}</span></a></li>`).join('')}</ul>
+</section>
+</section>
+<div class="gen-texto" data-linea="generadores"><article class="ancho">
+<h2>Por dónde empezar</h2>
+<ol>
+<li><strong>${enlace('ipv4', 'IPv4 y subnetting')}.</strong> Es la base: sin sacar la red y la máscara de una IP, lo demás no sale.</li>
+<li><strong>${enlace('vlsm', 'VLSM')}.</strong> Lo mismo, pero con subredes de distinto tamaño dentro de una red.</li>
+<li><strong>${enlace('averias', 'Averías de red')}.</strong> Para usar lo anterior: algo no funciona y hay que encontrar el motivo.</li>
+<li><strong>${enlace('ipv6', 'IPv6')}.</strong> Va aparte. Hace falta manejarse un poco con el hexadecimal.</li>
+<li><strong>${enlace('sql', 'SQL')}.</strong> No es de redes, pero también cae en el ciclo.</li>
+</ol>
+<h2>Para quién son</h2>
+<p>Van con lo que se da en 1.º de Sistemas Microinformáticos y Redes (SMR), que es lo que estudio. También valen para ASIR y para quien empieza con el CCNA.</p>
+<h2>De dónde salen</h2>
+<p>Los ejercicios de clase me parecían pocos, así que le pedí más a Claude. En <a href="/proyectos/#generadores">la ficha de cada uno</a> cuento cómo es y quién hizo qué.</p>
+</article></div>`;
+  return pagina(w, {
+    ruta: '/generadores/', titulo: 'Ejercicios de redes y SQL con solución', tituloCompartir: titulo, descripcion, clase: 'indice-proyectos indice-generadores', cuerpo, estilos: [w.cssGeneradores],
+    jsonld: url && {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'CollectionPage', name: titulo, description: descripcion, url: url + '/generadores/', inLanguage: 'es', author: { '@type': 'Person', '@id': url + '/#marcos', name: w.ajustes.nombre, url: url + '/' }, mainEntity: { '@type': 'ItemList', itemListElement: w.generadores.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.titulo, url: url + g.ruta })) } },
+        { '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Ejercicios', '/generadores/']].map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url + r })) },
       ],
     },
   });

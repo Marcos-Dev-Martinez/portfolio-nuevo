@@ -36,6 +36,7 @@ Van por fecha y el número sale solo. Mientras no haya ninguno publicado, la sec
 | El nombre de la sección | `SECCION`, en `plantillas/blog.mjs` |
 | Los certificados | `contenido/formacion.json` |
 | «Sobre mí»: textos, idiomas y conocimientos | `contenido/sobre-mi.json` |
+| El CV que se descarga (sin teléfono, que la web es pública) | `publico/cv/cv-marcos-martinez.pdf`: se cambia el archivo por otro con el mismo nombre |
 | Los cables del mapa y sus nombres | `contenido/lineas.json` |
 | Los textos de la portada | `plantillas/inicio.mjs` |
 | Aviso legal, privacidad y cookies | `plantillas/legales.mjs` |
@@ -89,7 +90,20 @@ foto-2.webp | Qué se ve
 :::
 ```
 
-En los capítulos de «Por mi cuenta» valen los mismos, y además:
+En los generadores valen también estos dos:
+
+```
+:::tabla Equipos por máscara    La primera línea, los títulos
+Prefijo | Equipos
+/26 | 62
+:::
+
+:::codigo Consulta con HAVING   Código tal cual
+SELECT nombre FROM clientes;
+:::
+```
+
+En los capítulos de «Por mi cuenta» valen los mismos que en los proyectos, y además:
 
 ```
 :::opiniones            Tres partes: qué dije, qué contestó y qué hizo
@@ -108,7 +122,7 @@ Si falta un dato o hay algo mal escrito, la web no se publica y el mensaje dice 
 
 ## Los generadores de ejercicios
 
-Están en `/generadores/ipv4/`, `/vlsm/`, `/averias/`, `/ipv6/` y `/sql/`. Cada uno tiene tres piezas con el mismo nombre:
+`/generadores/` los reúne todos y se hace sola; su texto está en `plantillas/generador.mjs`. Cada uno está en `/generadores/ipv4/`, `/vlsm/`, `/averias/`, `/ipv6/` y `/sql/`. Cada uno tiene tres piezas con el mismo nombre:
 
 - `contenido/generadores/ipv4.md`: el título, el texto de debajo y lo que sale en Google.
 - `plantillas/generadores/ipv4.html`: las casillas y los botones.
@@ -173,10 +187,13 @@ La parte de la web ya está hecha y se actualiza sola: títulos, textos, datos s
 
 ### 5. La web antigua
 
-La de Firebase se queda, pero mandando a la nueva. En su `firebase.json`, dentro de `hosting`:
+Hecho el 31/12/2026: la de Firebase manda a la nueva. En su `firebase.json`, dentro de `hosting`. La portada lleva su propia regla porque la otra no la coge:
 
 ```json
-"redirects": [{ "source": "/:ruta*", "destination": "https://marcosmartinezdev.com/:ruta", "type": 301 }]
+"redirects": [
+  { "source": "/", "destination": "https://marcosmartinezdev.com/", "type": 301 },
+  { "source": "/:path*", "destination": "https://marcosmartinezdev.com/:path", "type": 301 }
+]
 ```
 
 ## Cómo está organizado

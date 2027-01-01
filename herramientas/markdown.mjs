@@ -80,6 +80,17 @@ const bloques = {
     return `<section class="practica"><div><h2>${esc(titulo || 'Te toca a ti')}</h2>${d.texto ? `<p>${enLinea(d.texto)}</p>` : ''}</div><a class="boton" href="${esc(url)}">${esc(nombre)}</a></section>`;
   },
 
+  // :::tabla De qué va → la primera línea, los títulos: «Prefijo | Máscara | Equipos»
+  tabla: (l, titulo) => {
+    const [cabeza, ...filas] = columnas(l);
+    if (!titulo) throw new Error('a «:::tabla» le falta decir de qué va: «:::tabla Equipos por máscara»');
+    for (const f of filas) if (f.length !== cabeza.length) throw new Error(`en «:::tabla ${titulo}», la fila «${f[0]}» tiene que llevar ${cabeza.length} partes separadas por |`);
+    return `<div class="tabla" role="region" aria-label="${esc(titulo)}" tabindex="0"><table><thead><tr>${cabeza.map((c) => `<th scope="col">${enLinea(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(([c, ...r]) => `<tr><th scope="row">${enLinea(c)}</th>${r.map((x) => `<td>${enLinea(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  },
+
+  // :::codigo De qué va → código tal cual, línea a línea
+  codigo: (l, titulo) => `<pre><code>${l.map(esc).join('\n')}</code></pre>`,
+
   // :::imagen archivo.webp → «alt: …» y «pie: …»
   imagen: (l, archivo, _i, img) => {
     const d = Object.fromEntries(pares(l));

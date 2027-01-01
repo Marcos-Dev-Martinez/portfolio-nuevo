@@ -83,6 +83,7 @@ export function noEncontrada(w) {
     ...w.capitulos.filter((c) => !c.borrador).map((c) => [c.titulo, c.ruta, `${c.slug} ${c.titulo}`]),
     ...(w.capitulos.length ? [[SECCION.nombre, SECCION.ruta, 'blog por mi cuenta capitulos articulos']] : []),
     ['Todos los proyectos', '/proyectos/', 'proyecto portfolio trabajos webs'],
+    ['Ejercicios de redes y SQL', '/generadores/', 'generadores generador ejercicios practicar redes'],
     ['Formación', '/#formacion', 'formacion estudios certificados cursos'],
     ['Sobre mí', '/#sobre-mi', 'sobre marcos quien curriculum about'],
     ['Contacto', '/#contacto', 'contacto contactar correo email formulario contact'],

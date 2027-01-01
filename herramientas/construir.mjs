@@ -66,7 +66,7 @@ export async function construir() {
   const { lineas, formacion, proyectos, generadores, capitulos, sobre } = leerContenido(raiz, { borradores: !!process.env.BORRADORES });
   const { inicio } = await traer('plantillas/inicio.mjs');
   const { proyecto, indice, noEncontrada } = await traer('plantillas/proyecto.mjs');
-  const { generador } = await traer('plantillas/generador.mjs');
+  const { generador, indiceGeneradores } = await traer('plantillas/generador.mjs');
   const { indiceBlog, capitulo, SECCION } = await traer('plantillas/blog.mjs');
   const { legales } = await traer('plantillas/legales.mjs');
 
@@ -135,6 +135,7 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   }));
   await sharp(Buffer.from(pintar('compartir.svg'))).png({ palette: true }).toFile(join(dist, 'compartir.png'));
   for (const f of readdirSync(join(raiz, 'publico/fuentes')).filter((f) => f.endsWith('.txt'))) cpSync(join(raiz, 'publico/fuentes', f), join(dist, 'licencias', f));
+  cpSync(join(raiz, 'publico/cv/cv-marcos-martinez.pdf'), join(dist, 'cv-marcos-martinez.pdf'));
   cpSync(join(raiz, 'publico/logos/LICENCIA.txt'), join(dist, 'licencias/LICENCIA-Bootstrap-Icons.txt'));
   cpSync(join(raiz, 'publico/librerias/LICENCIA-sql.js.txt'), join(dist, 'licencias/LICENCIA-sql.js.txt'));
 
@@ -144,7 +145,7 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
     cssGeneradores: conHuella('generadores.css', encoger(leer('publico/css/generadores.css'))),
     sqlite: conHuella('sqlite.js', readFileSync(join(raiz, 'publico/librerias/sql-asm.js'))),
     colores: { fondo: color('fondo') },
-    foto: ajustes.foto ? img(ajustes.foto, `Foto de ${ajustes.nombre}`, '26px', { eager: true }) : '',
+    foto: ajustes.foto ? img(ajustes.foto, `${ajustes.nombre}, desarrollador web y estudiante de Sistemas y Redes en Valencia`, '(min-width: 600px) 224px, 160px') : '',
     og: '/compartir.png',
     ogDe: Object.fromEntries(proyectos.map((p) => [p.slug, fotos['proyectos/' + p.imagen]?.redes || '/compartir.png'])),
     logos: Object.fromEntries(['correo', 'linkedin', 'github', 'youtube', 'instagram', 'tiktok'].map((n) => [n, leerSvg(`publico/logos/${n}.svg`).replace(/<svg[^>]*?viewBox="([^"]+)"[^>]*>/, '<svg class="logo" viewBox="$1" aria-hidden="true">').trim()])),
@@ -158,10 +159,13 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   escribir('index.html', inicio(w));
   escribir('proyectos/index.html', indice(w));
   for (const p of proyectos) { rutas.push(`/proyectos/${p.slug}/`); escribir(`proyectos/${p.slug}/index.html`, proyecto(w, p)); }
+  rutas.push('/generadores/');
+  escribir('generadores/index.html', indiceGeneradores(w));
   for (const g of generadores) { rutas.push(g.ruta); escribir(g.ruta.slice(1) + 'index.html', generador(w, g)); }
   if (capitulos.length) { rutas.push(SECCION.ruta); escribir(SECCION.ruta.slice(1) + 'index.html', indiceBlog(w)); }
   for (const c of capitulos) { if (!c.borrador) rutas.push(c.ruta); escribir(c.ruta.slice(1) + 'index.html', capitulo(w, c)); }
-  for (const l of legales(w)) { rutas.push(l.ruta); escribir(l.ruta.slice(1) + 'index.html', l.html); }
+  const hojas = legales(w); // con «noindex» y fuera del mapa del sitio: en Google le quitaban el sitio a los proyectos
+  for (const l of hojas) escribir(l.ruta.slice(1) + 'index.html', l.html);
   escribir('404.html', noEncontrada(w));
 
   // Buscadores
@@ -194,6 +198,9 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
 
 /a/*
   Cache-Control: public, max-age=31536000, immutable
+
+/cv-marcos-martinez.pdf
+  X-Robots-Tag: noindex
 `);
   // Direcciones de la web antigua, para que no se rompa ningún enlace
   escribir('_redirects', `/aviso-legal.html /aviso-legal/ 301
@@ -203,10 +210,9 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
 /politica-cookies /cookies/ 301
 /divulgacion.html / 301
 /divulgacion / 301
-/generadores/ /#generadores 302
 ${capitulos.length ? `/blog/ ${SECCION.ruta} 301\n/blog ${SECCION.ruta} 301\n` : ''}`);
   pasarADist();
-  console.log(`Web lista en dist/: ${rutas.length + 1} páginas, ${proyectos.length} proyectos, ${capitulos.length} ${capitulos.length === 1 ? 'capítulo' : 'capítulos'}${process.env.BORRADORES ? ' con los borradores' : ''} (${((Date.now() - inicioReloj) / 1000).toFixed(1)} s)${ajustes.url ? '' : '\nSin dominio todavía: los buscadores no la guardarán.'}`);
+  console.log(`Web lista en dist/: ${rutas.length + hojas.length + 1} páginas, ${proyectos.length} proyectos, ${capitulos.length} ${capitulos.length === 1 ? 'capítulo' : 'capítulos'}${process.env.BORRADORES ? ' con los borradores' : ''} (${((Date.now() - inicioReloj) / 1000).toFixed(1)} s)${ajustes.url ? '' : '\nSin dominio todavía: los buscadores no la guardarán.'}`);
   return { rutas, proyectos };
 }
 

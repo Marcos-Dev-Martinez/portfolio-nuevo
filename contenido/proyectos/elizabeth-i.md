@@ -33,6 +33,8 @@ En vez de una presentación con diapositivas, hice una web en la que cada secci�
 975 | puntos como mucho por acierto
 :::
 
+Después jugué contra una IA y perdí. Lo cuento en [Perdí contra una IA en mi propio quiz](/por-mi-cuenta/perdi-contra-una-ia-en-mi-propio-quiz/).
+
 ## Cómo está hecho
 
 - El quiz no usa la librería de Firebase: habla con la base de datos con peticiones normales del navegador.

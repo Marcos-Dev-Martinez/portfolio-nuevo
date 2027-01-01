@@ -231,6 +231,12 @@ ol.steps { list-style: decimal; }
 .gen-texto ol { list-style: decimal; }
 .gen-texto sup { font-size: .72em; line-height: 0; }
 .gen-texto li::marker { color: var(--resalte); font-weight: 900; }
+.gen-texto h3 { max-width: 34ch; margin-top: 2rem; font-size: clamp(1.5rem, 3vw, 1.8rem); }
+.tabla { max-width: 46rem; margin-top: 1.4rem; overflow-x: auto; }
+.tabla table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabla :is(th, td) { padding: .6rem 1.2rem .6rem 0; border-bottom: 1px solid var(--raya); text-align: left; white-space: nowrap; }
+.tabla thead th { border-bottom: 4px solid var(--tinta); }
+.gen-texto pre { max-width: 46rem; margin-top: 1rem; padding: 1rem 1.2rem; white-space: pre-wrap; border-radius: .75rem; background: var(--noche); color: var(--sobre-noche); font-size: 1rem; }
 .gen-texto code { font: .95em ui-monospace, Consolas, Menlo, monospace; }
 .gen-texto .gen-mas { margin-top: 2.6rem; font-weight: 800; }
 .gen-mas a { display: inline-block; padding: .5rem 0; }

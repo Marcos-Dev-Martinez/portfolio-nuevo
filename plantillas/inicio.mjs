@@ -80,7 +80,7 @@ ${mapa.cables.map((c) => `<path class="cable" data-linea="${c.linea}" d="${c.d}"
 ${mapa.cables.map((c) => `<path class="brillo" d="${c.d}"/>`).join('')}
 <g class="paquete"><rect x="-17" y="-11" width="34" height="22" rx="6"/></g>
 </svg>
-<div class="switch"><p>${w.foto}<strong>Marcos</strong> Webs, apps y redes. 1.º de SMR</p><span class="leds" aria-hidden="true">${lineas.map((l) => `<i data-linea="${l.id}"></i>`).join('')}</span></div>
+<div class="switch"><p><strong>Marcos</strong> Webs, apps y redes. 1.º de SMR</p><span class="leds" aria-hidden="true">${lineas.map((l) => `<i data-linea="${l.id}"></i>`).join('')}</span></div>
 ${grupos}
 ${mapa.rotulos.filter((r) => r.sigue).map((r) => `<p class="rotulo sigue ${r.clase}" data-linea="${r.linea}" aria-hidden="true">${esc(r.nombre)} (sigue)</p>`).join('\n')}
 </div>
@@ -91,9 +91,14 @@ ${mapa.rotulos.filter((r) => r.sigue).map((r) => `<p class="rotulo sigue ${r.cla
 
 <section class="sobre" id="sobre-mi">
 <div class="ancho">
-<div class="sobre-arriba">
-<div><h2>Sobre mí</h2>${w.sobre.parrafos.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+<div class="sobre-arriba${w.foto ? ' con-foto' : ''}">
+<h2>Sobre mí</h2>
+${w.foto ? `<figure class="sobre-foto">${w.foto}</figure>
+` : ''}<div class="sobre-texto">${w.sobre.parrafos.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+<div class="sobre-datos">
 <dl>${w.sobre.datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+<p class="botones"><a class="boton" href="/cv-marcos-martinez.pdf" download data-evento="cv">Descargar mi CV (PDF)</a></p>
+</div>
 </div>
 <h3>Con qué trabajo</h3>
 <dl class="sabe">${w.sobre.conocimientos.map(([k, v]) => `<div><dt>${esc(k)}</dt>${v.map((x) => `<dd>${esc(x)}</dd>`).join('')}</div>`).join('')}</dl>
@@ -107,7 +112,7 @@ ${mapa.rotulos.filter((r) => r.sigue).map((r) => `<p class="rotulo sigue ${r.cla
 <div class="bits" aria-hidden="true">${bits}</div>
 <p class="deslizador solo-js"><label for="prefijo">Bits de red</label><input type="range" id="prefijo" min="1" max="30" value="26"></p>
 <p class="resultado"><span id="m-prefijo">/26</span> <span id="m-mascara">255.255.255.192</span> <span id="m-equipos">62 equipos</span></p>
-<p class="mascara-seguir">Los ejercicios de clase me parecían pocos, así que le pedí más a Claude. <a class="boton" href="${w.generadores[0].ruta}">Practicar con ejercicios</a></p>
+<p class="mascara-seguir">Los ejercicios de clase me parecían pocos, así que le pedí más a Claude. <a class="boton" href="${w.generadores[0].ruta}">Practicar con ejercicios</a> <a class="boton hueco" href="/generadores/">Ver todos los generadores</a></p>
 </div>
 </section>
 
