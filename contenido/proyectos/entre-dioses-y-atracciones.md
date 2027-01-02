@@ -38,4 +38,4 @@ Si terminas el nivel difícil, la web prepara una imagen vertical con tu resulta
 - El quiz funciona entero en el navegador y no guarda nada de tu partida.
 - La imagen del resultado se dibuja en el momento, con tu puntuación.
 - El carrusel de la portada se para si tu sistema pide menos movimiento.
-- Lleva un aviso de cookies para la analítica, y una página con el aviso legal, la privacidad y las cookies.
+- No usa cookies de estadísticas ni de publicidad, así que no sale ningún aviso. Sí tiene una página con el aviso legal, la privacidad y las cookies.

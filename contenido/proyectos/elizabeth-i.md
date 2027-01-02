@@ -30,7 +30,7 @@ En vez de una presentación con diapositivas, hice una web en la que cada secci�
 :::cifras
 15 | preguntas
 20 s | para cada una
-975 | puntos como mucho por acierto
+1.000 | puntos como mucho por acierto
 :::
 
 Después jugué contra una IA y perdí. Lo cuento en [Perdí contra una IA en mi propio quiz](/por-mi-cuenta/perdi-contra-una-ia-en-mi-propio-quiz/).

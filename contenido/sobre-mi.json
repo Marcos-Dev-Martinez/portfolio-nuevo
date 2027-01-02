@@ -2,7 +2,7 @@
   "parrafos": [
     "Soy Marcos Martínez, desarrollador web de Valencia. También hago apps para iPhone y juegos con IA. Empecé con las webs por mi cuenta y ahora estudio Sistemas Microinformáticos y Redes para entender lo que hay debajo: los equipos, los sistemas y la red.",
     "En el ciclo monto equipos, crimpo cables, configuro redes en Packet Tracer y hago consultas en SQL. Lo de buscar averías viene de antes: con 14 años arreglé un PC de clase que no daba imagen. Era un módulo de memoria sucio.",
-    "Me gusta entender por qué funcionan las cosas, aprendo rápido y no me importa empezar por lo más sencillo."
+    "Me gusta entender por qué funcionan las cosas, aprendo rápido y no me importa empezar por lo más sencillo. Mi meta es ser DevOps."
   ],
   "datos": [
     ["Estudio", "1.º de SMR en el IES Les Alfàbegues, en Bétera (2026-2028)"],
@@ -14,7 +14,7 @@
     ["Redes", ["IPv4 e IPv6", "Subredes y VLSM", "DHCP en router", "Cisco Packet Tracer"]],
     ["Equipos", ["Montaje y diagnóstico", "BIOS y UEFI", "Arranque dual", "Crimpado de cables"]],
     ["Sistemas", ["Windows 11", "Linux (Ubuntu)", "macOS"]],
-    ["Web", ["HTML", "CSS", "JavaScript", "Firebase"]],
+    ["Web", ["HTML", "CSS", "JavaScript", "Firebase", "Cloudflare"]],
     ["Bases de datos", ["SQL", "SQLite", "DBeaver"]],
     ["Programación", ["Python (fundamentos)"]],
     ["Herramientas", ["Git y GitHub", "VS Code", "Office 365", "draw.io"]],

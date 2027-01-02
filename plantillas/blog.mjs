@@ -108,11 +108,11 @@ ${sig ? `<a class="siguiente" href="${sig.ruta}" data-linea="${sig.tema.linea}">
     : `<a class="siguiente" href="/#red" data-linea="webs"><span class="ancho"><span><span class="siguiente-aviso">Mis proyectos</span> <span class="siguiente-nombre">Volver a la red</span></span>${flecha}</span></a>`}`;
 
   return pagina(w, {
-    ruta: c.ruta, titulo: c.buscador || c.titulo, tituloCompartir: c.titulo, descripcion: c.descripcion, clase: 'capitulo', cuerpo, noindex: !!c.borrador, tipoOg: 'article',
+    ruta: c.ruta, titulo: c.buscador || c.titulo, tituloCompartir: c.titulo, descripcion: c.descripcion, clase: 'capitulo', cuerpo, og: c.og, noindex: !!c.borrador, tipoOg: 'article',
     jsonld: url && {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'BlogPosting', headline: c.titulo, description: c.descripcion, url: url + c.ruta, mainEntityOfPage: url + c.ruta, image: url + w.og, inLanguage: 'es', datePublished: c.fecha, dateModified: c.cambiado || c.fecha, articleSection: c.tema.nombre, author: autor(w), publisher: autor(w), isPartOf: { '@id': url + SECCION.ruta + '#blog' } },
+        { '@type': 'BlogPosting', headline: c.titulo, description: c.descripcion, url: url + c.ruta, mainEntityOfPage: url + c.ruta, image: url + c.og, inLanguage: 'es', datePublished: c.fecha, dateModified: c.cambiado || c.fecha, articleSection: c.tema.nombre, author: autor(w), publisher: autor(w), isPartOf: { '@id': url + SECCION.ruta + '#blog' } },
         migas(url, [['Inicio', '/'], [SECCION.nombre, SECCION.ruta], [c.titulo, c.ruta]]),
       ],
     },

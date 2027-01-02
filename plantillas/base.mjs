@@ -54,7 +54,7 @@ ${inicio ? `<p class="disponible">${esc(a.disponible)}</p>` : `<a class="marca" 
 <ul>
 <li><a href="${casa}#red">Proyectos</a></li>
 <li><a href="${casa}#sobre-mi">Sobre mí</a></li>
-<li><a href="${casa}#generadores">Generadores</a></li>
+<li><a href="/generadores/"${ruta === '/generadores/' ? ' aria-current="page"' : ruta.startsWith('/generadores/') ? ' aria-current="true"' : ''}>Generadores</a></li>
 ${w.capitulos.length ? `<li><a href="${SECCION.ruta}"${ruta === SECCION.ruta ? ' aria-current="page"' : ruta.startsWith(SECCION.ruta) ? ' aria-current="true"' : ''}>${SECCION.nombre}</a></li>` : ''}
 <li><a href="${casa}#formacion">Formación</a></li>
 <li><a href="${casa}#contacto">Contacto</a></li>

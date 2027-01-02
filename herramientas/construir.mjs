@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import { leerContenido } from './contenido.mjs';
 import { calcularMapa } from './mapa.mjs';
 import { prepararImagenes, etiquetaImg } from './imagenes.mjs';
+import { prepararLetras, imagenCapitulo } from './compartir.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const final = join(raiz, 'dist');
@@ -136,6 +137,14 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
     icons: [['icono-192.png', 192], ['icono-512.png', 512], ['icono-android.png', 512, 'maskable']].map(([f, t, purpose = 'any']) => ({ src: '/' + f, sizes: `${t}x${t}`, type: 'image/png', purpose })),
   }));
   await sharp(Buffer.from(pintar('compartir.svg'))).png({ palette: true }).toFile(join(dist, 'compartir.png'));
+  // Cada capítulo lleva la suya, con su título y el color de su tema
+  const letras = prepararLetras(raiz);
+  for (const c of capitulos) {
+    c.og = conHuella(`capitulo-${c.slug}.png`, await imagenCapitulo(letras, {
+      titulo: c.titulo, rotulo: `${SECCION.nombre} · ${c.tema.nombre}`, firma: ajustes.nombre,
+      fondo: color(c.tema.linea), texto: color('sobre-' + c.tema.linea), noche: color('noche'), sobreNoche: color('sobre-noche'),
+    }));
+  }
   for (const f of readdirSync(join(raiz, 'publico/fuentes')).filter((f) => f.endsWith('.txt'))) cpSync(join(raiz, 'publico/fuentes', f), join(dist, 'licencias', f));
   cpSync(join(raiz, 'publico/cv/cv-marcos-martinez.pdf'), join(dist, 'cv-marcos-martinez.pdf'));
   cpSync(join(raiz, 'publico/logos/LICENCIA.txt'), join(dist, 'licencias/LICENCIA-Bootstrap-Icons.txt'));
@@ -217,8 +226,10 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
 /cv-marcos-martinez.pdf
   X-Robots-Tag: noindex
 ${ajustes.url ? listaResueltos.map((r) => `\n${r.pdf}\n  Link: <${ajustes.url}${r.ruta}>; rel="canonical"\n`).join('') : ''}`);
-  // Direcciones de la web antigua, para que no se rompa ningún enlace
-  escribir('_redirects', `/aviso-legal.html /aviso-legal/ 301
+  // /cv, una dirección corta para el currículum, y las de la web antigua, para que no se rompa ningún enlace
+  escribir('_redirects', `/cv /cv-marcos-martinez.pdf 302
+/cv/ /cv-marcos-martinez.pdf 302
+/aviso-legal.html /aviso-legal/ 301
 /politica-privacidad.html /privacidad/ 301
 /politica-privacidad /privacidad/ 301
 /politica-cookies.html /cookies/ 301

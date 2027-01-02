@@ -21,7 +21,7 @@ Su puerto en el mapa, su página, el índice, las fotos para móvil, la imagen p
 2. Rellena los datos y el texto. Con `npm run dev` lo ves aunque sea un borrador.
 3. Borra la línea `borrador: sí`, y haz commit y push.
 
-Van por fecha y el número sale solo. Mientras no haya ninguno publicado, la sección no aparece por ningún lado: ni el menú, ni la portada, ni Google. Un hueco `[Marcos: …]` se ve en el borrador, pero no deja publicar el capítulo hasta que lo escribas.
+Van por fecha y el número sale solo, igual que la imagen que se ve al compartirlo: lleva el título y el color del tema (`herramientas/compartir.mjs`). Mientras no haya ninguno publicado, la sección no aparece por ningún lado: ni el menú, ni la portada, ni Google. Un hueco `[Marcos: …]` se ve en el borrador, pero no deja publicar el capítulo hasta que lo escribas.
 
 **Cambiar otras cosas**
 
@@ -39,7 +39,7 @@ Van por fecha y el número sale solo. Mientras no haya ninguno publicado, la sec
 | El nombre de la sección | `SECCION`, en `plantillas/blog.mjs` |
 | Los certificados | `contenido/formacion.json` |
 | «Sobre mí»: textos, idiomas y conocimientos | `contenido/sobre-mi.json` |
-| El CV que se descarga (sin teléfono, que la web es pública) | `publico/cv/cv-marcos-martinez.pdf`: se cambia el archivo por otro con el mismo nombre |
+| El CV que se descarga (sin teléfono, que la web es pública) | `publico/cv/cv-marcos-martinez.pdf`: se cambia el archivo por otro con el mismo nombre. También se abre en `marcosmartinezdev.com/cv` |
 | Los cables del mapa y sus nombres | `contenido/lineas.json` |
 | Los textos de la portada | `plantillas/inicio.mjs` |
 | Aviso legal, privacidad y cookies | `plantillas/legales.mjs` |

@@ -6,7 +6,7 @@ tipo: Proyecto de clase, en inglés
 fecha: 2026
 con: HTML, CSS, JavaScript, Firebase
 imagen: flavourvr.webp
-alt: Sección de FlavourVR con lo que incluye cada tour, con fotos de pizza, sushi y tacos
+alt: Portada de FlavourVR, con una mujer que lleva gafas de realidad virtual y estira las manos
 web: https://sinfiltro-c6b94.web.app
 boton: Ver web
 codigo: https://github.com/Marcos-Dev-Martinez/flavourvr

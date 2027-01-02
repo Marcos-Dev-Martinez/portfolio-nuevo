@@ -79,15 +79,12 @@ const elegirCable = (id) => {
 };
 for (const p of pestanas) p.addEventListener('click', () => elegirCable(p.dataset.ver));
 
-// «Generadores», en el menú, lleva al mapa con ese cable ya elegido
+// Un enlace a /#generadores abre el mapa con ese cable ya elegido
 function irAlCable() {
   if (location.hash !== '#generadores') return;
   if (elegido.closest('.linea').id !== 'generadores') elegirCable('generadores');
   (ancho.matches ? red : red.querySelector('.pestanas')).scrollIntoView();
 }
-document.addEventListener('click', (e) => {
-  if (e.target.closest('a[href="#generadores"]')) setTimeout(irAlCable);
-});
 
 // Al ensanchar o girar la pantalla, la pestaña sigue al puerto elegido
 function alCambiar() {
