@@ -8,27 +8,29 @@
   --esquema: light;        /* light o dark: cómo pinta el navegador barras y campos */
 
   /* Base */
-  --fondo: #FFFFFF;
-  --panel: #FFEADD;        /* secciones suaves y etiquetas */
-  --tinta: #000000;        /* textos y bordes */
-  --suave: #4D4D4D;        /* textos secundarios */
-  --raya: #C7C7C7;         /* líneas finas */
+  --fondo: #FBF5EC;
+  --panel: #F2E3CC;        /* secciones suaves y etiquetas */
+  --tinta: #17130F;        /* textos y bordes */
+  --suave: #574E46;        /* textos secundarios */
+  --raya: #CDBFAA;         /* líneas finas */
+  --campo: #FFFFFF;        /* casillas del formulario */
   --bien: #00743A;         /* aciertos y fallos en los generadores */
   --mal: #C4141A;
 
   /* Color principal: botones, contacto, zonas grandes */
-  --principal: #0774CA;
-  --sobre-principal: #FFFFFF;
-  --resalte: #0766B1;      /* el principal cuando es texto sobre el fondo */
+  --principal: #D71A22;
+  --sobre-principal: #FBF5EC;
+  --resalte: #A80F17;      /* el principal cuando es texto sobre el fondo */
 
   /* Zonas oscuras */
-  --noche: #101114;
-  --sobre-noche: #FFFFFF;
+  --noche: #17130F;
+  --sobre-noche: #FBF5EC;
+  --resalte-noche: #FF6166; /* el principal cuando es texto sobre la noche */
 
-  /* Un color por cable: cambia uno y cambian su cable, sus puertos,
-     su ficha y sus páginas. El segundo es el del texto que va encima. */
-  --webs: #FF8030;         --sobre-webs: #000000;
-  --ia: #3694DD;           --sobre-ia: #000000;
-  --generadores: #0774CA;  --sobre-generadores: #FFFFFF;
-  --formacion: #17120F;    --sobre-formacion: #FFFFFF;
+  /* Un color por grupo de proyectos: cambia uno y cambian sus páginas.
+     El segundo es el del texto que va encima. */
+  --webs: #D71A22;         --sobre-webs: #FBF5EC;
+  --ia: #7A1016;           --sobre-ia: #FBF5EC;
+  --generadores: #86663F;  --sobre-generadores: #FBF5EC;
+  --formacion: #17130F;    --sobre-formacion: #FBF5EC;
 }

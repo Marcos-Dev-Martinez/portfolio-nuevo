@@ -248,7 +248,7 @@ function newProblem(){
       F.className = 'fields wide';
       F.innerHTML = field('a1', `Prefijo de la subred /${s.M} (forma corta o completa)`, 'Ej.: 2001:ACAD:1234:1A::');
       const hidden = s.given.slice();
-      $('#strip').innerHTML = stripHTML(hidden, subCls(s.L, s.M), 'Las cifras naranjas son las que tienes que calcular:').replace(/<div class="n s">[0-9A-F]<\/div>/g, '<div class="n s">?</div>') + subLegend(s.L, s.M);
+      $('#strip').innerHTML = stripHTML(hidden, subCls(s.L, s.M), 'Las cifras rojas son las que tienes que calcular:').replace(/<div class="n s">[0-9A-F]<\/div>/g, '<div class="n s">?</div>') + subLegend(s.L, s.M);
     }
   }
   F.querySelectorAll('input').forEach(i => {
@@ -320,7 +320,7 @@ function gradeNth(ans, s){
   if (u === s.g3base + s.N * step) items.push(`Te has pasado en una: la 1.ª subred es la 0, así que la ${fmt(s.N)}.ª es la ${fmt(k)}.`);
   else if (parseInt(String(k), 16) * step + s.g3base === u && k >= 10) items.push(`Has puesto ${k} tal cual, en decimal. Hay que pasarlo a hexadecimal: ${k} = ${HX(k)}.`);
   else if ((s.v === '48-52' || s.v === '52-56') && u === s.g3base + k) items.push(`Con /${s.M}, el número va en la cifra ${s.M/4} de la dirección (la ${s.v === '48-52' ? '1.ª' : '2.ª'} del 4.º grupo), no al final.`);
-  else items.push(`El 4.º grupo no es correcto. Resta 1 a ${fmt(s.N)}, pásalo a hexadecimal y colócalo en las cifras naranjas.`);
+  else items.push(`El 4.º grupo no es correcto. Resta 1 a ${fmt(s.N)}, pásalo a hexadecimal y colócalo en las cifras rojas.`);
   return {ok:false, title:'Casi: falla el 4.º grupo.', items};
 }
 
@@ -357,7 +357,7 @@ function hint(){
   if (mode === 'tipo') msg = `Fíjate solo en el 1.er grupo: <code>${H4(cur.g[0])}</code>. En binario: <code>${bin16(cur.g[0])}</code>. Compáralo con los rangos de la chuleta.`;
   if (mode === 'sub'){
     if (cur.ask === 'count') msg = hintStep === 1 ? `Bits de subred = ${cur.M} − ${cur.L}.` : `Son ${cur.bits} bits: 2 elevado a ${cur.bits}. Cada cifra hexadecimal son 4 bits y multiplica por 16.`;
-    else { const k = cur.N - 1; msg = hintStep === 1 ? `La 1.ª subred es la 0, así que la ${fmt(cur.N)}.ª es la número ${fmt(k)}. Pásalo a hexadecimal.` : `${fmt(k)} en hexadecimal es <code>${HX(k)}</code>. Ahora colócalo en las cifras naranjas${cur.v === '48-52' || cur.v === '52-56' ? ' (una sola cifra)' : ', rellenando con ceros a la izquierda'}.`; }
+    else { const k = cur.N - 1; msg = hintStep === 1 ? `La 1.ª subred es la 0, así que la ${fmt(cur.N)}.ª es la número ${fmt(k)}. Pásalo a hexadecimal.` : `${fmt(k)} en hexadecimal es <code>${HX(k)}</code>. Ahora colócalo en las cifras rojas${cur.v === '48-52' || cur.v === '52-56' ? ' (una sola cifra)' : ', rellenando con ceros a la izquierda'}.`; }
   }
   feedback(false, 'Pista ' + hintStep, [msg]);
   $('#fb').className = 'fb';
@@ -401,16 +401,16 @@ function showSolution(reveal = true){
     if (cur.ask === 'count'){
       rows = [['Prefijo que te dan', '/' + cur.L], ['Prefijo de las subredes', '/' + cur.M], ['Bits de subred', `${cur.M} − ${cur.L} = ${cur.bits}`], ['Cifras hexadecimales (nibbles)', String(cur.bits/4)], ['Subredes', `2^${cur.bits} = ${fmt(cur.n)}`]];
       steps = [`Bits de subred: ${cur.M} − ${cur.L} = ${cur.bits}.`, `Subredes: 2^${cur.bits} = ${fmt(cur.n)}.`, `Atajo: son ${cur.bits/4} cifras hexadecimales y cada una da 16 opciones: ${Array(cur.bits/4).fill('16').join(' × ')} = ${fmt(cur.n)}.`];
-      ST.innerHTML = stripHTML(cur.g, subCls(cur.L, cur.M), 'Las cifras naranjas son las que cambian de una subred a otra:') + subLegend(cur.L, cur.M);
+      ST.innerHTML = stripHTML(cur.g, subCls(cur.L, cur.M), 'Las cifras rojas son las que cambian de una subred a otra:') + subLegend(cur.L, cur.M);
     } else {
       const k = cur.N - 1;
       const sh = short6(cur.ans);
       rows = [['Prefijo que te dan', short6(cur.given) + '/' + cur.L], ['Subred que te piden', `la ${fmt(cur.N)}.ª → número ${fmt(k)}`], [`${fmt(k)} en hexadecimal`, HX(k)], ['Subred (completa)', full6(cur.ans) + '/' + cur.M], ['Subred (corta)', sh + '/' + cur.M]];
       steps = [`La 1.ª subred es la 0, así que la ${fmt(cur.N)}.ª es la ${fmt(k)}.`, hexSteps(k)];
       if (cur.v === '48-52' || cur.v === '52-56') steps.push(`Con /${cur.M}, la subred ocupa una sola cifra: la ${cur.v === '48-52' ? '1.ª' : '2.ª'} del 4.º grupo. Las de detrás quedan a 0.`);
-      else steps.push(`Se escribe en las cifras naranjas del 4.º grupo, con ceros a la izquierda si hace falta: <code>${H4(cur.g3)}</code>.`);
+      else steps.push(`Se escribe en las cifras rojas del 4.º grupo, con ceros a la izquierda si hace falta: <code>${H4(cur.g3)}</code>.`);
       steps.push(`Resultado: <code>${sh}/${cur.M}</code>.`);
-      ST.innerHTML = stripHTML(cur.ans, subCls(cur.L, cur.M), 'La subred, con las cifras de subred en naranja:') + subLegend(cur.L, cur.M);
+      ST.innerHTML = stripHTML(cur.ans, subCls(cur.L, cur.M), 'La subred, con las cifras de subred en rojo:') + subLegend(cur.L, cur.M);
     }
   }
   T.innerHTML = rows.map(r => `<tr><th scope="row">${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('');

@@ -7,7 +7,7 @@ tipo: Generador de ejercicios
 fecha: 2026
 con: HTML, CSS, JavaScript, Claude
 imagen: ipv6.webp
-alt: Generador de IPv6 con las cifras que hay que calcular en naranja dentro de la dirección completa
+alt: Generador de IPv6 con las cifras que hay que calcular en rojo dentro de la dirección completa
 web: /generadores/ipv6/
 boton: Abrir generador
 resumen: Abreviar, expandir, tipos de dirección y subredes.
@@ -30,7 +30,7 @@ Una dirección IPv6 tiene 32 cifras hexadecimales. Hay dos reglas para acortarla
 ## Lo que ayuda a entenderlo
 
 - Los ocho grupos se rellenan mientras escribes, así ves cómo se lee tu respuesta.
-- En las subredes, las cifras que tienes que calcular salen en naranja.
+- En las subredes, las cifras que tienes que calcular salen en rojo.
 - Hay pista, solución explicada y una chuleta con las dos reglas.
 
 ## Quién hizo qué

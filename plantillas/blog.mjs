@@ -21,7 +21,7 @@ function bits(dato) {
   const p = Number(prefijo);
   return `<div class="dibujo dibujo-bits" role="img" aria-label="La dirección ${ip} en 32 interruptores: los ${p} primeros son la red y los ${32 - p} últimos, el equipo">
 ${ip.split('.').map((n, i) => `<div class="fila-bits"><strong>${n}</strong>${Number(n).toString(2).padStart(8, '0').split('').map((d, j) => `<i class="${d === '1' ? 'uno ' : ''}${i * 8 + j < p ? 'de-red' : 'de-equipo'}"></i>`).join('')}</div>`).join('\n')}
-<p><span class="de-red">Blanco: la red</span><span class="de-equipo">Naranja: el equipo</span></p>
+<p><span class="de-red">Blanco: la red</span><span class="de-equipo">Rojo: el equipo</span></p>
 </div>`;
 }
 // «opiniones»: lo más corto del bloque :::opiniones. Solo sale en la portada del

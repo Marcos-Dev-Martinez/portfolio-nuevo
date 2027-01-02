@@ -77,7 +77,7 @@ const luz = (hex) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-const parejas = [['tinta', 'fondo'], ['suave', 'fondo'], ['resalte', 'fondo'], ['tinta', 'panel'], ['suave', 'panel'], ['resalte', 'panel'], ['bien', 'fondo'], ['mal', 'fondo'], ['sobre-principal', 'principal'], ['sobre-noche', 'noche'],
+const parejas = [['tinta', 'fondo'], ['suave', 'fondo'], ['resalte', 'fondo'], ['tinta', 'panel'], ['suave', 'panel'], ['resalte', 'panel'], ['bien', 'fondo'], ['mal', 'fondo'], ['sobre-principal', 'principal'], ['sobre-noche', 'noche'], ['resalte-noche', 'noche'],
   ...['webs', 'ia', 'generadores', 'formacion'].map((l) => ['sobre-' + l, l])];
 for (const [texto, fondo] of parejas) {
   if (!color[texto] || !color[fondo]) { errores.push(`colores.css: falta --${color[texto] ? fondo : texto}, o no tiene el formato #RRGGBB`); continue; }

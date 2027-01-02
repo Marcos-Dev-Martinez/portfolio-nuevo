@@ -204,15 +204,15 @@ ol.steps { list-style: decimal; }
 .terminal { border-radius: .9rem; background: var(--noche); color: var(--sobre-noche); padding: clamp(1rem, 2.4vw, 1.4rem); }
 .gen .terminal h2 { margin: 0; font-size: 2.2rem; }
 .tcab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; padding-bottom: .7rem; border-bottom: 3px solid var(--c); }
-.gen .terminal :focus-visible { outline-color: var(--webs); }
+.gen .terminal :focus-visible { outline-color: var(--resalte-noche); }
 .log { height: 21rem; overflow: auto; padding-block: .8rem; font: 400 1rem/1.45 ui-monospace, Consolas, Menlo, monospace; overscroll-behavior: contain; }
 .log > div { margin-bottom: .9rem; }
-.log b { color: var(--webs); }
+.log b { color: var(--resalte-noche); }
 .log pre { padding: 0; overflow: visible; background: none; font-size: .94rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .log .ancho-fijo { white-space: pre; overflow-wrap: normal; }
 .log .saludo { margin-bottom: .9rem; font: 400 1.0625rem/1.5 Overpass, 'Trebuchet MS', sans-serif; }
 .orden { display: flex; align-items: center; gap: .6rem; }
-.orden b { font: 700 1rem/1 ui-monospace, Consolas, Menlo, monospace; color: var(--webs); }
+.orden b { font: 700 1rem/1 ui-monospace, Consolas, Menlo, monospace; color: var(--resalte-noche); }
 .gen .orden input { flex: 1; min-width: 0; border-color: var(--sobre-noche); background: var(--noche); color: var(--sobre-noche); font: 1rem/1.4 ui-monospace, Consolas, Menlo, monospace; }
 .orden .boton { min-height: 3rem; padding-inline: 1.1rem; }
 .rapidos { margin-top: .9rem; }

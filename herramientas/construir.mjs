@@ -6,13 +6,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { leerContenido } from './contenido.mjs';
-import { calcularMapa } from './mapa.mjs';
 import { prepararImagenes, etiquetaImg } from './imagenes.mjs';
-import { prepararLetras, imagenCapitulo } from './compartir.mjs';
+import { prepararLetras, imagenCapitulo, imagenPortada } from './compartir.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const final = join(raiz, 'dist');
 const dist = join(raiz, 'node_modules/.cache/dist'); // se monta aquí y al terminar se pasa a dist/
+// Los dibujos en 3D de la portada
+const FORMAS = ['formas/codigo.webp', 'formas/llaves.webp', 'formas/bola.webp'];
 const leer = (...r) => readFileSync(join(raiz, ...r), 'utf8');
 // De los SVG se usa solo el dibujo: los metadatos pesan más que el icono
 const leerSvg = (...r) => leer(...r).replace(/<\?xml[^>]*>|<metadata[\s\S]*?<\/metadata>/g, '').trim();
@@ -90,31 +91,20 @@ export async function construir() {
     return '/' + u;
   };
 
-  // Puertos de cada línea
   for (const c of formacion) {
     if (c.caduca) c.caducaTexto = new Date(c.caduca + 'T12:00:00Z').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
   }
-  for (const l of lineas) {
-    l.puertos = l.centro
-      ? formacion.map((c, i) => ({ id: 'c-' + i, nombre: c.nombre, href: '#formacion', curso: c }))
-      : l.proyectos.map((p) => ({ id: 'p-' + p.slug, nombre: p.corto, href: `/proyectos/${p.slug}/`, proyecto: p }));
-  }
-  const mapa = calcularMapa(lineas);
-  const pct = (n, t) => +((n / t) * 100).toFixed(3) + '%';
-  const cssMapa = `@media (min-width:1180px){.mapa{aspect-ratio:${mapa.ancho}/${mapa.alto}}.switch,.tablero>.ficha{top:${pct(mapa.yCentro, mapa.alto)};width:${pct(mapa.pantalla.ancho, mapa.ancho)};height:${pct(mapa.pantalla.alto, mapa.alto)}}
-${mapa.puertos.map((p) => `.${p.id}{left:${pct(p.x, mapa.ancho)};top:${pct(p.y, mapa.alto)}}${p.junto ? `.${p.id}.${p.id}{width:${p.junto}%;margin-left:-${p.junto / 2}%}` : ''}`).join('')}
-${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === 'der' ? 'right' : 'left'}:2.8%}`).join('')}}`;
 
   // Fotos
   const enTexto = [...proyectos, ...capitulos].flatMap((p) => [...p.cuerpo.matchAll(/^:::imagen\s+(\S+)|^([\w-]+\.(?:webp|png|jpe?g))\s*\|/gm)].map((m) => m[1] || m[2]));
-  const fotos = await prepararImagenes(raiz, dist, [...(ajustes.foto ? [ajustes.foto] : []), ...proyectos.filter((p) => p.imagen).map((p) => 'proyectos/' + p.imagen), ...enTexto.map((f) => 'proyectos/' + f)]);
+  const fotos = await prepararImagenes(raiz, dist, [...(ajustes.foto ? [ajustes.foto] : []), ...FORMAS, ...proyectos.filter((p) => p.imagen).map((p) => 'proyectos/' + p.imagen), ...enTexto.map((f) => 'proyectos/' + f)]);
   const img = etiquetaImg(fotos);
 
   // Tipografías, estilos y guiones
   const fuentes = { titulos: conHuella('saira-condensed-800.woff2', readFileSync(join(raiz, 'publico/fuentes/saira-condensed-800.woff2'))), texto: conHuella('overpass-variable.woff2', readFileSync(join(raiz, 'publico/fuentes/overpass-variable.woff2'))) };
   const colores = leer('publico/css/colores.css');
   const encoger = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n{2,}/g, '\n');
-  const estilos = encoger([colores, ...['base', 'inicio', 'proyecto', 'blog'].map((n) => leer(`publico/css/${n}.css`)), cssMapa].join('\n')
+  const estilos = encoger([colores, ...['base', 'inicio', 'proyecto', 'blog'].map((n) => leer(`publico/css/${n}.css`))].join('\n')
     .replace('FUENTE_TITULOS', fuentes.titulos).replace('FUENTE_TEXTO', fuentes.texto));
   const js = {};
   for (const f of readdirSync(join(raiz, 'publico/js'))) js[f.replace('.js', '')] = conHuella(f, leer('publico/js', f));
@@ -136,9 +126,12 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
     background_color: color('fondo'), theme_color: color('fondo'),
     icons: [['icono-192.png', 192], ['icono-512.png', 512], ['icono-android.png', 512, 'maskable']].map(([f, t, purpose = 'any']) => ({ src: '/' + f, sizes: `${t}x${t}`, type: 'image/png', purpose })),
   }));
-  await sharp(Buffer.from(pintar('compartir.svg'))).png({ palette: true }).toFile(join(dist, 'compartir.png'));
-  // Cada capítulo lleva la suya, con su título y el color de su tema
+  // La imagen que sale al compartir la web
   const letras = prepararLetras(raiz);
+  writeFileSync(join(dist, 'compartir.png'), await imagenPortada(letras, {
+    forma: readFileSync(join(raiz, 'imagenes/formas/codigo.webp')), fondo: color('fondo'), texto: color('tinta'),
+  }));
+  // Cada capítulo lleva la suya, con su título y el color de su tema
   for (const c of capitulos) {
     c.og = conHuella(`capitulo-${c.slug}.png`, await imagenCapitulo(letras, {
       titulo: c.titulo, rotulo: `${SECCION.nombre} · ${c.tema.nombre}`, firma: ajustes.nombre,
@@ -151,7 +144,7 @@ ${mapa.rotulos.map((r) => `.${r.clase}{top:${pct(r.y, mapa.alto)};${r.lado === '
   cpSync(join(raiz, 'publico/librerias/LICENCIA-sql.js.txt'), join(dist, 'licencias/LICENCIA-sql.js.txt'));
 
   const w = {
-    ajustes, lineas, formacion, proyectos, generadores, capitulos, sobre, mapa, img, js, fuentes,
+    ajustes, lineas, formacion, proyectos, generadores, capitulos, sobre, img, js, fuentes,
     css: conHuella('web.css', estilos),
     cssGeneradores: conHuella('generadores.css', encoger(leer('publico/css/generadores.css'))),
     sqlite: conHuella('sqlite.js', readFileSync(join(raiz, 'publico/librerias/sql-asm.js'))),

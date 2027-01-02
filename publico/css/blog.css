@@ -33,7 +33,7 @@
 .fila-bits .uno { align-items: flex-start; }
 .fila-bits .de-equipo::before { background: var(--webs); }
 .dibujo-bits p { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; font-weight: 600; }
-.dibujo-bits p .de-equipo { color: var(--webs); }
+.dibujo-bits p .de-equipo { color: var(--resalte-noche); }
 .dibujo-opiniones { display: grid; gap: 1.1rem; }
 .dibujo-opiniones span { display: block; font-weight: 600; }
 .dibujo-opiniones strong { display: block; font-size: clamp(2.2rem, 4vw, 3rem); }

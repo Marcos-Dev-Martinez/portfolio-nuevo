@@ -14,7 +14,6 @@ export function pagina(w, { ruta, titulo, tituloCompartir = titulo, descripcion,
   const abs = (r) => (a.url ? a.url + r : r);
   const tituloFinal = inicio ? `${a.nombre} | ${a.tituloGoogle}` : `${titulo} | ${a.nombre}`;
   const oculta = noindex || !a.url;
-  const casa = inicio ? '' : '/';
   const js = [...guiones, ...(a.googleAnalytics ? ['medicion'] : [])];
 
   return `<!doctype html>
@@ -48,20 +47,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <body class="${clase}">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 ${a.googleAnalytics ? aviso() : ''}
-<header class="cabecera ancho" id="arriba">
-${inicio ? `<p class="disponible">${esc(a.disponible)}</p>` : `<a class="marca" href="/">${esc(a.nombre)}</a>`}
-<nav aria-label="Principal">
-<ul>
-<li><a href="${casa}#red">Proyectos</a></li>
-<li><a href="${casa}#sobre-mi">Sobre mí</a></li>
-<li><a href="/generadores/"${ruta === '/generadores/' ? ' aria-current="page"' : ruta.startsWith('/generadores/') ? ' aria-current="true"' : ''}>Generadores</a></li>
-${w.capitulos.length ? `<li><a href="${SECCION.ruta}"${ruta === SECCION.ruta ? ' aria-current="page"' : ruta.startsWith(SECCION.ruta) ? ' aria-current="true"' : ''}>${SECCION.nombre}</a></li>` : ''}
-<li><a href="${casa}#formacion">Formación</a></li>
-<li><a href="${casa}#contacto">Contacto</a></li>
-</ul>
-</nav>
-<ul class="cabecera-redes">${redes(w).filter((r) => r.id !== 'correo').map((r) => icono(w, r)).join('')}</ul>
-</header>
+${inicio ? cabeceraInicio(w) : cabecera(w, ruta)}
 <main id="contenido" tabindex="-1">
 ${cuerpo}
 </main>
@@ -70,6 +56,36 @@ ${pie(w, inicio)}
 </html>
 `.replace(/\n{2,}/g, '\n');
 }
+
+const redesArriba = (w) => `<ul class="cabecera-redes">${redes(w).filter((r) => r.id !== 'correo').map((r) => icono(w, r)).join('')}</ul>`;
+
+const cabecera = (w, ruta) => `<header class="cabecera ancho" id="arriba">
+<a class="marca" href="/">${esc(w.ajustes.nombre)}</a>
+<nav aria-label="Principal">
+<ul>
+<li><a href="/#red">Proyectos</a></li>
+<li><a href="/#sobre-mi">Sobre mí</a></li>
+<li><a href="/generadores/"${ruta === '/generadores/' ? ' aria-current="page"' : ruta.startsWith('/generadores/') ? ' aria-current="true"' : ''}>Generadores</a></li>
+${w.capitulos.length ? `<li><a href="${SECCION.ruta}"${ruta === SECCION.ruta ? ' aria-current="page"' : ruta.startsWith(SECCION.ruta) ? ' aria-current="true"' : ''}>${SECCION.nombre}</a></li>` : ''}
+<li><a href="/#formacion">Formación</a></li>
+<li><a href="/#contacto">Contacto</a></li>
+</ul>
+</nav>
+${redesArriba(w)}
+</header>`;
+
+// La de la portada es más corta: tres apartados, las redes y el botón
+const cabeceraInicio = (w) => `<header class="cabecera ancho" id="arriba">
+<nav aria-label="Principal">
+<ul>
+<li><a href="#red">Proyectos</a></li>
+<li><a href="#sobre-mi">Sobre mí</a></li>
+<li><a href="#formacion">Formación</a></li>
+</ul>
+</nav>
+${redesArriba(w)}
+<a class="boton" href="#contacto">Pide tu web</a>
+</header>`;
 
 const aviso = () => `<section class="cookies" id="cookies" aria-label="Aviso de cookies" hidden>
 <p><strong>¿Cuento tu visita?</strong> Uso las cookies de Google Analytics para saber qué se mira más. Si dices que no, no se cargan y la web funciona igual. <a href="/cookies/">Política de cookies</a></p>
@@ -89,7 +105,7 @@ export const redes = (w) => [
 
 const icono = (w, r) => `<li><a href="${esc(r.url)}"${r.id === 'correo' ? ' data-evento="correo"' : ' target="_blank" rel="noopener me" data-evento="red"'}>${w.logos[r.id]}<span class="oculto">${r.id === 'correo' ? 'Escribirme a ' + esc(r.detalle) : esc(r.nombre) + ' (se abre en otra pestaña)'}</span></a></li>`;
 
-// El pie es un panel de parcheo: un puerto encendido por proyecto
+// En las páginas de dentro, el pie empieza con un panel de parcheo: un puerto encendido por proyecto
 function pie(w, inicio) {
   const a = w.ajustes;
   const n = w.proyectos.length;
@@ -98,12 +114,12 @@ function pie(w, inicio) {
   const lista = (titulo, enlaces) => `<div><h2>${titulo}</h2><ul>${enlaces.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>`;
   return `<footer class="pie">
 <div class="ancho">
-<div class="parcheo" aria-hidden="true">${Array.from({ length: puertos }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</div>
+${inicio ? '' : `<div class="parcheo" aria-hidden="true">${Array.from({ length: puertos }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</div>
 <p class="parcheo-texto">${n} proyectos conectados y ${puertos - n} puertos libres para los que vengan.</p>
-<div class="pie-cuerpo">
+`}<div class="pie-cuerpo">
 <div class="pie-marca">
 <p class="marca"><a href="${inicio ? '#arriba' : '/'}">${esc(a.nombre)}</a></p>
-<p>Hago webs, apps y juegos, y estudio Sistemas y Redes en Valencia. Abierto a prácticas y a colaboraciones.</p>
+<p>Hago páginas web y estudio Sistemas y Redes en Valencia. Cuéntame qué necesitas.</p>
 <ul class="pie-redes">${redes(w).map((r) => icono(w, r)).join('')}</ul>
 </div>
 <nav class="pie-enlaces" aria-label="Pie de página">

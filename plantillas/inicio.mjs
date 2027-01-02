@@ -1,33 +1,25 @@
 import { esc } from '../herramientas/markdown.mjs';
-import { pagina, enlaceFuera, fuera, redes } from './base.mjs';
+import { pagina, enlaceFuera, flecha, fuera, redes } from './base.mjs';
 import { listaCapitulos, SECCION } from './blog.mjs';
 
-// La ficha que sale al pulsar un puerto: en el ordenador, en la pantalla del
-// switch, así que tiene que ser corta. Se escribe una por puerto dentro de un
-// <template>: el navegador no carga sus fotos hasta que se elige.
-const sinFoto = (nombre) => `<div class="pantalla sin-foto" aria-hidden="true"><span>${esc(nombre)}</span></div>`;
+const PASOS = [
+  ['Me cuentas tu idea', 'Qué necesitas y para cuándo.'],
+  ['Te enseño el diseño', 'Lo ves antes de que la programe.'],
+  ['La programo', 'Y la pruebas en tu móvil.'],
+  ['La publicamos', 'Con tu dominio y sus páginas legales.'],
+];
 
-const fichaProyecto = (w, p, eager) => `<div class="ficha-cuerpo ancho">
-${p.imagen ? `<div class="pantalla">${w.img(p.imagen, p.alt, '(min-width: 1180px) 262px, (min-width: 720px) 58vw, 92vw', { eager })}</div>` : sinFoto(p.abrir ? p.abrir.map((x) => x.nombre).join(' ') : p.titulo)}
+// Cada proyecto del carrusel. Toda la ficha lleva a su página, y el botón, a la web.
+// /#generadores, un enlace de la portada anterior, abre el carrusel por el primero de ellos
+const ficha = (w, p, i) => `<li${p.linea === 'generadores' && w.proyectos[i - 1]?.linea !== 'generadores' ? ' id="generadores"' : ''}>
+${p.imagen ? w.img(p.imagen, p.alt, '(min-width: 600px) 480px, 84vw') : `<div class="sin-foto" aria-hidden="true">${esc(p.abrir.map((x) => x.nombre).join(' '))}</div>`}
 <div class="ficha-texto">
-<p class="ficha-tipo">${esc(p.tipo)}${p.linea === 'webs' ? '' : ', hecho con IA'}</p>
-<h2>${esc(p.titulo)}</h2>
-<p class="ficha-resumen">${esc(p.resumen)}</p>
-<p class="botones"><a class="boton claro" href="/proyectos/${p.slug}/">Ver cómo es<span class="oculto"> ${esc(p.titulo)}</span></a>${p.web ? enlaceFuera(p.web, p.boton, 'boton hueco') : p.codigo ? enlaceFuera(p.codigo, 'Ver código', 'boton hueco') : ''}${(p.abrir || []).map((x) => enlaceFuera(x.url, x.nombre, 'boton hueco')).join('')}</p>
+<p class="ficha-tipo">${esc(p.tipo)}</p>
+<h3><a href="/proyectos/${p.slug}/">${esc(p.titulo)}</a></h3>
+<p>${esc(p.resumen)}</p>
+<p class="ficha-enlaces"><span aria-hidden="true">Ver cómo es</span>${p.web ? enlaceFuera(p.web, p.boton, '', p.titulo) : ''}</p>
 </div>
-</div>`;
-
-const fichaCurso = (c) => `<div class="ficha-cuerpo ancho">
-${sinFoto(c.nombre)}
-<div class="ficha-texto">
-<p class="ficha-tipo">${esc(c.centro)}</p>
-<h2>${esc(c.nombre)}</h2>
-<p class="ficha-resumen">${esc(c.detalle)} ${esc(c.fecha)}${/\.$/.test(c.fecha) ? '' : '.'}${c.caducaTexto ? ` Válido hasta el ${c.caducaTexto}.` : ''}</p>
-<p class="botones"><a class="boton claro" href="#formacion">Toda la formación</a>${c.enlace ? enlaceFuera(c.enlace, 'Certificado', 'boton hueco') : ''}</p>
-</div>
-</div>`;
-
-const conector = '<span class="jack" aria-hidden="true"></span>';
+</li>`;
 
 // Quién soy, escrito para los buscadores y las IA. Sale todo de contenido/ y de
 // ajustes.js, así que siempre dice lo mismo que la página.
@@ -50,43 +42,37 @@ function persona({ ajustes: a, sobre, formacion, foto, fechaIso }) {
 }
 
 export function inicio(w) {
-  const { ajustes: a, lineas, mapa, formacion } = w;
-  const destacado = w.proyectos.find((p) => p.slug === a.destacado) || w.proyectos[0];
-  const camino = Object.fromEntries(mapa.puertos.map((p) => [p.id, p.camino]));
-  const ficha = (p) => (p.curso ? fichaCurso(p.curso) : fichaProyecto(w, p.proyecto));
+  const { ajustes: a, formacion } = w;
+  // Los dibujos en 3D están en imagenes/formas/
+  const forma = (nombre, sizes, opciones) => w.img(`formas/${nombre}.webp`, '', sizes, opciones);
 
-  const grupos = lineas.map((l) => `<div class="linea"${l.id === 'generadores' ? ' id="generadores"' : ''} data-linea="${l.id}"${l.id === destacado.linea ? ' data-activa' : ''}>
-<h3 class="rotulo r-${l.id}">${esc(l.nombre)}</h3>
-<ul>
-${l.puertos.map((p) => `<li class="${p.id}" data-camino="${camino[p.id]}"><a class="puerto" href="${p.href}" data-id="${p.id}"${p.id === 'p-' + destacado.slug ? ' data-elegido' : ''}>${conector}<span class="puerto-nombre">${esc(p.nombre)}</span></a><template>${ficha(p)}</template></li>`).join('\n')}
-</ul>
-</div>`).join('\n');
-
-  const bits = [0, 1, 2, 3].map((o) => `<span class="octeto">${Array.from({ length: 8 }, (_, b) => `<span class="bit${o * 8 + b < 26 ? ' red' : ''}" data-bit="${o * 8 + b + 1}"></span>`).join('')}</span>`).join('');
-
-  const cuerpo = `<section class="saludo ancho">
-<h1>${esc(a.nombre)}</h1>
-<p>Este es mi portfolio. Soy desarrollador web, estudio Sistemas y Redes (SMR) en Valencia y busco prácticas. <a href="#contacto">Escríbeme</a></p>
+  const cuerpo = `<section class="portada ancho">
+<h1>${a.nombre.split(' ').map((t) => `<span>${esc(t)}</span>`).join(' ')}</h1>
+<div class="objeto">${forma('codigo', '(min-width: 1180px) 520px, (min-width: 761px) 40vw, 290px', { eager: true })}</div>
+<div class="portada-texto">
+<p class="portada-que">Hago páginas web en&nbsp;Valencia</p>
+<p>Diseño tu página, la programo y la publico con tu dominio.</p>
+<p class="botones"><a class="boton" href="#contacto">Pide tu web</a><a class="boton hueco" href="#red">Ver proyectos</a></p>
+</div>
 </section>
 
-<section class="red" id="red" aria-labelledby="red-titulo">
-<h2 class="oculto" id="red-titulo">Proyectos y formación</h2>
-<p class="guia ancho">Esta es mi red. <span class="solo-js">Pulsa un puerto y mira qué hay conectado.</span><span class="sin-js">Entra en un puerto y mira qué hay conectado.</span></p>
-<div class="pestanas ancho" role="group" aria-label="Elige un cable">${lineas.filter((l) => !l.centro).concat(lineas.filter((l) => l.centro)).map((l) => `<button type="button" data-ver="${l.id}" data-linea="${l.id}" aria-pressed="${l.id === destacado.linea}">${esc(l.corto)}</button>`).join('')}</div>
-<div class="tablero">
-<div class="mapa">
-<svg class="cables" viewBox="0 0 ${mapa.ancho} ${mapa.alto}" aria-hidden="true">
-${mapa.cables.map((c) => `<path class="cable" data-linea="${c.linea}" d="${c.d}"/>`).join('')}
-${mapa.cables.map((c) => `<path class="brillo" d="${c.d}"/>`).join('')}
-<g class="paquete"><rect x="-17" y="-11" width="34" height="22" rx="6"/></g>
-</svg>
-<div class="switch"><p><strong>Marcos</strong> Webs, apps y redes. 1.º de SMR</p><span class="leds" aria-hidden="true">${lineas.map((l) => `<i data-linea="${l.id}"></i>`).join('')}</span></div>
-${grupos}
-${mapa.rotulos.filter((r) => r.sigue).map((r) => `<p class="rotulo sigue ${r.clase}" data-linea="${r.linea}" aria-hidden="true">${esc(r.nombre)} (sigue)</p>`).join('\n')}
+<section class="proyectos" id="red">
+<div class="proyectos-titulo ancho">
+<h2 id="proyectos">Proyectos</h2>
+<p class="flechas solo-js"><button type="button" class="pausa" aria-label="Parar el carrusel"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pausa-parar" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="pausa-seguir" d="M6 3l11 7-11 7z"/></svg></button><button type="button" data-mover="-1" aria-label="Proyectos anteriores">${flecha}</button><button type="button" data-mover="1" aria-label="Más proyectos">${flecha}</button></p>
 </div>
-<div class="ficha" id="ficha" data-linea="${destacado.linea}">${fichaProyecto(w, destacado, true)}</div>
-</div>
-<p class="oculto" id="anuncio" role="status"></p>
+<ul class="carrusel" tabindex="0" aria-labelledby="proyectos">
+${w.proyectos.map((p, i) => ficha(w, p, i)).join('\n')}
+<li class="ficha-tuya"><p>La siguiente, la&nbsp;tuya</p><a class="boton" href="#contacto">Pide tu web</a></li>
+</ul>
+<p class="proyectos-todos ancho"><a href="/proyectos/">Ver los ${w.proyectos.length} proyectos en una lista</a></p>
+</section>
+
+<section class="pasos ancho">
+<h2>Así hacemos tu web</h2>
+<ol>
+${PASOS.map(([t, x], i) => `<li><span class="paso-n" aria-hidden="true">${i + 1}</span><div><h3>${t}</h3><p>${x}</p></div></li>`).join('\n')}
+</ol>
 </section>
 
 <section class="sobre" id="sobre-mi">
@@ -105,29 +91,18 @@ ${w.foto ? `<figure class="sobre-foto">${w.foto}</figure>
 </div>
 </section>
 
-<section class="mascara" id="mascara">
-<div class="ancho">
-<h2>Una máscara son 32 interruptores</h2>
-<p class="entrada">A la izquierda queda la red y a la derecha, los equipos.<span class="solo-js"> Toca cualquiera o mueve el control.</span></p>
-<div class="bits" aria-hidden="true">${bits}</div>
-<p class="deslizador solo-js"><label for="prefijo">Bits de red</label><input type="range" id="prefijo" min="1" max="30" value="26"></p>
-<p class="resultado"><span id="m-prefijo">/26</span> <span id="m-mascara">255.255.255.192</span> <span id="m-equipos">62 equipos</span></p>
-<p class="mascara-seguir">Los ejercicios de clase me parecían pocos, así que le pedí más a Claude. <a class="boton" href="${w.generadores[0].ruta}">Practicar con ejercicios</a> <a class="boton hueco" href="/generadores/">Ver todos los generadores</a></p>
-</div>
-</section>
-
 ${w.capitulos.length ? `<section class="del-blog" id="por-mi-cuenta">
 <div class="ancho">
-<div class="gens-titulo"><h2>${SECCION.nombre}</h2><p><a href="${SECCION.ruta}">Todos los capítulos</a></p></div>
+<div class="del-blog-titulo"><h2>${SECCION.nombre}</h2><p><a href="${SECCION.ruta}">Todos los capítulos</a></p></div>
 ${listaCapitulos(w, w.capitulos.slice(0, 3), 3)}
 </div>
 </section>
 
-` : ''}<section class="formacion" id="formacion" data-linea="formacion">
+` : ''}<section class="formacion" id="formacion">
 <div class="ancho">
 <h2>Formación que se puede comprobar</h2>
 <ol>
-${formacion.map((c) => `<li${c.encurso ? ' class="encurso"' : ''}><p class="curso-fecha">${esc(c.fecha)}</p><h3>${esc(c.nombre)}</h3><p>${esc(c.centro)}</p>${c.caducaTexto ? `<p>Válido hasta el ${c.caducaTexto}</p>` : ''}${c.enlace ? `<p><a href="${esc(c.enlace)}" target="_blank" rel="noopener" data-evento="certificado">Comprobar<span class="oculto"> ${esc(c.nombre)}</span>${fuera}</a></p>` : ''}</li>`).join('\n')}
+${[...formacion].reverse().map((c) => `<li>${c.encurso ? '<span class="encurso" aria-hidden="true"></span>' : forma('bola', '52px')}<p class="curso-fecha">${esc(c.fecha)}</p><h3>${esc(c.nombre)}</h3><p>${esc(c.centro)}</p>${c.caducaTexto ? `<p>Válido hasta el ${c.caducaTexto}</p>` : ''}${c.enlace ? `<p><a class="boton hueco" href="${esc(c.enlace)}" target="_blank" rel="noopener" data-evento="certificado">Comprobar<span class="oculto"> ${esc(c.nombre)}</span>${fuera}</a></p>` : ''}</li>`).join('\n')}
 </ol>
 </div>
 </section>
@@ -135,8 +110,16 @@ ${formacion.map((c) => `<li${c.encurso ? ' class="encurso"' : ''}><p class="curs
 <section class="contacto" id="contacto">
 <div class="ancho">
 <div class="contacto-texto">
-<h2>¿Conectamos?</h2>
-<p>Estoy abierto a prácticas y a colaboraciones. Escríbeme y te contesto yo.</p>
+<h2>¿Hablamos?</h2>
+<p>Cuéntame qué web necesitas y te contesto yo.</p>
+<div class="tarjeta">
+<div><h3>¿Necesitas una web?</h3><p>Diseño, código, dominio y páginas legales.</p><p><a class="boton" href="#nombre" data-motivo="${esc(a.motivos[0].texto)}">Cuéntame tu idea</a></p></div>
+${forma('bola', '110px')}
+</div>
+<div class="tarjeta oscura">
+<div><h3>¿Buscas desarrollador?</h3><p>HTML, CSS, JavaScript, Firebase y Git.</p><p><a class="boton" href="/cv-marcos-martinez.pdf" download data-evento="cv">Descargar mi CV</a></p></div>
+${forma('llaves', '130px')}
+</div>
 <ul class="vias">
 ${redes(w).filter((r) => r.detalle).map((r) => `<li><a href="${esc(r.url)}"${r.id === 'correo' ? ' data-evento="correo"' : ' target="_blank" rel="noopener me"'}><span class="via-logo">${w.logos[r.id]}</span><span><strong>${r.nombre}</strong> <span class="via-detalle">${esc(r.detalle)}</span></span>${r.id === 'correo' ? '' : fuera}</a></li>`).join('\n')}
 </ul>
@@ -147,7 +130,7 @@ ${redes(w).filter((r) => r.detalle).map((r) => `<li><a href="${esc(r.url)}"${r.i
 <fieldset class="motivos" id="motivo" role="radiogroup" aria-labelledby="motivo-titulo">
 <legend id="motivo-titulo">¿Por qué me escribes?</legend>
 <div class="motivos-lista">
-${a.motivos.map((m) => `<label class="motivo"><input type="radio" name="motivo" value="${esc(m.texto)}" required data-pista="${esc(m.pista || '')}"${m.mensaje ? ' data-mensaje' : ''}><span>${esc(m.texto)}</span></label>`).join('\n')}
+${a.motivos.map((m, i) => `<label class="motivo"><input type="radio" name="motivo" value="${esc(m.texto)}" required data-pista="${esc(m.pista || '')}"${m.mensaje ? ' data-mensaje' : ''}${i ? '' : ' checked'}><span>${esc(m.texto)}</span></label>`).join('\n')}
 </div>
 </fieldset>
 <p class="campo"><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" required autocomplete="name"></p>
@@ -161,7 +144,7 @@ ${a.motivos.map((m) => `<label class="motivo"><input type="radio" name="motivo" 
 </section>`;
 
   return pagina(w, {
-    ruta: '/', inicio: true, clase: 'inicio', guiones: ['mapa', 'mascara', 'formulario'], cuerpo,
+    ruta: '/', inicio: true, clase: 'inicio', guiones: ['portada', 'formulario'], cuerpo,
     descripcion: a.textoGoogle,
     jsonld: a.url && {
       '@context': 'https://schema.org',

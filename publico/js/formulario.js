@@ -60,7 +60,16 @@ function falta(campo) {
 form.noValidate = true;
 for (const { campo } of campos) campo.addEventListener('input', () => error(campo));
 grupo.addEventListener('change', alElegir);
-alElegir(); // por si el navegador recuerda lo que había elegido
+alElegir(); // el motivo que sale ya elegido, o el que recuerde el navegador
+
+// «Cuéntame tu idea» marca el motivo y deja el cursor en el nombre
+document.querySelector('[data-motivo]')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  motivos.find((m) => m.value === e.currentTarget.dataset.motivo).checked = true;
+  alElegir();
+  error(grupo);
+  form.nombre.focus();
+});
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();

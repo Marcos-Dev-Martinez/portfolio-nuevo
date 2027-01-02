@@ -1,7 +1,7 @@
 ---
 titulo: Un PC que enciende y no da imagen
 tema: equipos
-fecha: 2027-01-01
+fecha: 2027-01-08
 para: Quien tiene un PC que enciende y se queda en negro
 resumen: Con 14 años, un PC de clase encendía y no daba señal. Fui descartando, de lo fácil a lo difícil, hasta dar con un módulo de memoria sucio.
 encorto: ve de lo fácil a lo difícil y cambia una sola cosa cada vez. En mi caso era un módulo de memoria sucio.

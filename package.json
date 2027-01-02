@@ -11,7 +11,8 @@
     "capitulo": "node herramientas/capitulo.mjs",
     "revisar": "node herramientas/revisar.mjs",
     "enlaces": "node herramientas/enlaces.mjs",
-    "pdf": "node herramientas/pdf.mjs"
+    "pdf": "node herramientas/pdf.mjs",
+    "cv": "node herramientas/pdf.mjs cv"
   },
   "engines": {
     "node": ">=20.9"

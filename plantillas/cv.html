@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- El currículum. Cambia aquí el texto y repite el PDF con «npm run cv».
+     Los colores y las letras son los de la web. Tiene que caber en una hoja. -->
+<html lang="es"><head><meta charset="utf-8"><title>CV de Marcos Martínez Sánchez</title>
+<meta name="author" content="Marcos Martínez Sánchez">
+<style>
+@font-face { font-family: 'Saira Condensed'; font-weight: 800; src: url(FUENTE_TITULOS); }
+@font-face { font-family: 'Overpass'; font-weight: 400; src: url(FUENTE_TEXTO); }
+@font-face { font-family: 'Overpass'; font-weight: 700; src: url(FUENTE_NEGRITA); }
+COLORES
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { display: flex; flex-direction: column; width: 210mm; height: 296.9mm; background: var(--fondo); color: var(--tinta); font: 9.2pt/1.42 Overpass, sans-serif; }
+h1, h2 { font-family: 'Saira Condensed', sans-serif; font-weight: 800; }
+h3 { font-size: 10pt; font-weight: 700; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+header { position: relative; padding: 11mm 14.8mm 6mm; }
+h1 { font-size: 51pt; line-height: .9; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; margin-left: -.6mm; }
+.oficio { margin: 2.4mm 0 2mm; color: var(--principal); font-size: 12pt; font-weight: 700; line-height: 1.3; }
+.datos { font-size: 9pt; line-height: 1.5; }
+.datos b { font-weight: 700; }
+.p { margin: 0 .35em; }
+header img { position: absolute; right: 14.8mm; top: 30mm; width: 36mm; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 0 14.8mm 6.5mm; }
+section { display: grid; grid-template-columns: 38mm 1fr; padding-top: 2.5mm; border-top: .55mm solid var(--tinta); }
+h2 { font-size: 17pt; line-height: .95; letter-spacing: -.01em; }
+.perfil { font-size: 10pt; line-height: 1.45; }
+.fila { display: flex; justify-content: space-between; gap: 6mm; }
+.fila + .fila { margin-top: 1.5mm; }
+.lista .fila + .fila { margin-top: .9mm; }
+.fila time, .gris { color: var(--suave); }
+.lista a { color: var(--resalte); font-weight: 700; }
+dl > div { display: grid; grid-template-columns: 28mm 1fr; padding: .75mm 0 .55mm; }
+dl > div:first-child { padding-top: 0; }
+dl > div + div { border-top: .2mm solid var(--raya); }
+dt { font-weight: 700; }
+.proyectos li + li, .proyectos p { margin-top: 1.3mm; }
+.proyectos li { line-height: 1.38; }
+.proyectos p a { color: var(--resalte); font-weight: 700; }
+.idiomas { display: flex; justify-content: space-between; }
+footer { display: flex; justify-content: space-between; align-items: center; height: 12mm; padding: 0 14.8mm; background: var(--principal); color: var(--sobre-principal); font-size: 10pt; font-weight: 700; }
+</style></head><body>
+<header>
+<h1>Marcos Martínez Sánchez</h1>
+<p class="oficio">Desarrollador web y de apps <span class="p">·</span> Estudiante de SMR</p>
+<p class="datos"><a href="mailto:marcos.dev.martinez@gmail.com">marcos.dev.martinez@gmail.com</a> <span class="p">·</span> Valencia <span class="p">·</span> <a href="https://marcosmartinezdev.com/"><b>marcosmartinezdev.com</b></a><br>
+<a href="https://github.com/Marcos-Dev-Martinez">github.com/Marcos-Dev-Martinez</a> <span class="p">·</span> <a href="https://www.linkedin.com/in/marcos-martinez-dev">linkedin.com/in/marcos-martinez-dev</a></p>
+<img src="DIBUJO" alt="">
+</header>
+<main>
+<section><h2>Perfil</h2>
+<p class="perfil">Hago páginas web en Valencia: las diseño, las programo y las publico con su dominio y sus páginas legales. Aprendí por mi cuenta y tengo siete webs publicadas, con código mío y con IA. También estudio 1.º de Sistemas Microinformáticos y Redes, para entender lo que hay debajo: los equipos, los sistemas y la red. <b>Busco personas y negocios que necesiten una página web.</b></p>
+</section>
+<section><h2>Formación</h2>
+<div>
+<div class="fila"><div><h3>Técnico en Sistemas Microinformáticos y Redes</h3><p class="gris">Ciclo de Grado Medio, en 1.º <span class="p">·</span> IES Les Alfàbegues, Bétera</p></div><time>2026 – 2028</time></div>
+<div class="fila"><div><h3>Graduado en Educación Secundaria Obligatoria</h3><p class="gris">IES Les Alfàbegues, Bétera</p></div><time>2026</time></div>
+</div>
+</section>
+<section><h2>Certificados</h2>
+<ul class="lista">
+<li class="fila"><span><a href="https://www.credly.com/badges/8bccd532-4467-4728-bfd4-160c9da5199d">Python Essentials 1</a> Cisco</span><time>dic. 2026</time></li>
+<li class="fila"><span><a href="https://academy.claude.com/verify/cdb6fb43d8e5cc0a7fb9a4105a1af9cb">Claude Code 101</a> Claude Academy</span><time>dic. 2026</time></li>
+<li class="fila"><span><a href="https://oaiacademy.credential.net/4cfa34eb-f4cb-4bfa-b246-338fa611413d">AI Foundations</a> OpenAI Academy</span><time>sept. 2026</time></li>
+<li class="fila"><span><a href="https://academy.claude.com/verify/25276ab26c67fd98bab7237b8a271b9e">Claude 101</a> Claude Academy</span><time>sept. 2026</time></li>
+</ul>
+</section>
+<section><h2>Conocimientos</h2>
+<dl>
+<div><dt>Web</dt><dd>HTML, CSS, JavaScript, Firebase (Hosting, Firestore, Auth) y Cloudflare</dd></div>
+<div><dt>Redes</dt><dd>IPv4 e IPv6, subredes, VLSM, DHCP y Packet Tracer (show, ping, traceroute)</dd></div>
+<div><dt>Hardware</dt><dd>Montaje y diagnóstico, BIOS/UEFI, arranque dual y crimpado de cables</dd></div>
+<div><dt>Sistemas</dt><dd>Windows 11, Linux (Ubuntu) y macOS</dd></div>
+<div><dt>Bases de datos</dt><dd>SQL (SELECT, WHERE, LIKE) con SQLite y DBeaver</dd></div>
+<div><dt>Python</dt><dd>Fundamentos: condicionales, bucles, listas, funciones y excepciones</dd></div>
+<div><dt>Herramientas</dt><dd>Git y GitHub, VS Code, Office 365, Canva, PSeInt y draw.io</dd></div>
+<div><dt>IA</dt><dd>Claude (también con Roblox Studio por MCP) y ChatGPT</dd></div>
+<div><dt>Normativa</dt><dd>Accesibilidad web (WCAG 2.1), RGPD y LSSI</dd></div>
+</dl>
+</section>
+<section class="proyectos"><h2>Proyectos</h2>
+<div>
+<ul>
+<li><b>Web de María Carmen Sánchez (encargo).</b> Mi primera web para otra persona, publicada con su dominio .com: diseño, dominio y DNS, fichas de actores con fotos y vídeos, y páginas legales.</li>
+<li><b>Generadores de ejercicios de redes y SQL.</b> IPv4, VLSM, IPv6, SQL y averías de red, que se buscan en una terminal con ping, ipconfig y comandos de Cisco. Con IA, dirigidos por mí.</li>
+<li><b>Gremio Gamer (clase, SMR).</b> Tienda ficticia de PCs con un configurador que comprueba si las piezas son compatibles. Con IA, dirigida por mí.</li>
+<li><b>Escapa del almacén (clase, SMR).</b> Dos escape rooms sobre seguridad en el trabajo, con contenido del INSST. Con IA, dirigido por mí.</li>
+<li><b>Coasterle y Quiz de parques.</b> Juego diario tipo Wordle, con inicio de sesión con Google y ranking en Firestore.</li>
+<li><b>Apps para iPhone (uso personal).</b> Mi panel de hábitos, con la Isla Dinámica, y una app que escanea mis vinilos. En SwiftUI, con IA: dirigí el diseño y las pruebas.</li>
+</ul>
+<p class="gris">Son seis de 17. Todos, con sus enlaces y qué hice yo en cada uno, en <a href="https://marcosmartinezdev.com/proyectos/">marcosmartinezdev.com</a>.</p>
+</div>
+</section>
+<section><h2>Idiomas</h2>
+<p class="idiomas"><span><b>Español</b> Nativo</span> <span><b>Valenciano</b> B1, por la ESO</span> <span><b>Inglés</b> Medio; leo documentación técnica</span></p>
+</section>
+</main>
+<footer><p>¿Necesitas una web? Escríbeme a <a href="mailto:marcos.dev.martinez@gmail.com">marcos.dev.martinez@gmail.com</a></p><p>Enero de 2027</p></footer>
+</body></html>

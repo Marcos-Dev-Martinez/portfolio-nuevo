@@ -39,10 +39,10 @@ export default {
   tiktok: 'https://www.tiktok.com/@marcosmartinezdev',
   formulario: 'https://formspree.io/f/xwvjgpvg',
   // Los botones de «¿Por qué me escribes?». La pista sale junto al mensaje al
-  // elegir cada uno. Con «mensaje: true», en ese el mensaje es obligatorio.
+  // elegir cada uno, y el primero sale ya elegido. Con «mensaje: true», en ese el mensaje es obligatorio.
   motivos: [
-    { texto: 'Prácticas', pista: 'Por ejemplo, la empresa, la zona y las fechas.' },
     { texto: 'Una web o una app', pista: 'Por ejemplo, qué necesitas y para cuándo.' },
+    { texto: 'Prácticas', pista: 'Por ejemplo, la empresa, la zona y las fechas.' },
     { texto: 'Los generadores', pista: 'Por ejemplo, cuál es y qué ha pasado.' },
     { texto: 'Otra cosa', pista: 'Dime de qué se trata.', mensaje: true },
   ],
@@ -57,9 +57,7 @@ export default {
   perfiles: [],
 
   // PORTADA
-  disponible: 'Valencia, abierto a prácticas',
   foto: '', // la de «Sobre mí» y la de la ficha para Google. Guárdala en imagenes/ y pon aquí su nombre: 'marcos-martinez.webp'
-  destacado: 'generador-averias', // el proyecto que sale abierto al entrar
 
   // Fecha de los textos legales. Cámbiala si cambias los textos.
   legalActualizado: '2 de enero de 2027',

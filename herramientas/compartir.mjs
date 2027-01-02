@@ -1,5 +1,5 @@
-// La imagen que sale al compartir un capítulo de «Por mi cuenta»: el título en
-// grande, con el color de su tema. Se hace sola al construir la web.
+// Las imágenes que salen al compartir la web: la de la portada y la de cada capítulo
+// de «Por mi cuenta», con el color de su tema. Se hacen solas al construir la web.
 // Las letras salen de publico/fuentes/letras.json, que son las de la web
 // convertidas en dibujo: así sale igual en cualquier ordenador, tenga o no las fuentes.
 import { readFileSync } from 'node:fs';
@@ -66,4 +66,19 @@ ${lineas.map((t, i) => dibujar('titulo', t, x - 4, arriba + i * salto, cuerpo, t
 ${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${x + 27 + i * 8} ${yCable - 33}v17" stroke="${sobreNoche}" stroke-width="3.4"/>`).join('')}
 </svg>`;
   return sharp(Buffer.from(svg)).png({ palette: true }).toBuffer();
+}
+
+// La de la portada: el nombre como en la web y el dibujo en 3D, en su hueco
+export async function imagenPortada({ medir, dibujar }, { forma, fondo, texto }) {
+  const JUNTO = -20, [nombre, apellido] = ['MARCOS', 'MARTÍNEZ'];
+  const cuerpo = 246, x = MARGEN - 6;
+  const ancho = Math.round(ANCHO - MARGEN - x - medir('titulo', nombre, cuerpo, JUNTO) - 34);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${ANCHO}" height="${ALTO}" viewBox="0 0 ${ANCHO} ${ALTO}">
+<rect width="${ANCHO}" height="${ALTO}" fill="${fondo}"/>
+${dibujar('titulo', nombre, x, 222, cuerpo, texto, JUNTO)}
+<g stroke="${texto}" stroke-width="40" stroke-linejoin="round" paint-order="stroke">${dibujar('titulo', apellido, x, 466, cuerpo, fondo, JUNTO)}</g>
+${dibujar('texto', 'Hago páginas web en Valencia', MARGEN, 560, 48, texto)}
+</svg>`;
+  const dibujo = await sharp(forma).resize(ancho).toBuffer({ resolveWithObject: true });
+  return sharp(Buffer.from(svg)).composite([{ input: dibujo.data, left: ANCHO - MARGEN - ancho, top: Math.round(137 - dibujo.info.height / 2) }]).png().toBuffer();
 }

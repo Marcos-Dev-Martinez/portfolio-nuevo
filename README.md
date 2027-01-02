@@ -1,6 +1,6 @@
 # Portfolio de Marcos Martínez
 
-Mi web: un mapa de red en el que cada proyecto es un puerto. HTML, CSS y JavaScript, sin frameworks. Un programa pequeño de Node monta las páginas y Cloudflare las publica solo con cada push.
+Mi web, para que quien necesite una página me encuentre y me escriba. HTML, CSS y JavaScript, sin frameworks. Un programa pequeño de Node monta las páginas y Cloudflare las publica solo con cada push.
 
 ## El día a día
 
@@ -13,7 +13,7 @@ Mi web: un mapa de red en el que cada proyecto es un puerto. HTML, CSS y JavaScr
 
 Cuando cambies de verdad el texto de un proyecto o de un generador, puedes ponerle `cambiado: 2027-01-15` en los datos: sale en el mapa del sitio y los buscadores saben que hay algo nuevo.
 
-Su puerto en el mapa, su página, el índice, las fotos para móvil, la imagen para redes y el mapa del sitio se hacen solos.
+Su ficha en el carrusel de la portada, su página, el índice, las fotos para móvil, la imagen para redes y el mapa del sitio se hacen solos.
 
 **Escribir un capítulo de «Por mi cuenta»**
 
@@ -28,7 +28,7 @@ Van por fecha y el número sale solo, igual que la imagen que se ve al compartir
 | Quiero cambiar… | Está en… |
 |---|---|
 | Los colores | `publico/css/colores.css` |
-| Dominio, correo, redes, analíticas, foto, proyecto que sale abierto | `ajustes.js` |
+| Dominio, correo, redes, analíticas, foto | `ajustes.js` |
 | Los textos de un proyecto | `contenido/proyectos/` |
 | Lo que sale en Google: tu título y tu texto | `ajustes.js` |
 | Lo que sale en Google de cada proyecto | `buscador:` y `descripcion:`, en su archivo |
@@ -39,9 +39,11 @@ Van por fecha y el número sale solo, igual que la imagen que se ve al compartir
 | El nombre de la sección | `SECCION`, en `plantillas/blog.mjs` |
 | Los certificados | `contenido/formacion.json` |
 | «Sobre mí»: textos, idiomas y conocimientos | `contenido/sobre-mi.json` |
-| El CV que se descarga (sin teléfono, que la web es pública) | `publico/cv/cv-marcos-martinez.pdf`: se cambia el archivo por otro con el mismo nombre. También se abre en `marcosmartinezdev.com/cv` |
-| Los cables del mapa y sus nombres | `contenido/lineas.json` |
+| El CV que se descarga (sin teléfono, que la web es pública) | `plantillas/cv.html`, y después `npm run cv`, que hace `publico/cv/cv-marcos-martinez.pdf` con los colores de la web. También se abre en `marcosmartinezdev.com/cv` |
+| Los grupos de proyectos y sus nombres | `contenido/lineas.json` |
 | Los textos de la portada | `plantillas/inicio.mjs` |
+| Los dibujos en 3D | `imagenes/formas/` |
+| Cada cuánto pasa el carrusel | `CADA`, en `publico/js/portada.js` |
 | Aviso legal, privacidad y cookies | `plantillas/legales.mjs` |
 | El icono de la pestaña | `publico/iconos/favicon.svg`: de ahí salen todos los tamaños |
 
@@ -166,6 +168,7 @@ npm install
 npm run dev        # abre http://localhost:8787, con los borradores del blog
 npm run revisar    # la misma revisión que hace GitHub
 npm run pdf        # repite los PDF de los ejercicios resueltos
+npm run cv         # repite el PDF del currículum
 ```
 
 ## Ponerla en marcha
