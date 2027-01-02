@@ -42,7 +42,7 @@ export function legales(w) {
 <h2>Responsable</h2>
 <p>${esc(a.nombre)}, Valencia (España). Correo: ${mail}.</p>
 <h2>Si me escribes</h2>
-<p>El formulario pide tu nombre, tu correo y un mensaje. Los uso solo para leerte y contestarte.</p>
+<p>El formulario pide por qué me escribes, tu nombre y tu correo. El mensaje es opcional, salvo si eliges «Otra cosa». Lo uso todo solo para leerte y contestarte.</p>
 <ul>
 <li><strong>Base legal:</strong> tu consentimiento, que das al marcar la casilla (artículo 6.1.a del RGPD). Puedes retirarlo cuando quieras.</li>
 <li><strong>Cuánto tiempo:</strong> lo que dure la conversación y, como mucho, un año desde el último mensaje, salvo que la ley obligue a más.</li>

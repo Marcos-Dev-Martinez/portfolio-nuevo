@@ -195,6 +195,22 @@
 .vias a:hover .via-logo { transform: translateY(-3px); }
 .vias a:hover .via-detalle { text-decoration: underline; }
 .contacto form { padding: clamp(1.1rem, 3vw, 1.8rem); border-radius: .9rem; background: var(--fondo); color: var(--tinta); }
+/* ¿Por qué me escribes? Cada opción es un puerto: al elegirla, se enciende */
+.motivos { min-width: 0; margin: 0 0 1.2rem; padding: 0; border: 0; }
+.motivos legend { margin-bottom: .6rem; padding: 0; font-size: 1.25rem; font-weight: 900; }
+.motivos-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+@media (max-width: 359px) { .motivos-lista { grid-template-columns: minmax(0, 1fr); } }
+.motivo { position: relative; display: flex; align-items: center; gap: .55rem; min-height: 3.4rem; padding: .5rem .65rem; border: 2px solid var(--suave); border-radius: .5rem; font-size: 1rem; font-weight: 800; line-height: 1.2; cursor: pointer; }
+.motivo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.motivo::before { content: ''; flex: none; width: 1.35rem; height: 1.15rem; border: 3px solid currentColor; border-radius: .25rem; }
+.motivo:hover { border-color: var(--resalte); }
+.motivo:has(:checked) { border-color: var(--principal); background: var(--principal); color: var(--sobre-principal); }
+.motivo:has(:checked)::before { background: currentColor; }
+.motivo:has(:focus-visible) { outline: 4px solid var(--resalte); outline-offset: 2px; }
+@media (forced-colors: active) { .motivo:has(:checked) { outline: 4px solid Highlight; } }
+.opcional { font-weight: 500; }
+.pista { display: block; margin: -.1rem 0 .45rem; color: var(--suave); font-size: 1rem; }
+.pista[hidden] { display: none; }
 .campo + .campo, .casilla, .enviar { margin-top: 1rem; }
 .campo label { display: block; margin-bottom: .3rem; font-weight: 800; }
 .campo input, .campo textarea { display: block; width: 100%; min-height: 3rem; padding: .7rem .8rem; border: 2px solid var(--suave); border-radius: .5rem; background: var(--fondo); color: inherit; font: inherit; }

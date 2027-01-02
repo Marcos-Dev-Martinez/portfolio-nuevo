@@ -144,11 +144,17 @@ ${redes(w).filter((r) => r.detalle).map((r) => `<li><a href="${esc(r.url)}"${r.i
 <form id="formulario" action="${esc(a.formulario)}" method="post" aria-label="Formulario de contacto">
 <input type="hidden" name="_subject" value="Nuevo mensaje desde el portfolio">
 <p class="trampa" aria-hidden="true"><label for="web2">No rellenes esto</label><input type="text" id="web2" name="_gotcha" tabindex="-1" autocomplete="off"></p>
+<fieldset class="motivos" id="motivo" role="radiogroup" aria-labelledby="motivo-titulo">
+<legend id="motivo-titulo">¿Por qué me escribes?</legend>
+<div class="motivos-lista">
+${a.motivos.map((m) => `<label class="motivo"><input type="radio" name="motivo" value="${esc(m.texto)}" required data-pista="${esc(m.pista || '')}"${m.mensaje ? ' data-mensaje' : ''}><span>${esc(m.texto)}</span></label>`).join('\n')}
+</div>
+</fieldset>
 <p class="campo"><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" required autocomplete="name"></p>
 <p class="campo"><label for="correo">Correo</label><input type="email" id="correo" name="email" required autocomplete="email"></p>
-<p class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="5" required></textarea></p>
+<p class="campo"><label for="mensaje">¿Me cuentas algo más? <span class="opcional">(opcional)</span></label><span class="pista" id="pista" hidden></span><textarea id="mensaje" name="mensaje" rows="3"></textarea></p>
 <p class="casilla"><input type="checkbox" id="acepto" name="acepto" value="sí" required><label for="acepto">He leído la <a href="/privacidad/">política de privacidad</a> y acepto que uses estos datos para contestarme.</label></p>
-<p class="enviar"><button type="submit" class="boton">Enviar mensaje</button></p>
+<p class="enviar"><button type="submit" class="boton">Enviar</button></p>
 <p class="estado" role="status"></p>
 </form>
 </div>

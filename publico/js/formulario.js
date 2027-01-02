@@ -4,42 +4,77 @@
 const form = document.querySelector('#formulario');
 const estado = form.querySelector('.estado');
 const boton = form.querySelector('button');
+const grupo = document.getElementById('motivo');
+const motivos = [...form.querySelectorAll('[name="motivo"]')];
+const mensaje = document.getElementById('mensaje');
+const pista = document.getElementById('pista');
+const opcional = form.querySelector('.opcional');
+const asunto = form.querySelector('[name="_subject"]');
 const campos = [
+  ['motivo', 'Elige una opción.'],
   ['nombre', 'Escribe tu nombre.'],
   ['correo', 'Escribe tu correo.'],
-  ['mensaje', 'Escribe tu mensaje.'],
+  ['mensaje', 'Cuéntame de qué se trata.'],
   ['acepto', 'Marca la casilla para que pueda contestarte.'],
 ].map(([id, aviso]) => ({ campo: document.getElementById(id), aviso }));
+
+const elegido = () => motivos.find((m) => m.checked);
+
+function describe(campo, error) {
+  const ids = [campo === mensaje && !pista.hidden && pista.id, error].filter(Boolean);
+  if (ids.length) campo.setAttribute('aria-describedby', ids.join(' '));
+  else campo.removeAttribute('aria-describedby');
+}
 
 function error(campo, texto) {
   const id = campo.id + '-error';
   document.getElementById(id)?.remove();
   campo.removeAttribute('aria-invalid');
-  campo.removeAttribute('aria-describedby');
+  describe(campo);
   if (!texto) return;
   const span = document.createElement('span');
   span.className = 'error-campo';
   span.id = id;
   span.textContent = texto;
-  campo.closest('p').append(span);
+  (campo === grupo ? grupo : campo.closest('p')).append(span);
   campo.setAttribute('aria-invalid', 'true');
-  campo.setAttribute('aria-describedby', id);
+  describe(campo, id);
+}
+
+// Al elegir un motivo cambia la pista del mensaje, y en «Otra cosa» hace falta escribirlo.
+function alElegir() {
+  const m = elegido();
+  pista.textContent = m?.dataset.pista || '';
+  pista.hidden = !pista.textContent;
+  mensaje.required = Boolean(m && 'mensaje' in m.dataset);
+  opcional.hidden = mensaje.required;
+  error(mensaje);
+}
+
+function falta(campo) {
+  if (campo === grupo) return !elegido();
+  if (campo === mensaje && !mensaje.required) return false;
+  return campo.type === 'checkbox' ? !campo.checked : !campo.value.trim();
 }
 
 form.noValidate = true;
 for (const { campo } of campos) campo.addEventListener('input', () => error(campo));
+grupo.addEventListener('change', alElegir);
+alElegir(); // por si el navegador recuerda lo que había elegido
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   let primero = null;
   for (const { campo, aviso } of campos) {
-    const vacio = campo.type === 'checkbox' ? !campo.checked : !campo.value.trim();
+    const vacio = falta(campo);
     const malo = !vacio && campo.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(campo.value.trim());
     error(campo, vacio ? aviso : malo ? 'Ese correo no parece completo. Tiene que ser como nombre@ejemplo.com.' : '');
-    if (vacio || malo) primero ??= campo;
+    if (vacio || malo) primero ??= campo === grupo ? motivos[0] : campo;
   }
   if (primero) { primero.focus(); return; }
 
+  // El correo llega ya clasificado: «Prácticas · Ana»
+  asunto.value = `${elegido().value} · ${form.nombre.value.trim()}`;
   boton.disabled = true;
   boton.textContent = 'Enviando…';
   let respuesta = null;
@@ -47,11 +82,12 @@ form.addEventListener('submit', async (e) => {
     respuesta = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
   } catch { /* sin conexión */ }
   boton.disabled = false;
-  boton.textContent = 'Enviar mensaje';
+  boton.textContent = 'Enviar';
 
   if (respuesta?.ok) {
     form.reset();
-    estado.textContent = 'Mensaje enviado. Te contesto en cuanto lo lea.';
+    alElegir();
+    estado.textContent = 'Enviado. Te contesto en cuanto lo lea.';
     window.contarEvento?.('enviar_formulario');
   } else if (respuesta) {
     form.submit(); // Formspree enseña su propia página y explica qué pasa
