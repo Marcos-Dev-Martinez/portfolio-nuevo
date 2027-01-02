@@ -67,6 +67,10 @@ main:focus { outline: none; }
   .cabecera > :first-child { flex: 1 1 0; min-width: 0; line-height: 1.25; }
   .cabecera nav { order: 1; flex: 1 0 100%; }
 }
+@media (max-width: 479px) { /* el nombre, en una línea al lado de los iconos, y el menú más junto */
+  .cabecera .marca { white-space: nowrap; font-size: clamp(1.05rem, (100vw - 13.6rem) / 6, 1.9rem); }
+  .cabecera nav a { padding-block: .5rem; }
+}
 @media (max-width: 419px) { .cabecera .cabecera-redes { gap: 0; } .cabecera-redes a { width: 2.15rem; } }
 
 /* Conector RJ45: el mismo dibujo en el mapa, el móvil y la 404 */

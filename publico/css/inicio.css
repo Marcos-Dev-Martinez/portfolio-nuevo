@@ -176,9 +176,13 @@
   .sobre h3 { margin-top: 2.2rem; }
   .sobre-datos { margin-top: 1.6rem; }
   .sobre-arriba dl > div { grid-template-columns: 6.6rem minmax(0, 1fr); gap: .6rem; padding: .65rem 0; line-height: 1.4; }
-  .sabe { gap: 1.05rem; }
-  .sabe > div { gap: .1rem .35rem; }
-  .sabe dd { margin-bottom: .3rem; padding: .2rem .65rem .1rem; }
+  /* En el móvil, las etiquetas ocupaban más de una pantalla: van seguidas, como un texto */
+  .sabe { gap: 0; border-top: 4px solid var(--tinta); }
+  .sabe > div { display: block; padding: .55rem 0; border-bottom: 1px solid var(--raya); line-height: 1.45; }
+  .sabe dt, .sabe dd { display: inline; padding: 0; background: none; font-weight: 400; }
+  .sabe dt { font-weight: 900; }
+  .sabe dt::after { content: ': '; }
+  .sabe dd:not(:last-child)::after { content: ', '; }
 }
 
 /* ── Contacto ── */
