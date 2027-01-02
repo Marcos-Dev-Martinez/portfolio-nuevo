@@ -16,7 +16,7 @@ export function legales(w) {
   return [
     hoja('/aviso-legal/', 'Aviso legal', 'Quién está detrás de esta web y en qué condiciones se usa.', `
 <h2>Quién está detrás</h2>
-<p>Esta web es de ${esc(a.nombre)}, persona física, con residencia en Valencia (España). Es un portfolio personal, sin actividad comercial. Puedes escribirme a ${mail}. Esta información se da en cumplimiento del artículo 10 de la Ley 34/2002 (LSSI-CE).</p>
+<p>Esta web es de ${esc(a.titular)}, persona física, ${a.nif ? `con NIF ${esc(a.nif)} y ` : ''}${a.domicilio ? `con domicilio en ${esc(a.domicilio)}` : 'con residencia en Valencia (España)'}. Aquí enseño mis proyectos y ofrezco hacer páginas web. Desde esta web no se compra ni se contrata nada: me escribes y lo hablamos. Puedes escribirme a ${mail}. Esta información se da en cumplimiento del artículo 10 de la Ley 34/2002 (LSSI-CE).</p>
 <h2>Uso de la web</h2>
 <p>Entrar es gratis y no hace falta registrarse. Puedes enlazar cualquier página. No está permitido usarla para hacer daño a otras personas, a la propia web o a los servicios que utiliza.</p>
 <h2>Propiedad intelectual</h2>

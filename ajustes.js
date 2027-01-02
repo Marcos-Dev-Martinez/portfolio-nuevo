@@ -49,8 +49,8 @@ export default {
 
   // GOOGLE Y LAS IA
   // Lo que sale en Google detrás de tu nombre, y el texto de debajo.
-  tituloGoogle: 'Desarrollador web, apps y SMR en Valencia',
-  textoGoogle: 'Soy Marcos Martínez, desarrollador web, y estudio Sistemas Microinformáticos y Redes (SMR) en Valencia. Este es mi portfolio: webs, apps, juegos y ejercicios.',
+  tituloGoogle: 'Páginas web en Valencia',
+  textoGoogle: 'Hago páginas web en Valencia: las diseño, las programo y las publico con tu dominio. Mira mis proyectos y cuéntame qué necesitas.',
   // Otros perfiles tuyos, para que se sepa que todos son la misma persona. No se
   // ven en la web, y las redes de arriba ya van solas.
   // Ejemplo: ['https://www.credly.com/users/tu-usuario']
@@ -59,6 +59,11 @@ export default {
   // PORTADA
   foto: '', // la de «Sobre mí» y la de la ficha para Google. Guárdala en imagenes/ y pon aquí su nombre: 'marcos-martinez.webp'
 
+  // AVISO LEGAL. El NIF y el domicilio salen en la web en cuanto los escribas aquí.
+  // Son datos tuyos y los ve cualquiera: antes de ponerlos, pregunta a tu gestor.
+  titular: 'Marcos Martínez Sánchez',
+  nif: '',
+  domicilio: '', // vacío, pone solo «con residencia en Valencia (España)»
   // Fecha de los textos legales. Cámbiala si cambias los textos.
   legalActualizado: '2 de enero de 2027',
 };
